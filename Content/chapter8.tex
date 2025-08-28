@@ -1,0 +1,988 @@
+\chapter{Results and Discussion}
+
+\section{Overview}
+
+In this chapter, we present and analyze the experimental results obtained from our proposed methods. The chapter is divided into two main sections. The first section focuses on the Global Embedding methods, where we evaluate and compare the performance of different neural network architectures, including CNN22, BP-CNN, CNN-CNN, FC-CNN, and T-CNN. The second section discusses the results of the Generating and Training with Accurate Data approach. We provide detailed analyses of the models' performance, including average scores, standard deviations, and the probability of achieving specific tile values during gameplay.
+
+\section{Experimental Results of Global Embedding Methods}
+
+\subsection{Performance Metrics Overview}
+
+We use the average score to evaluate the performance of the different models. The mean score indicates the average performance of the model, while the confidence interval reflects the consistency of the results. 
+
+\subsection{Performance under Greedy Search}
+
+In this subsection, we will first show the performance for each method under greedy search. Figure~\ref{fig:GE-short} shows the greedy average score with $95\%$ confidence interval. From the figure, we can find that FC-CNN method can get the best average score in greedy search.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/GE-short.pdf}
+    \caption{Score analysis of the each model using greedy (1-ply) search strategies.}
+    \label{fig:GE-short}
+\end{figure}
+
+\subsection{Performance of FC-CNN}
+
+In this subsection, we will show the performance of our best method FC-CNN in longer training. Figure~\ref{fig:FC-CNN_score_analysis} shows the average score with $95\%$ confidence interval in both greedy 1-ply search and expectimax 3-ply search.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/FC-CNN_score_analysis.pdf}
+    \caption{Score analysis of the FC-CNN model using 1-ply and 3-ply search strategies.}
+    \label{fig:FC-CNN_score_analysis}
+\end{figure}
+
+Table~\ref{table:FC-CNN 1-ply score} and Table~\ref{table:FC-CNN 3-ply score} show the detailed performance for each method. FC-CNN can get the best greedy score $248,575$  and the best expectimax 3-ply score $486,999$. These result are much better than our baseline method CNN22 with greedy score $248,575$ and expectimax 3-ply score $486,999$ shown in~\cite{Mats21}.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+50 & 86823.07$\pm$18572.84 & 90.3\% & 83.0\% & 69.3\% & 40.0\% & 4.3\% & 0.0\% & 0.0\% \\ 
+100 & 125491.49$\pm$9009.83 & 94.7\% & 90.3\% & 82.0\% & 60.0\% & 14.0\% & 0.0\% & 0.0\% \\ 
+150 & 128345.32$\pm$28493.11 & 96.7\% & 93.7\% & 81.0\% & 53.3\% & 17.7\% & 0.3\% & 0.0\% \\ 
+200 & 157907.61$\pm$28514.71 & 96.0\% & 93.0\% & 87.3\% & 72.0\% & 23.3\% & 0.7\% & 0.0\% \\ 
+250 & 173514.35$\pm$26340.22 & 99.0\% & 96.0\% & 90.7\% & 72.3\% & 31.0\% & 1.0\% & 0.0\% \\ 
+300 & 183497.93$\pm$32506.76 & 97.0\% & 93.3\% & 87.7\% & 71.7\% & 37.3\% & 1.7\% & 0.0\% \\ 
+350 & 161285.40$\pm$26119.77 & 98.0\% & 95.7\% & 89.3\% & 70.7\% & 25.0\% & 1.0\% & 0.0\% \\ 
+400 & 156054.71$\pm$65530.75 & 95.3\% & 88.0\% & 79.0\% & 61.0\% & 29.7\% & 0.3\% & 0.0\% \\ 
+450 & 162120.21$\pm$19199.14 & 96.0\% & 93.0\% & 83.7\% & 65.7\% & 30.3\% & 0.7\% & 0.0\% \\ 
+500 & 221931.61$\pm$29386.88 & 99.3\% & 98.3\% & 95.0\% & 79.3\% & 47.7\% & 4.3\% & 0.0\% \\ 
+600 & 179707.73$\pm$65129.62 & 97.3\% & 92.0\% & 86.3\% & 66.7\% & 36.7\% & 2.0\% & 0.0\% \\ 
+700 & 200172.72$\pm$39080.43 & 96.7\% & 94.0\% & 87.0\% & 73.0\% & 39.3\% & 4.0\% & 0.0\% \\ 
+800 & 214001.59$\pm$21045.46 & 99.7\% & 97.0\% & 95.0\% & 78.3\% & 45.0\% & 3.0\% & 0.0\% \\ 
+900 & 212006.35$\pm$8004.90 & 98.7\% & 95.3\% & 90.7\% & 78.3\% & 45.7\% & 2.7\% & 0.0\% \\ 
+1000 & 231810.56$\pm$38304.73 & 99.0\% & 96.3\% & 92.7\% & 81.7\% & 50.3\% & 4.7\% & 0.0\% \\ 
+1100 & 222841.72$\pm$3699.94 & 98.0\% & 96.0\% & 89.7\% & 79.3\% & 46.7\% & 4.0\% & 0.0\% \\ 
+1200 & 208127.67$\pm$41174.76 & 97.7\% & 95.7\% & 89.7\% & 76.3\% & 41.3\% & 4.7\% & 0.0\% \\ 
+1300 & 243124.49$\pm$37851.66 & 99.3\% & 98.0\% & 92.7\% & 81.3\% & 50.7\% & 8.3\% & 0.0\% \\ 
+1400 & 195821.96$\pm$42026.87 & 96.3\% & 94.0\% & 89.0\% & 70.7\% & 38.7\% & 4.7\% & 0.0\% \\ 
+1500 & 206400.49$\pm$20282.42 & 96.7\% & 94.0\% & 87.3\% & 76.0\% & 44.3\% & 3.3\% & 0.0\% \\ 
+1600 & 217994.05$\pm$33070.31 & 97.7\% & 95.7\% & 91.7\% & 81.7\% & 47.0\% & 3.0\% & 0.0\% \\ 
+1700 & 215019.60$\pm$41462.85 & 97.7\% & 93.0\% & 88.0\% & 77.0\% & 50.3\% & 3.0\% & 0.0\% \\ 
+1800 & 248575.16$\pm$34793.57 & 98.7\% & 98.0\% & 94.7\% & 84.3\% & 53.0\% & 7.3\% & 0.0\% \\ 
+1900 & 210382.09$\pm$26520.70 & 98.7\% & 95.3\% & 91.7\% & 74.7\% & 45.3\% & 4.7\% & 0.0\% \\ 
+2000 & 197239.25$\pm$50388.74 & 94.7\% & 88.7\% & 82.7\% & 72.0\% & 41.3\% & 4.3\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: FC-CNN (1-ply)}
+\label{table:FC-CNN 1-ply score}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+50 & 286617.14$\pm$10275.26 & 100.0\% & 100.0\% & 99.5\% & 97.0\% & 74.5\% & 0.0\% & 0.0\% \\ 
+100 & 335564.30$\pm$19813.77 & 100.0\% & 100.0\% & 99.5\% & 97.5\% & 83.5\% & 5.5\% & 0.0\% \\ 
+150 & 326683.70$\pm$48264.32 & 100.0\% & 99.0\% & 98.5\% & 92.0\% & 77.5\% & 11.5\% & 0.0\% \\ 
+200 & 388799.30$\pm$14892.57 & 100.0\% & 100.0\% & 99.0\% & 97.0\% & 87.0\% & 22.5\% & 0.0\% \\ 
+250 & 397104.84$\pm$32657.22 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 86.0\% & 23.0\% & 0.0\% \\ 
+300 & 416435.86$\pm$60873.82 & 100.0\% & 100.0\% & 100.0\% & 99.0\% & 88.0\% & 28.5\% & 0.0\% \\ 
+350 & 402538.08$\pm$15070.12 & 100.0\% & 100.0\% & 99.0\% & 98.0\% & 86.0\% & 25.5\% & 0.0\% \\ 
+400 & 420774.16$\pm$53498.30 & 100.0\% & 100.0\% & 99.5\% & 97.5\% & 87.0\% & 30.5\% & 0.0\% \\ 
+450 & 437769.12$\pm$15237.99 & 100.0\% & 100.0\% & 99.5\% & 98.5\% & 94.5\% & 32.5\% & 0.0\% \\ 
+500 & 472487.68$\pm$42058.25 & 100.0\% & 100.0\% & 100.0\% & 99.0\% & 89.0\% & 42.0\% & 0.0\% \\ 
+600 & 421362.04$\pm$74614.90 & 99.5\% & 99.0\% & 99.0\% & 97.0\% & 86.0\% & 29.5\% & 0.0\% \\ 
+700 & 449641.96$\pm$37013.16 & 100.0\% & 100.0\% & 99.0\% & 96.0\% & 90.0\% & 38.0\% & 0.0\% \\ 
+800 & 454086.24$\pm$48623.65 & 100.0\% & 100.0\% & 99.0\% & 95.5\% & 90.5\% & 37.0\% & 0.0\% \\ 
+900 & 486148.04$\pm$31601.77 & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 92.0\% & 44.5\% & 0.0\% \\ 
+1000 & 472282.20$\pm$27315.72 & 100.0\% & 100.0\% & 100.0\% & 97.5\% & 91.5\% & 41.5\% & 0.0\% \\ 
+1100 & 448419.64$\pm$29752.35 & 100.0\% & 100.0\% & 99.5\% & 98.5\% & 91.0\% & 33.5\% & 0.0\% \\ 
+1200 & 481938.56$\pm$43648.75 & 100.0\% & 100.0\% & 99.5\% & 99.5\% & 95.0\% & 38.5\% & 0.0\% \\ 
+1300 & 480347.90$\pm$43845.95 & 100.0\% & 99.5\% & 99.5\% & 99.5\% & 94.0\% & 44.0\% & 0.0\% \\ 
+1400 & 476390.62$\pm$30083.96 & 100.0\% & 100.0\% & 100.0\% & 98.0\% & 92.0\% & 43.0\% & 0.0\% \\ 
+1500 & 459019.00$\pm$32298.37 & 100.0\% & 100.0\% & 100.0\% & 98.5\% & 92.0\% & 39.0\% & 0.0\% \\ 
+1600 & 460838.56$\pm$20029.32 & 100.0\% & 100.0\% & 99.0\% & 97.5\% & 87.0\% & 42.0\% & 0.0\% \\ 
+1700 & 486998.62$\pm$32749.12 & 100.0\% & 100.0\% & 100.0\% & 99.0\% & 92.5\% & 45.0\% & 0.0\% \\ 
+1800 & 463901.06$\pm$29105.80 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 90.0\% & 39.5\% & 0.0\% \\ 
+1900 & 462563.08$\pm$29867.42 & 100.0\% & 99.5\% & 99.0\% & 98.5\% & 94.5\% & 40.0\% & 0.0\% \\ 
+2000 & 483897.14$\pm$52442.22 & 100.0\% & 100.0\% & 100.0\% & 97.5\% & 90.5\% & 46.5\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: FC-CNN (3-ply)}
+\label{table:FC-CNN 3-ply score}
+\end{table}
+
+
+
+%\subsection{Baseline Model Performance}
+%
+%The baseline model in our experiments is CNN22. The performance of CNN22 serves as a reference point for comparing the effectiveness of the Global Embedding methods. Figure~\ref{fig:CNN22_score_analysis} shows the score analysis of the CNN22 model using both 1-ply and 3-ply search strategies.
+%
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[width=0.8\textwidth]{Figures/CNN22_score_analysis.pdf}
+%    \caption{Score analysis of the CNN22 model using 1-ply and 3-ply search strategies.}
+%    \label{fig:CNN22_score_analysis}
+%\end{figure}
+%
+%Table~\ref{tab:CNN22_results} presents the detailed results for the CNN22 model, including the mean score, standard deviation, and the probabilities of achieving specific tile values.
+%
+%\begin{table}[h]
+%\centering
+%\small
+%\begin{tabular}{|c|c|c|c|c|c|c|c|}
+%\hline
+%Weight & Mean Score $\pm$ Std & 10 & 11 & 12 & 13 & 14 & 15 \\ 
+%\hline
+%100 & 102421.27 $\pm$ 13099.08 & 97.33\% & 91.33\% & 76.67\% & 44.67\% & 8.00\% & 0.00\% \\ 
+%200 & 129644.77 $\pm$ 20853.47 & 97.33\% & 92.67\% & 78.67\% & 58.00\% & 17.67\% & 0.33\% \\ 
+%300 & 148411.05 $\pm$ 20585.73 & 93.67\% & 89.33\% & 82.33\% & 63.33\% & 25.33\% & 0.67\% \\ 
+%400 & 150964.51 $\pm$ 14492.15 & 97.33\% & 94.33\% & 85.67\% & 65.67\% & 24.33\% & 0.00\% \\ 
+%500 & 182576.71 $\pm$ 21151.79 & 98.33\% & 95.33\% & 88.33\% & 74.00\% & 35.00\% & 1.00\% \\ 
+%600 & 165103.36 $\pm$ 32605.10 & 96.00\% & 93.00\% & 85.67\% & 67.33\% & 31.67\% & 0.67\% \\ 
+%700 & 164717.12 $\pm$ 27575.91 & 97.00\% & 93.00\% & 85.00\% & 69.33\% & 29.33\% & 2.33\% \\ 
+%800 & 203207.25 $\pm$ 18022.47 & 99.33\% & 96.67\% & 92.33\% & 78.00\% & 42.33\% & 1.33\% \\ 
+%900 & 192619.07 $\pm$ 16839.71 & 97.33\% & 95.33\% & 91.67\% & 75.00\% & 41.00\% & 2.00\% \\ 
+%1000 & 170226.77 $\pm$ 37914.81 & 96.33\% & 92.67\% & 83.67\% & 64.00\% & 33.00\% & 1.67\% \\ 
+%1100 & 191405.71 $\pm$ 26364.96 & 98.67\% & 97.33\% & 91.00\% & 76.00\% & 38.00\% & 1.33\% \\ 
+%1200 & 212378.03 $\pm$ 6083.94 & 99.33\% & 97.67\% & 92.67\% & 79.00\% & 46.67\% & 3.67\% \\ 
+%1300 & 178337.19 $\pm$ 33001.07 & 97.00\% & 94.33\% & 87.33\% & 70.67\% & 35.33\% & 1.00\% \\ 
+%1400 & 152819.89 $\pm$ 36073.94 & 92.67\% & 87.67\% & 80.00\% & 62.33\% & 26.00\% & 1.67\% \\ 
+%1500 & 201844.81 $\pm$ 10472.19 & 99.00\% & 97.67\% & 94.00\% & 77.67\% & 39.67\% & 3.67\% \\ 
+%1600 & 219905.31 $\pm$ 15609.11 & 99.00\% & 96.67\% & 93.33\% & 79.00\% & 48.67\% & 3.33\% \\ 
+%1700 & 182279.61 $\pm$ 12621.66 & 96.67\% & 94.67\% & 91.00\% & 70.67\% & 38.67\% & 0.67\% \\ 
+%1800 & 187798.31 $\pm$ 41252.02 & 96.33\% & 93.00\% & 84.00\% & 68.00\% & 37.00\% & 3.33\% \\ 
+%1900 & 202727.92 $\pm$ 17416.47 & 98.33\% & 97.00\% & 92.00\% & 74.33\% & 42.33\% & 3.00\% \\ 
+%2000 & 146976.88 $\pm$ 85041.80 & 84.67\% & 77.33\% & 66.67\% & 47.00\% & 30.33\% & 2.67\% \\ 
+%%\hline
+%%100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%2000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%\hline
+%\end{tabular}
+%\caption{Results for model: CNN22}
+%\end{table}
+%
+%
+%\subsection{Performance of Global Embedding Models}
+%
+%In this section, we present the experimental results of the Global Embedding models, including BP-CNN, CNN-CNN, FC-CNN, and T-CNN. We analyze their performance based on the metrics mentioned earlier and compare them with the baseline model.
+%
+%\subsubsection{BP-CNN Model Results}
+%
+%The BP-CNN model incorporates both board and position embeddings. Figure~\ref{fig:BP-CNN_score_analysis} illustrates the score analysis for BP-CNN using 1-ply and 3-ply search strategies.
+%
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[width=0.8\textwidth]{Figures/BP-CNN_score_analysis.pdf}
+%    \caption{Score analysis of the BP-CNN model using 1-ply and 3-ply search strategies.}
+%    \label{fig:BP-CNN_score_analysis}
+%\end{figure}
+%
+%Table~\ref{tab:BP-CNN_results} summarizes the performance of the BP-CNN model.
+%
+%\begin{table}[h]
+%\centering
+%\small
+%\begin{tabular}{|c|c|c|c|c|c|c|c|}
+%\hline
+%
+%Weigh & Mean Score $\pm$ Std Dev & 10 & 11 & 12 & 13 & 14 & 15 \\ 
+%\hline
+%100 & 131135.17 $\pm$ 18497.00 & 98.00\% & 94.67\% & 86.33\% & 59.67\% & 16.67\% & 0.00\% \\ 
+%200 & 156178.61 $\pm$ 14823.62 & 98.00\% & 95.67\% & 91.00\% & 68.67\% & 24.67\% & 0.00\% \\ 
+%300 & 154121.92 $\pm$ 26288.15 & 98.33\% & 92.33\% & 82.00\% & 67.33\% & 25.00\% & 0.67\% \\ 
+%400 & 181860.56 $\pm$ 4995.58 & 97.67\% & 95.33\% & 90.33\% & 76.67\% & 37.00\% & 1.00\% \\ 
+%500 & 171158.13 $\pm$ 24517.88 & 96.00\% & 92.00\% & 83.33\% & 68.33\% & 32.67\% & 1.33\% \\ 
+%600 & 209447.96 $\pm$ 9192.16 & 98.33\% & 97.00\% & 90.33\% & 75.67\% & 46.00\% & 3.00\% \\ 
+%700 & 209775.05 $\pm$ 8383.27 & 98.33\% & 95.33\% & 89.67\% & 77.67\% & 43.33\% & 4.00\% \\ 
+%800 & 202564.48 $\pm$ 41197.47 & 98.67\% & 97.67\% & 91.33\% & 74.00\% & 39.33\% & 4.00\% \\ 
+%900 & 232095.53 $\pm$ 25196.26 & 99.33\% & 98.00\% & 94.33\% & 85.67\% & 52.00\% & 4.00\% \\ 
+%1000 & 196334.56 $\pm$ 54408.97 & 96.33\% & 92.67\% & 85.00\% & 73.00\% & 39.33\% & 5.00\% \\ 
+%1100 & 203568.37 $\pm$ 14224.64 & 96.67\% & 94.33\% & 89.33\% & 73.67\% & 40.00\% & 5.33\% \\ 
+%1200 & 235438.28 $\pm$ 22841.38 & 99.67\% & 97.33\% & 92.67\% & 79.67\% & 51.67\% & 7.00\% \\ 
+%1300 & 223537.80 $\pm$ 27647.16 & 98.00\% & 95.67\% & 91.67\% & 78.33\% & 47.67\% & 6.00\% \\ 
+%1400 & 248574.05 $\pm$ 14196.10 & 99.33\% & 98.00\% & 94.00\% & 81.67\% & 54.00\% & 8.00\% \\ 
+%1500 & 220762.52 $\pm$ 33752.51 & 98.33\% & 96.33\% & 92.00\% & 77.67\% & 49.67\% & 4.00\% \\ 
+%1600 & 201390.45 $\pm$ 38092.32 & 98.00\% & 95.67\% & 89.00\% & 74.33\% & 42.67\% & 2.67\% \\ 
+%1700 & 236932.72 $\pm$ 25997.57 & 99.00\% & 97.00\% & 94.00\% & 85.33\% & 52.33\% & 4.33\% \\ 
+%1800 & 195047.43 $\pm$ 19366.87 & 96.00\% & 92.67\% & 87.33\% & 78.67\% & 35.67\% & 3.33\% \\ 
+%1900 & 231066.65 $\pm$ 25083.00 & 99.67\% & 97.00\% & 90.33\% & 78.00\% & 49.33\% & 5.67\% \\ 
+%2000 & 229176.25 $\pm$ 35245.26 & 98.33\% & 95.33\% & 92.33\% & 81.00\% & 52.00\% & 4.33\% \\ 
+%%\hline
+%%100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%2000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%\hline
+%\end{tabular}
+%\caption{Results for model: BP-CNN}
+%\end{table}
+%
+%
+%
+%
+%The results indicate that the BP-CNN model outperforms the baseline CNN22 model in terms of mean score and probabilities of achieving higher tile values.
+%
+%\subsubsection{CNN-CNN Model Results}
+%
+%The CNN-CNN model uses convolutional neural networks for both board and embedding layers. Figure~\ref{fig:CNN-CNN_score_analysis} shows the score analysis for CNN-CNN.
+%
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[width=0.8\textwidth]{Figures/CNN-CNN_score_analysis.pdf}
+%    \caption{Score analysis of the CNN-CNN model using 1-ply and 3-ply search strategies.}
+%    \label{fig:CNN-CNN_score_analysis}
+%\end{figure}
+%
+%Table~\ref{tab:CNN-CNN_results} presents the performance details of the CNN-CNN model.
+%
+%\begin{table}[h]
+%\centering
+%\small
+%\begin{tabular}{|c|c|c|c|c|c|c|c|}
+%\hline
+%Weight & Mean Score $\pm$ Std Dev & 10 & 11 & 12 & 13 & 14 & 15 \\ 
+%\hline
+%100 & 123518.40 $\pm$ 14538.51 & 97.67\% & 95.33\% & 85.67\% & 60.33\% & 10.67\% & 0.00\% \\ 
+%200 & 125421.28 $\pm$ 9055.83 & 97.33\% & 94.00\% & 82.67\% & 57.33\% & 14.33\% & 0.00\% \\ 
+%300 & 155117.16 $\pm$ 21364.55 & 98.00\% & 95.33\% & 85.67\% & 64.67\% & 26.67\% & 1.00\% \\ 
+%400 & 207150.83 $\pm$ 39264.19 & 97.67\% & 95.00\% & 89.67\% & 75.33\% & 45.67\% & 4.00\% \\ 
+%500 & 187122.17 $\pm$ 23067.21 & 97.00\% & 93.67\% & 87.67\% & 73.00\% & 39.67\% & 1.00\% \\ 
+%600 & 180354.80 $\pm$ 20773.54 & 95.67\% & 93.67\% & 87.33\% & 71.00\% & 34.67\% & 1.00\% \\ 
+%700 & 215652.99 $\pm$ 8637.06 & 99.00\% & 97.67\% & 92.67\% & 81.00\% & 46.67\% & 2.00\% \\ 
+%800 & 227933.17 $\pm$ 24257.22 & 99.33\% & 96.67\% & 90.67\% & 80.00\% & 49.00\% & 5.67\% \\ 
+%900 & 199461.95 $\pm$ 14571.60 & 98.67\% & 96.67\% & 91.00\% & 79.00\% & 41.33\% & 2.00\% \\ 
+%1000 & 204079.85 $\pm$ 14180.17 & 96.67\% & 95.33\% & 92.00\% & 78.67\% & 40.67\% & 3.67\% \\ 
+%1100 & 210719.11 $\pm$ 33347.48 & 98.00\% & 96.00\% & 90.33\% & 76.67\% & 46.67\% & 3.33\% \\ 
+%1200 & 205681.59 $\pm$ 45217.50 & 98.33\% & 94.67\% & 90.00\% & 75.33\% & 43.67\% & 2.33\% \\ 
+%1300 & 184180.40 $\pm$ 19901.82 & 97.33\% & 95.67\% & 89.00\% & 70.33\% & 35.67\% & 2.00\% \\ 
+%1400 & 211879.07 $\pm$ 39293.90 & 97.33\% & 95.33\% & 89.00\% & 75.33\% & 43.67\% & 5.00\% \\ 
+%1500 & 199795.55 $\pm$ 25589.66 & 98.33\% & 96.67\% & 91.67\% & 76.00\% & 42.00\% & 2.33\% \\ 
+%1600 & 237884.43 $\pm$ 11703.20 & 97.33\% & 96.00\% & 92.67\% & 81.33\% & 51.67\% & 6.33\% \\ 
+%1700 & 219494.99 $\pm$ 26714.43 & 97.33\% & 95.67\% & 92.00\% & 78.67\% & 48.33\% & 5.67\% \\ 
+%1800 & 204318.83 $\pm$ 53706.16 & 98.67\% & 97.00\% & 88.67\% & 74.33\% & 42.67\% & 4.67\% \\ 
+%1900 & 242762.71 $\pm$ 26780.32 & 96.67\% & 95.67\% & 91.33\% & 82.33\% & 52.00\% & 8.00\% \\ 
+%2000 & 232277.81 $\pm$ 20482.19 & 99.00\% & 97.67\% & 94.00\% & 81.33\% & 49.33\% & 6.00\% \\ 
+%%\hline
+%%100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%2000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%\hline
+%\end{tabular}
+%\caption{Results for model: CNN-CNN}
+%\end{table}
+%
+%
+%
+%The CNN-CNN model demonstrates significant improvements over the baseline, especially in achieving higher tile values.
+%
+%\subsubsection{FC-CNN Model Results}
+%
+%The FC-CNN model combines fully connected layers with convolutional layers. Figure~\ref{fig:FC-CNN_score_analysis} depicts the score analysis for FC-CNN.
+%
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[width=0.8\textwidth]{Figures/FC-CNN_score_analysis.pdf}
+%    \caption{Score analysis of the FC-CNN model using 1-ply and 3-ply search strategies.}
+%    \label{fig:FC-CNN_score_analysis}
+%\end{figure}
+%
+%Table~\ref{tab:FC-CNN_results} shows the detailed results for the FC-CNN model.
+%
+%\begin{table}[h]
+%\centering
+%\small
+%\begin{tabular}{|c|c|c|c|c|c|c|c|}
+%\hline
+%Weight & Mean Score $\pm$ Std Dev & 10 & 11 & 12 & 13 & 14 & 15 \\ 
+%\hline
+%100 & 125491.49 $\pm$ 9009.83 & 94.67\% & 90.33\% & 82.00\% & 60.00\% & 14.00\% & 0.00\% \\ 
+%200 & 157907.61 $\pm$ 28514.71 & 96.00\% & 93.00\% & 87.33\% & 72.00\% & 23.33\% & 0.67\% \\ 
+%300 & 183497.93 $\pm$ 32506.76 & 97.00\% & 93.33\% & 87.67\% & 71.67\% & 37.33\% & 1.67\% \\ 
+%400 & 156054.71 $\pm$ 65530.75 & 95.33\% & 88.00\% & 79.00\% & 61.00\% & 29.67\% & 0.33\% \\ 
+%500 & 221931.61 $\pm$ 29386.88 & 99.33\% & 98.33\% & 95.00\% & 79.33\% & 47.67\% & 4.33\% \\ 
+%600 & 179707.73 $\pm$ 65129.62 & 97.33\% & 92.00\% & 86.33\% & 66.67\% & 36.67\% & 2.00\% \\ 
+%700 & 200172.72 $\pm$ 39080.43 & 96.67\% & 94.00\% & 87.00\% & 73.00\% & 39.33\% & 4.00\% \\ 
+%800 & 214001.59 $\pm$ 21045.46 & 99.67\% & 97.00\% & 95.00\% & 78.33\% & 45.00\% & 3.00\% \\ 
+%900 & 212006.35 $\pm$ 8004.90 & 98.67\% & 95.33\% & 90.67\% & 78.33\% & 45.67\% & 2.67\% \\ 
+%1000 & 231810.56 $\pm$ 38304.73 & 99.00\% & 96.33\% & 92.67\% & 81.67\% & 50.33\% & 4.67\% \\ 
+%1100 & 222841.72 $\pm$ 3699.94 & 98.00\% & 96.00\% & 89.67\% & 79.33\% & 46.67\% & 4.00\% \\ 
+%1200 & 208127.67 $\pm$ 41174.76 & 97.67\% & 95.67\% & 89.67\% & 76.33\% & 41.33\% & 4.67\% \\ 
+%1300 & 243124.49 $\pm$ 37851.66 & 99.33\% & 98.00\% & 92.67\% & 81.33\% & 50.67\% & 8.33\% \\ 
+%1400 & 195821.96 $\pm$ 42026.87 & 96.33\% & 94.00\% & 89.00\% & 70.67\% & 38.67\% & 4.67\% \\ 
+%1500 & 206400.49 $\pm$ 20282.42 & 96.67\% & 94.00\% & 87.33\% & 76.00\% & 44.33\% & 3.33\% \\ 
+%1600 & 217994.05 $\pm$ 33070.31 & 97.67\% & 95.67\% & 91.67\% & 81.67\% & 47.00\% & 3.00\% \\ 
+%1700 & 215019.60 $\pm$ 41462.85 & 97.67\% & 93.00\% & 88.00\% & 77.00\% & 50.33\% & 3.00\% \\ 
+%1800 & 248575.16 $\pm$ 34793.57 & 98.67\% & 98.00\% & 94.67\% & 84.33\% & 53.00\% & 7.33\% \\ 
+%1900 & 210382.09 $\pm$ 26520.70 & 98.67\% & 95.33\% & 91.67\% & 74.67\% & 45.33\% & 4.67\% \\ 
+%2000 & 197239.25 $\pm$ 50388.74 & 94.67\% & 88.67\% & 82.67\% & 72.00\% & 41.33\% & 4.33\% \\ 
+%%\hline
+%%100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%2000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%\hline
+%\end{tabular}
+%\caption{Results for model: FC-CNN}
+%\end{table}
+%
+%The FC-CNN model achieves the best performance among all the models, with higher mean scores and probabilities of reaching high tile values.
+%
+%\subsubsection{T-CNN Model Results}
+%
+%The T-CNN model integrates temporal convolutional networks. Figure~\ref{fig:T-CNN_score_analysis} illustrates the score analysis for T-CNN.
+%
+%\begin{figure}[h]
+%    \centering
+%    \includegraphics[width=0.8\textwidth]{Figures/T-CNN_score_analysis.pdf}
+%    \caption{Score analysis of the T-CNN model using 1-ply and 3-ply search strategies.}
+%    \label{fig:T-CNN_score_analysis}
+%\end{figure}
+%
+%Table~\ref{tab:T-CNN_results} provides the performance details of the T-CNN model.
+%
+%\begin{table}[h]
+%\centering
+%\small
+%\begin{tabular}{|c|c|c|c|c|c|c|c|}
+%\hline
+%Weight & Mean Score $\pm$ Std Dev & 10 & 11 & 12 & 13 & 14 & 15 \\ 
+%\hline
+%100 & 107596.08 $\pm$ 33992.38 & 96.67\% & 89.00\% & 75.33\% & 49.33\% & 10.67\% & 0.00\% \\ 
+%200 & 168215.45 $\pm$ 22513.73 & 98.33\% & 95.67\% & 87.00\% & 71.67\% & 30.67\% & 0.33\% \\ 
+%300 & 167877.81 $\pm$ 27852.63 & 96.00\% & 92.00\% & 85.67\% & 67.33\% & 29.67\% & 2.33\% \\ 
+%400 & 141578.91 $\pm$ 53291.95 & 92.00\% & 88.67\% & 78.67\% & 57.67\% & 24.67\% & 0.67\% \\ 
+%500 & 194555.55 $\pm$ 46040.71 & 98.67\% & 96.00\% & 89.67\% & 75.00\% & 38.67\% & 2.33\% \\ 
+%600 & 211520.61 $\pm$ 31085.52 & 98.33\% & 95.67\% & 89.33\% & 75.33\% & 46.33\% & 3.00\% \\ 
+%700 & 231139.40 $\pm$ 29851.28 & 98.33\% & 96.33\% & 90.33\% & 82.00\% & 51.33\% & 4.33\% \\ 
+%800 & 208894.51 $\pm$ 26059.80 & 97.67\% & 95.33\% & 88.00\% & 75.33\% & 42.33\% & 3.67\% \\ 
+%900 & 211323.40 $\pm$ 33379.22 & 98.00\% & 96.00\% & 90.33\% & 76.00\% & 38.67\% & 7.67\% \\ 
+%1000 & 237911.25 $\pm$ 22015.30 & 98.67\% & 96.33\% & 93.67\% & 82.00\% & 51.00\% & 5.33\% \\ 
+%1100 & 226479.43 $\pm$ 17953.46 & 98.67\% & 96.67\% & 92.33\% & 79.67\% & 46.33\% & 6.33\% \\ 
+%1200 & 227655.96 $\pm$ 15343.51 & 98.00\% & 96.67\% & 89.67\% & 79.33\% & 50.33\% & 5.00\% \\ 
+%1300 & 222061.00 $\pm$ 41247.77 & 98.00\% & 95.33\% & 89.67\% & 79.33\% & 47.33\% & 5.00\% \\ 
+%1400 & 244088.17 $\pm$ 54904.61 & 98.00\% & 96.33\% & 93.00\% & 80.33\% & 51.00\% & 9.00\% \\ 
+%1500 & 229191.33 $\pm$ 32217.19 & 96.00\% & 93.67\% & 88.00\% & 73.33\% & 50.33\% & 6.67\% \\ 
+%1600 & 209180.28 $\pm$ 23475.51 & 95.67\% & 89.00\% & 84.00\% & 76.00\% & 43.67\% & 4.00\% \\ 
+%1700 & 237779.36 $\pm$ 25046.50 & 99.00\% & 98.67\% & 96.00\% & 83.67\% & 52.33\% & 4.67\% \\ 
+%1800 & 215881.92 $\pm$ 61481.64 & 97.33\% & 95.67\% & 88.33\% & 74.67\% & 44.00\% & 7.00\% \\ 
+%1900 & 212279.63 $\pm$ 23244.10 & 98.67\% & 96.33\% & 91.00\% & 73.00\% & 42.67\% & 6.00\% \\ 
+%2000 & 253898.08 $\pm$ 29368.71 & 98.67\% & 97.33\% & 94.67\% & 82.33\% & 55.33\% & 8.33\% \\ 
+%%\hline
+%%100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1100 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1200 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1300 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1400 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1500 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1600 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1700 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1800 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%1900 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%%2000 & 0.00 $\pm$ 0.00 & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% & 0.00\% \\ 
+%\hline
+%\end{tabular}
+%\caption{Results for model: T-CNN}
+%\end{table}
+%
+%
+%The T-CNN model shows competitive performance, with substantial improvements over the baseline model.
+%
+%\subsection{Comparison and Analysis of Model Performance}
+%
+%Figure~\ref{fig:Model_Comparison} compares the mean scores of all models over the training steps using 1-ply and 3-ply search strategies.
+%
+%%\begin{figure}[h]
+%%    \centering
+%%    \includegraphics[width=0.8\textwidth]{Figures/Model_Comparison.pdf}
+%%    \caption{Comparison of mean scores for all models using 1-ply and 3-ply search strategies.}
+%%    \label{fig:Model_Comparison}
+%%\end{figure}
+%
+%The FC-CNN model consistently outperforms the other models, achieving higher mean scores and probabilities of reaching higher tile values. Statistical significance tests (paired t-tests) confirm that the improvements are significant compared to the baseline model.
+%
+%\subsection{Summary}
+%
+%In this section, we have presented the experimental results of the Global Embedding methods. The FC-CNN model demonstrates the best overall performance, indicating the effectiveness of combining fully connected layers with convolutional neural networks in capturing the game state representations. The results suggest that the Global Embedding methods can significantly enhance the performance of the models in the 2048 game.
+
+\section{Experimental Results of Refining Evaluation Function} \label{sec:Refining_result}
+
+\subsection{Performance Metrics Overview}
+
+In this section, we present the experimental results of the methods that involve generating and training with accurate data. We evaluate the models using the mean score, standard deviation, and the probabilities of achieving specific tile values (from 1024 to 65536). The experiments include both training from scratch and fine-tuning approaches. The models are evaluated using 1-ply and 3-ply search strategies.
+
+\subsection{TDA-2ply Method Results}
+
+\subsubsection{Training from Scratch}
+
+The TDA-2ply method is trained from scratch using the FC-CNN architecture. Figure~\ref{fig:2ply-TD-afterstate_score_analysis} shows the score analysis of the model.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/2ply-TD-afterstate_score_analysis.pdf}
+    \caption{Score analysis of the 2-ply TD-afterstate model using 1-ply and 3-ply search strategies.}
+    \label{fig:2ply-TD-afterstate_score_analysis}
+\end{figure}
+
+Table~\ref{table:TDA-2ply 1-ply score} and Table~\ref{table:TDA-2ply 3-ply score} presents the detailed results, including the mean score, standard deviation, and the probabilities of achieving specific tile values.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+50 & 100462.69$\pm$28126.65 & 97.7\% & 92.0\% & 76.3\% & 43.3\% & 9.0\% & 0.0\% & 0.0\% \\ 
+100 & 106668.52$\pm$14907.26 & 92.3\% & 86.3\% & 74.7\% & 49.0\% & 11.3\% & 0.0\% & 0.0\% \\ 
+150 & 154903.35$\pm$17435.69 & 95.3\% & 91.3\% & 80.7\% & 59.7\% & 27.7\% & 0.7\% & 0.0\% \\ 
+200 & 150043.53$\pm$32935.40 & 97.7\% & 92.7\% & 83.3\% & 59.3\% & 25.3\% & 1.0\% & 0.0\% \\ 
+250 & 170497.37$\pm$38388.89 & 96.3\% & 91.3\% & 84.7\% & 66.7\% & 35.3\% & 1.0\% & 0.0\% \\ 
+300 & 187928.63$\pm$25668.91 & 97.3\% & 95.3\% & 89.3\% & 75.3\% & 37.3\% & 1.3\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-2ply (1-ply)}
+\label{table:TDA-2ply 1-ply score}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+50 & 291273.80$\pm$43955.81 & 100.0\% & 100.0\% & 99.0\% & 96.5\% & 72.0\% & 2.0\% & 0.0\% \\ 
+100 & 335165.30$\pm$22569.69 & 100.0\% & 100.0\% & 98.5\% & 94.5\% & 78.5\% & 10.5\% & 0.0\% \\ 
+150 & 407278.20$\pm$25737.46 & 100.0\% & 100.0\% & 98.5\% & 98.0\% & 89.5\% & 25.5\% & 0.0\% \\ 
+200 & 397389.88$\pm$53147.95 & 99.5\% & 99.5\% & 99.0\% & 97.5\% & 88.0\% & 23.0\% & 0.0\% \\ 
+250 & 441442.40$\pm$30571.28 & 100.0\% & 100.0\% & 99.0\% & 97.0\% & 88.5\% & 35.5\% & 0.0\% \\ 
+300 & 443455.54$\pm$9278.81 & 100.0\% & 100.0\% & 99.5\% & 98.5\% & 88.5\% & 36.0\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-2ply (3-ply)}
+\label{table:TDA-2ply 3-ply score}
+\end{table}
+
+
+
+
+
+
+\subsubsection{Fine-Tuning Approach}
+
+We fine-tune the 2-ply TD-afterstate model based on a pre-trained FC-CNN model. Figure~\ref{fig:2ply-TD-afterstate-finetuning_score_analysis} illustrates the score analysis after fine-tuning.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/2ply-TD-afterstate-finetuning_score_analysis.pdf}
+    \caption{Score analysis of the 2-ply TD-afterstate model with fine-tuning using 1-ply and 3-ply search strategies.}
+    \label{fig:2ply-TD-afterstate-finetuning_score_analysis}
+\end{figure}
+
+Table~\ref{table:TDA-2ply-refining 1-ply score} and Table~\ref{table:TDA-2ply-refining 3-ply score} provides the detailed results. TDA-2ply with refining method can reach $260,117.35$ for highest 1-ply result and $512,997.56$ for highest 3-ply result
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+2050 & 208623.95$\pm$51020.76 & 96.7\% & 94.3\% & 91.7\% & 82.3\% & 43.0\% & 2.7\% & 0.0\% \\ 
+2100 & 204190.07$\pm$59732.97 & 97.3\% & 94.0\% & 89.0\% & 75.0\% & 42.0\% & 3.0\% & 0.0\% \\ 
+2150 & 224610.17$\pm$27005.61 & 98.0\% & 95.0\% & 89.0\% & 76.3\% & 47.3\% & 7.0\% & 0.0\% \\ 
+2200 & 227819.08$\pm$87315.50 & 98.0\% & 94.0\% & 87.7\% & 75.0\% & 50.0\% & 7.3\% & 0.0\% \\ 
+2250 & 260117.35$\pm$9108.62 & 98.3\% & 97.7\% & 94.7\% & 87.3\% & 58.3\% & 8.0\% & 0.0\% \\ 
+2300 & 247929.75$\pm$31863.09 & 96.7\% & 93.7\% & 89.7\% & 82.3\% & 54.7\% & 7.3\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-2ply-refining (1-ply)}
+\label{table:TDA-2ply-refining 1-ply score}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+2050 & 483532.36$\pm$25167.10 & 100.0\% & 100.0\% & 99.5\% & 99.5\% & 94.5\% & 43.5\% & 0.0\% \\ 
+2100 & 446309.40$\pm$36122.90 & 100.0\% & 100.0\% & 100.0\% & 98.0\% & 90.0\% & 37.0\% & 0.0\% \\ 
+2150 & 512997.56$\pm$45863.78 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 92.0\% & 50.5\% & 0.0\% \\ 
+2200 & 434916.44$\pm$113815.24 & 100.0\% & 99.5\% & 99.5\% & 98.5\% & 95.5\% & 32.0\% & 0.0\% \\ 
+2250 & 471591.20$\pm$18535.04 & 100.0\% & 100.0\% & 99.5\% & 98.5\% & 91.5\% & 41.5\% & 0.0\% \\ 
+2300 & 500981.80$\pm$43006.03 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 95.0\% & 47.5\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-2ply-refining (3-ply)}
+\label{table:TDA-2ply-refining 3-ply score}
+\end{table}
+
+The fine-tuning approach significantly improves the model's performance, achieving higher mean scores and increased probabilities of reaching higher tile values.
+
+\subsubsection{Using moves with 2-ply search in TDA-2ply}
+
+In this part, we will show the result of TD-afterstate with moves after 2-ply search (hereinafter TDA-M-2ply).
+Table~\ref{table:afterstate1-2ply} shows the average network value and the average greedy search score.
+
+\begin{table}[t]
+ \caption{The network value for afterstates}
+ \label{table:afterstate1-2ply}
+ \centering
+ \begin{tabular}{l|c|c} \hline
+                                  & Network Value             & Score (Greedy Search)   \\ \hline
+ \textsf{TDA-M-2ply}   & $3.92\times10^{14}$ &   $2.41\times10^3$ \\
+ \textsf{TDA-2ply}      & $1.75\times10^{5}$   &  $2.60\times10^5$  \\ \hline
+ \end{tabular}
+\end{table}
+
+From the table, we observed severe overestimation issues.
+With TD learning and its variants, those evaluation values should match with the average score of the greedy play.
+However, the value after TDA-M-2ply was larger by several magnitude, with which we confirmed the presence of significant overestimation issues.
+
+Overestimation issues have been extensively studied in the field of reinforcement learning as highlighted in~\cite{van04} and~\cite{smit06}.
+Specifically, the issue was addressed in the context of Atari games using Q-learning, where the Double Q-learning algorithm effectively mitigated the overestimation~\cite{watk92,hass10}, as detailed by~\cite{jiang2021}.
+The principles of Double Q-learning might offer a potential solution to address the overestimation issues observed with the TDA-M-2ply method, we let the application Double (Q-)learning and its evaluation be our future work.
+
+
+\subsection{TD-Afterstate-Full Method Results}
+
+\subsubsection{Training from Scratch}
+
+The TD-afterstate-full method extends the 2-ply TD-afterstate method by considering the full afterstate. Figure~\ref{fig:TD-afterstate-full_score_analysis} presents the score analysis.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/TD-afterstate-full_score_analysis.pdf}
+    \caption{Score analysis of the TD-afterstate-full model using 1-ply and 3-ply search strategies.}
+    \label{fig:TD-afterstate-full_score_analysis}
+\end{figure}
+
+Table~\ref{table:TDA-full 1-ply score} and Table~\ref{table:TDA-full 3-ply score} show the detailed results for TDA-full with training from scratch.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+50 & 119027.07$\pm$16633.57 & 97.7\% & 93.7\% & 83.3\% & 56.3\% & 10.3\% & 0.0\% & 0.0\% \\ 
+100 & 175367.73$\pm$38843.98 & 98.7\% & 96.7\% & 90.7\% & 74.0\% & 32.3\% & 0.3\% & 0.0\% \\ 
+150 & 209030.67$\pm$15512.43 & 99.0\% & 98.7\% & 95.0\% & 82.0\% & 45.3\% & 1.3\% & 0.0\% \\ 
+200 & 222132.87$\pm$29498.06 & 98.0\% & 96.7\% & 92.7\% & 78.3\% & 49.7\% & 4.0\% & 0.0\% \\ 
+250 & 238519.33$\pm$23813.62 & 99.3\% & 98.0\% & 94.0\% & 82.3\% & 54.0\% & 5.3\% & 0.0\% \\ 
+300 & 240896.08$\pm$21316.22 & 97.3\% & 94.7\% & 87.7\% & 78.3\% & 51.3\% & 9.0\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-full (1-ply)}
+\label{table:TDA-full 1-ply score}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+50 & 283052.22$\pm$33620.02 & 100.0\% & 99.5\% & 98.0\% & 91.5\% & 69.0\% & 2.5\% & 0.0\% \\ 
+100 & 381856.68$\pm$46535.73 & 100.0\% & 100.0\% & 99.0\% & 96.5\% & 82.5\% & 21.5\% & 0.0\% \\ 
+150 & 419636.04$\pm$25865.40 & 100.0\% & 100.0\% & 98.5\% & 97.0\% & 90.0\% & 27.5\% & 0.0\% \\ 
+200 & 443519.80$\pm$29741.82 & 100.0\% & 100.0\% & 100.0\% & 99.0\% & 91.5\% & 33.0\% & 0.0\% \\ 
+250 & 469744.76$\pm$39442.11 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 91.0\% & 40.5\% & 0.0\% \\ 
+300 & 454379.50$\pm$43679.72 & 100.0\% & 100.0\% & 99.5\% & 98.0\% & 90.5\% & 38.0\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-full (3-ply)}
+\label{table:TDA-full 3-ply score}
+\end{table}
+
+
+\subsubsection{Fine-Tuning Approach}
+
+Fine-tuning the TD-afterstate-full model further enhances its performance. Figure~\ref{fig:TD-afterstate-full-finetuning_score_analysis} shows the score analysis after fine-tuning.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/TD-afterstate-full-finetuning_score_analysis.pdf}
+    \caption{Score analysis of the TD-afterstate-full model with fine-tuning using 1-ply and 3-ply search strategies.}
+    \label{fig:TD-afterstate-full-finetuning_score_analysis}
+\end{figure}
+
+Table~\ref{table:TDA-full-refining 1-ply score} and Table~\ref{table:TDA-full-refining 3-ply score} provide the detailed results. With the refining method, TDA-full can get the highest 1-ply result at $337,167.76$ and the highest 3-ply result at $ 544,596.52$
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+2050 & 268410.49$\pm$44396.64 & 97.0\% & 94.3\% & 93.3\% & 85.7\% & 59.7\% & 12.0\% & 0.0\% \\ 
+2100 & 302894.45$\pm$31924.79 & 98.7\% & 97.3\% & 93.7\% & 89.7\% & 71.0\% & 13.3\% & 0.0\% \\ 
+2150 & 325426.63$\pm$23418.75 & 99.7\% & 98.7\% & 96.7\% & 93.0\% & 74.3\% & 16.7\% & 0.0\% \\ 
+2200 & 289587.16$\pm$49703.17 & 97.0\% & 96.0\% & 92.3\% & 85.0\% & 64.7\% & 14.7\% & 0.0\% \\ 
+2250 & 337167.76$\pm$18231.69 & 100.0\% & 99.0\% & 96.7\% & 90.0\% & 74.3\% & 19.7\% & 0.0\% \\ 
+2300 & 308465.43$\pm$16558.97 & 99.0\% & 97.7\% & 96.3\% & 90.3\% & 68.0\% & 14.0\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-full-refining (1-ply)}
+\label{table:TDA-full-refining 1-ply score}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+2050 & 500123.64$\pm$22378.11 & 100.0\% & 100.0\% & 99.5\% & 99.5\% & 96.5\% & 46.0\% & 0.0\% \\ 
+2100 & 522455.76$\pm$37688.23 & 100.0\% & 100.0\% & 99.5\% & 99.5\% & 95.0\% & 49.0\% & 0.0\% \\ 
+2150 & 505479.60$\pm$25383.85 & 100.0\% & 100.0\% & 100.0\% & 98.5\% & 95.0\% & 44.5\% & 0.0\% \\ 
+2200 & 514478.80$\pm$18528.61 & 100.0\% & 100.0\% & 99.5\% & 99.0\% & 91.5\% & 49.5\% & 0.0\% \\ 
+2250 & 544596.52$\pm$34317.07 & 100.0\% & 100.0\% & 100.0\% & 99.0\% & 96.0\% & 58.5\% & 0.0\% \\ 
+2300 & 545302.60$\pm$30462.35 & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 97.5\% & 53.5\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: TDA-full-refining (3-ply)}
+\label{table:TDA-full-refining 3-ply score}
+\end{table}
+
+
+The fine-tuned TD-afterstate-full model achieves the highest mean scores among all models, demonstrating the effectiveness of generating and training with accurate data.
+
+\subsection{Comparison and Analysis of Method Performance}
+
+Figure~\ref{fig:Refining_Method_Comparison} compares the mean scores of all methods from refining using 1-ply and 3-ply search strategies.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/Refining_Method_Comparison.pdf}
+    \caption{Comparison of mean scores for all methods using 1-ply and 3-ply search strategies.}
+    \label{fig:Refining_Method_Comparison}
+\end{figure}
+
+The results show that the fine-tuned models consistently outperform the models trained from scratch. The TDA-full method with fine-tuning achieves the best performance, indicating that considering the full afterstate and leveraging pre-trained models significantly enhances the learning process.
+
+\subsection{Summary}
+
+In this section, we presented the experimental results of the methods involving generating and training with accurate data. The fine-tuning approaches demonstrate substantial improvements over training from scratch. The TD-afterstate-full method with fine-tuning achieves the highest mean scores and probabilities of reaching higher tile values, confirming the effectiveness of our proposed methods.
+
+\section{Experimental Results of Reducing Value Gaps}
+
+\subsection{Performance Metrics Overview}
+
+In this subsection, we present the experimental results of the methods that involve reducing value gaps. 
+We will show the average score performance and the average afterstate 1py value and 2-ply value.
+The average score for models is evaluated using 1-ply and 3-ply search strategies.
+
+\subsection{TDA-all Method Results}
+
+The TDA-all method is trained from the best checkpoint of TD-afterstate baseline method. Figure~\ref{fig:TDA-all-score} shows the greedy search score with the $95\%$ interval.
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/TDA-all-score.pdf}
+    \caption{Score analysis of the TDA-all method with fine-tuning using greedy 1-ply search strategies.}
+    \label{fig:TDA-all-score}
+\end{figure}
+
+From the greedy search scores shown in Figure~\ref{fig:TDA-all-score}, it is evident that the TDA-all method fails to converge and exhibits unstable performance throughout training. This observation confirms that expanding the updates to all afterstates does not directly translate into improved gameplay quality. Instead, the method quickly collapses due to severe overestimation. 
+
+Table~\ref{table:network value for afterstates} shows this issue by comparing the average 1-ply afterstate values obtained from 100 games at the end of training. While the baseline TD-afterstate method produces a reasonable estimate of $1.58 \times 10^{5}$, the TDA-all network value is $1.12 \times 10^{14}$. This result shows that TDA-all severely overestimates the values of afterstates, leading to failed training outcomes and confirming the necessity of corrective strategies such as DDQN TDA-all.
+
+\begin{table}[h] 
+\caption{The network value for afterstates} 
+\label{table:network value for afterstates} 
+\centering \begin{tabular}{l|c} \hline 
+& Network Value \\ \hline 
+\textsf{TDA} & $1.58\times10^{5}$ \\ 
+\textsf{TDA-all} & $1.12\times10^{\mathbf{14}}$ \\ \hline 
+\end{tabular} 
+\end{table}
+
+\subsection{DDQN TDA-all Method Results}
+
+The DDQN TDA-all method is trained from the best checkpoint of the TD-afterstate baseline method. Figure~\ref{fig:DDQN-TDA-all-score} shows the greedy search score with the $95\%$ confidence interval.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/DDQN-TDA-all-score.pdf}
+    \caption{Score analysis of the DDQN TDA-all method with fine-tuning using greedy 1-ply search strategies.}
+    \label{fig:DDQN-TDA-all-score}
+\end{figure}
+
+From the greedy search scores shown in Figure~\ref{fig:DDQN-TDA-all-score}, it is clear that DDQN TDA-all avoids the training failure observed in TDA-all. Instead, the method shows a stable performance, with scores gradually increasing during training and eventually reaching a plateau. This demonstrates that separating action selection and evaluation provides a more reliable basis for subsequent value analysis.
+
+Figure~\ref{fig:DDQN-TDA-all-valuegap} shows the differences between 2-ply and 1-ply values from afterstates of different ranks. The curves correspond to the different ranked afterstates. As shown in the figure, DDQN TDA-all successfully alleviates the value gap problem: the differences between 2-ply and 1-ply values remain relatively small and stable throughout training, in contrast to the severe divergence observed in TDA-all.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figures/DDQN-TDA-all-valuegap.pdf}
+    \caption{Value differences between 2-ply and 1-ply afterstates for different ranks under DDQN TDA-all training.}
+    \label{fig:DDQN-TDA-all-valuegap}
+\end{figure}
+
+Figure~\ref{fig:DDQN-TDA-all-values} shows the 1-ply and 2-ply values of afterstates across different ranks during DDQN TDA-all training. Compared with the baseline TD-afterstate method, we find an initial increase in values at the early stage of training. As training progresses, the values gradually decrease and become stabilize. Importantly, no severe overestimation is observed in any rank, indicating that DDQN TDA-all successfully controls the value escalation problem that caused TDA-all to collapse. In addition, the figure shows a clear rank-based trend: higher-ranked afterstates consistently exhibit lower overall values than lower-ranked ones, while the gap between 1-ply and 2-ply curves remains small.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figures/DDQN-TDA-all-values.pdf}
+    \caption{1-ply and 2-ply values of afterstates across different ranks under DDQN TDA-all training.}
+    \label{fig:DDQN-TDA-all-values}
+\end{figure}
+
+\subsection{DDQN TDA-all with TDA-full Method Results}
+
+To further examine the effectiveness of DDQN TDA-all, we selected the checkpoint with the best 1-ply score obtained from DDQN TDA-all training and continued training it under the TDA-full method. Figure~\ref{fig:DDQN-TDA-full-score}, Table~\ref{table:DDQN TDA-all with TDA-full 1-ply score}, and Table~\ref{table:DDQN TDA-all with TDA-full 3-ply score} present the performance of this setup, evaluated with both 1-ply greedy search and 3-ply expectimax search. The results show that the agent improves during training, achieving a maximum score of $364{,}083.16$ under 1-ply greedy search and $563{,}511.42$ under 3-ply expectimax search. These findings indicate that combining DDQN TDA-all with TDA-full can lead to competitive gameplay performance across different search depths.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/DDQN-TDA-full-score.pdf}
+    \caption{Score analysis of DDQN TDA-all combined with TDA-full.}
+    \label{fig:DDQN-TDA-full-score}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+0 & 303499.24$\pm$21767.76 & 99.7\% & 99.0\% & 97.3\% & 92.3\% & 68.0\% & 12.0\% & 0.0\% \\ 
+50 & 295811.51$\pm$25603.30 & 99.3\% & 98.0\% & 96.0\% & 87.7\% & 64.7\% & 14.3\% & 0.0\% \\ 
+100 & 313761.40$\pm$38575.93 & 99.3\% & 98.3\% & 96.3\% & 87.0\% & 66.7\% & 17.0\% & 0.0\% \\ 
+150 & 298340.76$\pm$19677.31 & 98.7\% & 97.3\% & 95.3\% & 87.3\% & 65.0\% & 14.0\% & 0.0\% \\ 
+200 & 321576.51$\pm$6690.58 & 99.7\% & 99.0\% & 98.0\% & 92.0\% & 72.3\% & 16.0\% & 0.0\% \\ 
+250 & 325826.47$\pm$20722.84 & 99.0\% & 98.3\% & 95.7\% & 89.0\% & 74.3\% & 16.0\% & 0.0\% \\ 
+300 & 329643.47$\pm$14634.97 & 98.0\% & 97.7\% & 95.3\% & 89.7\% & 73.3\% & 19.0\% & 0.0\% \\ 
+350 & 361654.55$\pm$20111.14 & 99.3\% & 98.0\% & 96.3\% & 92.3\% & 75.3\% & 26.7\% & 0.0\% \\ 
+400 & 322033.37$\pm$29150.98 & 99.3\% & 98.0\% & 95.0\% & 88.3\% & 71.3\% & 18.3\% & 0.0\% \\ 
+450 & 364083.16$\pm$35717.59 & 100.0\% & 99.7\% & 99.3\% & 94.7\% & 77.7\% & 23.3\% & 0.0\% \\ 
+500 & 316883.52$\pm$26569.37 & 98.3\% & 96.3\% & 95.3\% & 89.0\% & 70.7\% & 16.3\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: DDQN TDA-all with TDA-full (1-ply)}
+\label{table:DDQN TDA-all with TDA-full 1-ply score}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|c|rrrrrrr@{}}
+\hline
+weight & Mean$\pm$SD & 1024 & 2048 & 4096 & 8192 & 16384 & 32768 & 65536 \\ 
+\hline
+0 & 507264.26$\pm$7332.43 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 94.5\% & 49.0\% & 0.0\% \\ 
+50 & 529431.42$\pm$24315.57 & 100.0\% & 100.0\% & 99.0\% & 98.0\% & 93.5\% & 55.0\% & 0.0\% \\ 
+100 & 518683.22$\pm$30630.67 & 100.0\% & 100.0\% & 99.5\% & 99.0\% & 95.0\% & 49.5\% & 0.0\% \\ 
+150 & 522082.64$\pm$36717.67 & 99.5\% & 99.5\% & 99.5\% & 98.0\% & 94.0\% & 51.5\% & 0.0\% \\ 
+200 & 544052.58$\pm$28506.66 & 100.0\% & 100.0\% & 99.5\% & 99.5\% & 94.5\% & 55.5\% & 0.0\% \\ 
+250 & 544275.90$\pm$34773.35 & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 96.0\% & 57.5\% & 0.0\% \\ 
+300 & 529597.56$\pm$14647.45 & 100.0\% & 100.0\% & 99.5\% & 99.0\% & 94.5\% & 52.5\% & 0.0\% \\ 
+350 & 563511.42$\pm$61028.47 & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 98.0\% & 58.5\% & 0.0\% \\ 
+400 & 546678.04$\pm$24302.39 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 97.5\% & 53.5\% & 0.0\% \\ 
+450 & 538387.74$\pm$35115.10 & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 95.0\% & 53.0\% & 0.0\% \\ 
+500 & 547542.34$\pm$30202.20 & 100.0\% & 100.0\% & 100.0\% & 99.5\% & 95.0\% & 56.5\% & 0.0\% \\ 
+\hline
+\end{tabular}
+\caption{Results for model: DDQN TDA-all with TDA-full (3-ply)}
+\label{table:DDQN TDA-all with TDA-full 3-ply score}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure~\ref{fig:DDQN-TDA-full-valuegap} shows the differences between 2-ply and 1-ply values for afterstates of different ranks when continuing training with TDA-full from the best DDQN TDA-all checkpoint. While the previous results shown that the refined agent achieved higher gameplay scores, this figure reveals that the value gaps increase again during TDA-full training. In particular, the differences for higher-ranked afterstates (e.g., 3rd and 4th) grow substantially as training progresses, indicating that performance improvement comes at the cost of reintroducing the value overestimation problem that DDQN TDA-all initially mitigated.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Figures/DDQN-TDA-full-valuegap.pdf}
+    \caption{Value differences between 2-ply and 1-ply afterstates across different ranks when refining DDQN TDA-all with TDA-full.}
+    \label{fig:DDQN-TDA-full-valuegap}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\section{Discussion}
+
+In this chapter, we have presented the experimental results of various models and methods applied to the game 2048. Our primary objective was to enhance the performance of the models by incorporating global embedding techniques and generating accurate training data. The results demonstrate that our approaches significantly improve the models' performance compared to the baseline.
+
+\subsection{Effectiveness of Global Embedding Methods}
+
+The experimental results indicate that all global embedding methods outperform the baseline CNN22 model. Specifically, models such as BP-CNN, CNN-CNN, FC-CNN consistently achieve higher mean scores during gameplay. The incorporation of global embeddings allows the models to capture more comprehensive features of the game state, leading to better decision-making and strategy formulation.
+
+The FC-CNN model, in particular, shows the most significant improvement over the baseline with the best 1-ply score reaching $248{,}575.16$ and the best 3-ply expectimax score reaching $486{,}998.62$. By combining fully connected layers with convolutional neural networks, the model effectively learns complex patterns and representations of the game state. This suggests that integrating different neural network architectures can enhance the model's ability to generalize and perform better in the game.
+
+\subsection{Effectiveness of Refining Evaluation Function}
+
+Our experiments with the TD-afterstate-full and 2-ply TD-afterstate methods reveal that both approaches achieve better results than the standard TD-afterstate method. The fine-tuned TD-afterstate-full model attains the highest mean scores among all evaluated models. This improvement can be attributed to the generation of accurate training data, which provides the model with better quality information for learning.
+
+By considering the full afterstate in the TDA-full method, the model gains a more detailed understanding of the potential future game states resulting from its actions. 
+TDA-full method get the best performance with the best 1-ply score reaching $337{,}167.76$ and the best 3-ply expectimax score reaching $545{,}302.60$.
+This comprehensive perspective enables the model to make more informed decisions, leading to improved performance. Additionally, fine-tuning the models using pre-trained networks further enhances their capabilities, as it allows the models to leverage previously learned features and adapt to new data more efficiently.
+
+\subsection{Effectiveness of Reducing Value Gaps}
+
+Our experiments with TDA-all and DDQN TDA-all reveal clear differences in their ability to handle value estimation. While TDA-all attempts to address insufficient exploration by updating all possible afterstates, it suffers from severe overestimation and ultimately fails to converge. In contrast, DDQN TDA-all effectively mitigates this problem by separating action selection and evaluation, resulting in more stable training curves and controlled value estimates. Although DDQN TDA-all does not directly target score maximization, its success in reducing value gaps provides a more reliable foundation for subsequent refinement with methods such as TDA-full.
+
+In addition, we further examined the effectiveness of combining DDQN TDA-all with TDA-full refinement. Starting from the best checkpoint of DDQN TDA-all, the model continued training under the TDA-full method. The results show that this combination achieves stable improvements in gameplay performance, with the best 1-ply score reaching $364{,}083.16$ and the best 3-ply expectimax score reaching $563{,}511.42$. These scores outperform the baseline TDA-all and are competitive with other refined models. However, value analysis also reveals that while TDA-full training enhances final performance, it reintroduces value gaps again, especially for higher-ranked afterstates. This indicates that DDQN TDA-all successfully provides a robust starting point, but additional mechanisms are needed to fully balance both performance gains and stable value estimation during further refinement.
+
+
+\subsection{Comparison with the related method}
+
+\begin{table*}[t]
+  \caption{Highest Score}
+  \label{table:highest}
+  \centering
+  \renewcommand{\arraystretch}{0.95}
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{c|c|c|c|c} \hline
+    Author        &   Network        & Training Method        &   Searching Method     &  score ($\times10^5$)    \\ \hline
+    \textsf{Antonoglou~\cite{Anto21}} &  \textsf{AlphaZero Network}  &  \textsf{AlphaZero Algorithm} & \textsf{24000 sims} &  $5.66$  \\ 
+    \hline
+    \multirow{3}{*}{\textsf{Guei~\cite{guei2021optimistic}}}
+       &  \multirow{3}{*}{\textsf{2-stage 8×6-tuple network}}  &  \multirow{3}{*}{MS-OTD+TC} & \textsf{1-ply} &  $3.89$  \\ 
+       & & & \textsf{3-ply} & $5.28$ \\
+       & & & \textsf{6-ply + D} & $5.85$ \\
+    \hline
+    \multirow{2}{*}{\textsf{Matsuzaki~\cite{Mats21}}}
+      &\multirow{2}{*}{\textsf{CNN22}} &\multirow{2}{*}{\textsf{TD-afterstate}}  & \textsf{1-ply} &  $1.74$     \\
+      &                                                  &                                                         & \textsf{3-ply} &  $3.80$     \\ \cline{1-5}
+    \multirow{6}{*}{\textsf{This work}}
+      &\multirow{2}{*}{\textsf{FC-CNN}} &\multirow{2}{*}{\textsf{TD-afterstate}}  &  \textsf{1-ply}   &  $2.49$     \\
+      &                                                  &                                                         & \textsf{3-ply} &  $4.87$     \\ \cline{2-5}
+      &\multirow{2}{*}{\textsf{FC-CNN}} &\multirow{2}{*}{\textsf{TD-afterstate + TDA-full}}  & \textsf{1-ply}    &  $3.37$     \\
+      &                                                  &                                                         & \textsf{3-ply} &  $5.45$     \\ \cline{2-5}
+      &\multirow{2}{*}{\textsf{FC-CNN}} &\textsf{TD-afterstate }  &  $\textsf{1-ply}$     &  $3.64$     \\
+      &                                                  &\textsf{+ TDA-all (DDQN based) + TDA-full}  & \textsf{3-ply} &  $5.64$     \\ 
+    \hline
+  \end{tabular}}
+\end{table*}
+
+Table~\ref{table:highest} compares our proposed methods with previously reported state-of-the-art approaches. Among DNN-based 2048 players, AlphaZero~\cite{Anto21} achieved the highest score prior to this study, while Matsuzaki’s CNN22 model~\cite{Mats21} remains the strongest open-source DNN-based baseline and serves as a key reference point in our evaluation. In contrast, Guei’s MS-OTD+TC method~\cite{guei2021optimistic}, built on large n-tuple networks, represents the best-performing 2048 agent overall.  
+
+When comparing under the same search conditions, our methods demonstrate clear advantages. Using FC-CNN with TD-afterstate, our model achieves higher 1-ply and 3-ply scores than the CNN22 baseline, showing the effectiveness of our training improvements. Further refinement with TDA-full yields additional gains, surpassing Matsuzaki’s results and approaching the performance of strong n-tuple agents. Finally, combining DDQN-based TDA-all with TDA-full produces the best outcome among our models, reaching a 3-ply score of $5.64 \times 10^5$, which is competitive with Guei’s results and closes the gap between DNN-based approaches and n-tuple methods. These results confirm that reducing value gaps and refining evaluation functions significantly improve the effectiveness of DNN-based 2048 players.
+
+
+\section{Conclusion}
+
+In this study, we explored various techniques to improve the performance of neural network models in playing the game 2048. Our approaches focused on these aspects: integrating global embedding methods, refining evaluation functions, and reducing value gaps.
+
+The experimental results demonstrate that all global embedding methods except T-CNN significantly outperform the baseline CNN22 model. The enhanced models effectively capture the global structure and patterns of the game state, leading to better decision-making and higher scores. Among them, the FC-CNN model achieves the best overall performance, indicating the effectiveness of combining fully connected layers with convolutional neural networks.
+
+Furthermore, the TDA-full and TDA-2ply methods show substantial improvements over the standard TD-afterstate approach. By generating and training with refining evaluation functions, these methods enable the models to make more informed decisions based on a comprehensive understanding of potential future states. Fine-tuning these models with pre-trained networks further enhances their performance, achieving the highest mean scores in our experiments.
+
+In addition, our investigation of TDA-all and its DDQN-based variant shows the importance of addressing value estimation stability. While TDA-all attempts to reduce value gaps by updating all possible afterstates, it suffers from severe overestimation and quickly fails during training. By incorporating the DDQN principle of separating action selection and evaluation, DDQN TDA-all effectively mitigates this issue, resulting in stable convergence and controlled value estimates. When further refined with TDA-full, the combined approach achieves competitive performance with the best n-tuple based methods, narrowing the gap between DNN-based and traditional search-driven 2048 agents.
+
+Overall, this work demonstrates that enhancing neural network architectures with global embeddings, refining evaluation functions, and reducing value gaps are all crucial for improving DNN-based 2048 players. Our best models not only surpass existing DNN baselines but also approach the performance of state-of-the-art n-tuple methods. These findings suggest that value stability and richer evaluation mechanisms are essential directions for future research, and they provide a solid foundation for developing more powerful deep reinforcement learning agents in 2048 and beyond.
+

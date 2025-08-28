@@ -1,0 +1,166 @@
+\chapter{Introduction}
+
+\section{Research Background}
+
+In recent years, the field of artificial intelligence (AI) has experienced significant advancements, particularly in deep learning and reinforcement learning. Deep Reinforcement Learning (Deep RL) combines the representation power of deep neural networks with the decision-making capabilities of reinforcement learning, enabling agents to learn optimal policies directly from high-dimensional sensory inputs. This synergy has led to remarkable achievements in various domains, including robotics, natural language processing, and notably, game AI.
+
+Game AI serves as an ideal testbed for developing and evaluating AI algorithms due to its well-defined rules and measurable outcomes. The successes of DeepMind's AlphaGo and AlphaZero \cite{silver2016mastering, silver2017mastering} have demonstrated the potential of Deep RL agents to achieve superhuman performance in complex strategic games like Go, Chess, and Shogi. These achievements are largely attributed to the agents' ability to effectively utilize vast amounts of data to learn sophisticated strategies.
+
+The game 2048 is a popular and challenging testbed for AI research. The game is easy to play but hard to master, making it still posing challenges for algorithmic agents. Unlike board games such as Go or Chess, 2048 is characterized by its randomness in tile generation and the necessity of long-term strategic planning. These properties closely resemble real-world decision-making scenarios, where outcomes are influenced by both stochastic factors and the ability to optimize over extended horizons. As such, 2048 provides a valuable platform for evaluating the robustness and generalization capabilities of reinforcement learning methods.
+
+
+\section{Research Question}
+
+The game 2048 is a single-player sliding block puzzle game that involves combining tiles with the same number to create higher-numbered tiles on a \(4 \times 4\) grid. The game's simplicity in rules contrasts with its strategic depth, making it a compelling subject for AI research. Developing an AI agent capable of achieving high scores in 2048 requires sophisticated decision-making and efficient data utilization methods to handle the randomness of tile placements and the exponential growth of tile values.
+
+Currently, methods based on N-tuple networks \cite{guei2021optimistic} have shown superior performance in the game 2048 compared to existing Deep RL approaches. This performance gap suggests that there are areas where Deep RL methods can be enhanced to better exploit the available data and improve learning efficiency.
+
+Key areas for improvement in Deep RL approaches include:
+
+\begin{itemize}
+    \item \textbf{Enhanced Utilization of Global Information:} Traditional neural network architectures, such as convolutional neural networks (CNNs), often focus on local feature extraction due to limited receptive fields. This limitation can hinder the network's ability to capture and utilize global contextual information essential for strategic decision-making in 2048. Enhancing the network's capacity to process global information may lead to better performance.
+
+    \item \textbf{Reduction of Variance and Inaccuracy in Training Data:} The stochastic nature of the game introduces significant variance in the training data, which can lead to unstable learning and suboptimal policy estimation. Developing methods to generate and utilize more accurate data can improve the agent's learning process and performance.
+    
+    \item \textbf{Enhanced Exploration Ability:} Exploration is a crucial part in reinforcement learning. By strengthening the exploration capability of agents, models can avoid being limited to only the best immediate actions and instead better evaluate a wider range of possible afterstates. This can lead to more stable and effective learning.
+
+
+\end{itemize}
+
+These areas for improvement are not exclusive to Deep RL methods; traditional approaches like N-tuple networks may also face similar challenges. However, focusing on these aspects within Deep RL offers the potential to enhance its performance and possibly surpass existing methods in the game 2048.
+
+This leads us to the central research question:
+
+\begin{center}
+    \textit{How can improved data utilization methods enhance the scoring performance of Deep Reinforcement Learning agents in game AI?}
+\end{center}
+
+To address this overarching question, we focus on two sub-questions:
+
+\begin{enumerate}
+    \item \textbf{Global Embeddings:} \textit{How does the implementation of global embeddings affect the performance of Deep Reinforcement Learning agents in game AI?}
+
+    \item \textbf{Refining Evaluation Functions:} \textit{How can agents achieve further performance improvement after reaching a performance plateau in game AI?}
+    
+    \item \textbf{Enhanced Exploration Ability:} \textit{How can improving the exploration ability of agents help to achieve more stable learning in game AI?}
+
+    
+\end{enumerate}
+
+\section{Research Objectives and Significance}
+
+The primary objective of this research is to enhance the data utilization methods in Deep RL agents to improve their performance in the game 2048. Specifically, the research aims to:
+
+\begin{enumerate}
+    \item \textbf{Enhance Global Information Utilization through Global Embeddings:} Develop neural network architectures that effectively integrate global embeddings to improve the model's ability to utilize global information present in the game state. This addresses the first sub-question by exploring the impact of global embeddings on agent performance.
+    
+    \item \textbf{Improve Training Stability through Refining Evaluation Functions:} Design methods that generate and leverage more accurate evaluation data, such as Full-width TD-afterstate and 2-ply TD-afterstate, to enhance the stability and quality of training after the baseline performance reaches a plateau. This addresses the second sub-question by exploring how refined evaluation functions can achieve further performance improvement.  
+
+    \item \textbf{Enhance Exploration Ability by Reducing Value Gaps:} Develop approaches such as TDA-all and DDQN TDA-all to update not only the best afterstate but also other possible afterstates, thereby mitigating overestimation and reducing value gaps. This addresses the third sub-question by investigating how improved exploration ability contributes to more stable learning in game AI.  
+
+\end{enumerate}
+
+The significance of this research lies in its potential contributions to both theoretical and practical aspects:
+
+\begin{itemize}
+    \item \textbf{Advancement of Deep RL Methodologies:} By focusing on data utilization, the research contributes to improving learning efficiency and effectiveness in Deep RL agents, providing insights into how agents can better leverage available data.
+
+    \item \textbf{Enhancement of Game AI Performance:} Improved data utilization methods can lead to higher-scoring agents in 2048 and potentially other games, demonstrating the practical benefits of the research in developing more competent AI agents.
+
+    \item \textbf{Broader Applications:} The findings can inform data utilization strategies in other domains where efficient and accurate data usage is critical, such as robotics, finance, and autonomous systems.
+
+\end{itemize}
+
+\section{Overview of Research Methods}
+
+To address the research questions, we propose three main methods centered around enhancing data utilization:
+
+\subsection{Global Embedding Techniques}
+
+We introduce global embedding techniques to improve the model's utilization of global information in the game state. By embedding global contextual information into the neural network architecture, we aim to provide the agent with a more comprehensive understanding of the game environment, leading to better decision-making.
+
+The implementation involves integrating global embeddings into the baseline CNN22 model, resulting in enhanced architectures such as:
+
+\begin{itemize}
+    \item \textbf{Bypass CNN (BP-CNN):} Incorporates positional information directly into the input layer by concatenating positional embeddings, enabling the network to utilize spatial context effectively.
+
+    \item \textbf{Fully Connected Embedding CNN (FC-CNN):} Utilizes fully connected layers to create a global embedding vector that encapsulates the overall state of the game board, which is then integrated with the convolutional layers.
+
+    \item \textbf{Convolutional Embedding CNN (CNN-CNN):} Adds convolutional layers dedicated to processing and embedding global information, leveraging convolutional operations to capture complex patterns across the entire board.
+
+    \item \textbf{Transformer Embedding CNN (T-CNN):} Employs a Transformer Encoder to capture global dependencies through self-attention mechanisms, effectively modeling the relationships between all tiles on the board.
+
+\end{itemize}
+
+These models are designed to investigate how the implementation of global embeddings affects the agent's performance by enhancing the utilization of global data, directly addressing the first sub-question.
+
+\subsection{Refining Evaluation Functions}
+
+We develop advanced training methodologies focused on refining evaluation functions to train the agent. By reducing variance and incorporating deeper search strategies, we aim to improve the stability and quality of the training data, enhancing the agent's learning process.
+
+The methods include:
+
+\begin{itemize}
+    \item \textbf{Full-width TD-afterstate  (TD-afterstate-full):} Reduces variance in the training data by considering all possible future states from a given afterstate, leading to more accurate value estimates and better utilization of available data.
+
+    \item \textbf{TD-afterstate with 2-ply search (2-ply TD-afterstate):} Extends the search depth to two plies, allowing the agent to account for a broader range of future scenarios and utilize deeper information in the data.
+
+\end{itemize}
+
+\subsection{Reducing Value Gaps}
+
+We design methods aimed at reducing value gaps, which arise from difference between 1-ply and 2-ply evaluations in the TD-afterstate framework. Exploration is a crucial component in reinforcement learning, and insufficient exploration often results in agents focusing only on the best afterstate, leaving other afterstates underutilized. This imbalance leads to value gaps and unstable learning. By enhancing the exploration ability of agents, we aim to improve the stability of training.
+
+The methods include:
+
+\begin{itemize}
+    \item \textbf{All-updated TD-afterstate (TDA-all):} Extends the TD-afterstate update rule by updating the values of all possible afterstates instead of only the best one. This encourages broader exploration and reduces the reliance on a single afterstate, but may suffer from severe overestimation in practice.
+
+    \item \textbf{Double Deep Q-Network based All-updated TD-afterstate (DDQN TDA-all):} Addresses the overestimation problem of TDA-all by separating action selection and action evaluation through two neural networks. This method alleviates value inflation, resulting in more stable learning and controlled value estimates.
+    
+\end{itemize}
+
+
+\section{Contributions}
+
+The main contributions of this thesis can be summarized as follows:
+
+\begin{itemize}
+    \item \textbf{Global Embedding:} We propose some enhanced neural network architectures (BP-CNN, FC-CNN, CNN-CNN, and T-CNN) that use global embeddings into the baseline CNN22 model, showing their effectiveness in improving the agent’s ability to utilize global information and outperforming our baseline method.
+
+    \item \textbf{Refining Evaluation Functions:} We introduce evaluation refinement techniques, including TD-afterstate-full and 2-ply TD-afterstate, that reduce variance in training data and improve the stability of learning. These methods enable agents to achieve further performance improvements even after the baseline has plateaued.
+
+    \item \textbf{Reducing Value Gaps:} We identify and analyze the value gap problem in TD-afterstate training and propose solutions, including TDA-all and DDQN TDA-all. The latter effectively mitigates overestimation issues and, when combined with TDA-full refinement, results in more stable learning and controlled value estimates.
+
+    \item \textbf{Overall Performance Improvement through Combined Methods:} By integrating the three directions above—global embeddings, refined evaluation functions, and value gap reduction—our best model (FC-CNN with TD-afterstate + DDQN TDA-all + TDA-full) achieves a 3-ply score of $5.64 \times 10^5$. This performance surpasses previous DNN-based approaches such as CNN22 ($3.80 \times 10^5$ at 3-ply) and narrows the gap with state-of-the-art n-tuple methods ($5.85 \times 10^5$ with 6-ply+D). These results demonstrate the effectiveness of enhancing data utilization in bridging the performance gap between DNN-based and traditional 2048 agents.
+\end{itemize}
+
+
+\section{Thesis Structure}
+
+The remainder of this thesis is organized as follows:
+
+\begin{itemize}
+    \item \textbf{Chapter 2: Literature Review} -- Provides a comprehensive review of relevant literature on data utilization in Deep RL, game AI, and existing approaches to the 2048 game. It discusses the strengths and limitations of current methods and identifies gaps that this research aims to address.
+
+    \item \textbf{Chapter 3: Methodology and Model Design} -- Details the proposed methods, focusing on how they enhance data utilization through global embeddings and accurate data generation. It explains the neural network architectures and algorithms developed for this research.
+
+    \item \textbf{Chapter 4: Experimental Setup} -- Describes the experimental framework, including the datasets used, training procedures, evaluation metrics, and implementation details. It outlines how the experiments are designed to test the effectiveness of the enhanced data utilization methods.
+
+    \item \textbf{Chapter 5: Results and Discussion} -- Presents the experimental results, providing a thorough analysis of how the proposed data utilization methods affect the performance of the Deep RL agents compared to baseline methods.
+
+    \item \textbf{Chapter 6: Conclusion and Future Work} -- Summarizes the main contributions of the research, discusses the implications of improved data utilization in Deep RL, addresses the limitations, and offers suggestions for future work.
+
+    \item \textbf{References} -- Lists all the academic sources and literature cited throughout the thesis.
+
+
+\end{itemize}
+
+
+
+
+\section{Summary}
+
+In summary, this research focuses on enhancing data utilization methods in Deep RL agents for game AI, specifically in the context of the game 2048. By addressing the challenges of effectively utilizing global information, refining evaluation functions, and reducing value gaps, we aim to improve agent performance. The findings from this research have the potential to contribute to the advancement of Deep RL methodologies and provide ideas into effective data utilization strategies across various domains.
+
+

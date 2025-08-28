@@ -1,0 +1,504 @@
+\chapter{Experiment Setup and Design}
+
+This chapter outlines the experimental setup and design employed to evaluate the proposed methods for enhancing 2048 game agents. It encompasses the hardware and software configurations, detailed descriptions of each experiment conducted, the evaluation metrics used, and considerations to ensure the reproducibility and reliability of the experiments.
+
+\section{Experimental Setup}\label{sec:experimental_setup}
+
+This section details the hardware and software configurations utilized in our experiments, providing the necessary context for understanding the implementation and performance of the proposed methods.
+
+\subsection{Programming Environment and Libraries}
+
+The implementation of our models and experiments was carried out using Python 3.11, leveraging the PyTorch deep learning framework for neural network development and training. For the neural network experiments, we utilized PyTorch version 2.1.1, which provides robust support for CUDA-enabled GPU acceleration, essential for handling the computational demands of training deep neural networks.
+
+Key libraries and tools used in our experiments include:
+
+\begin{itemize}
+    \item \textbf{Python}: 3.11.5
+    \item \textbf{PyTorch}: 2.1.1 
+    \item \textbf{TorchVision}: 0.16.1 (compatible with PyTorch 2.1.1)
+    \item \textbf{NumPy}: 1.26.2
+    \item \textbf{ONNX Runtime GPU}: 1.18.0
+    \item \textbf{SymPy}: 1.12.1
+    \item \textbf{Git}: 2.40.1
+    \item \textbf{GCC (GNU Compiler Collection)}: 11.4.0
+    \item \textbf{GNU Make}: 4.3
+\end{itemize}
+
+Additional libraries such as \texttt{requests}, \texttt{certifi}, \texttt{urllib3}, and \texttt{pillow} were used for various utility functions. The complete list of packages and their versions is managed using \texttt{conda} and is available in the environment configuration files provided in our repository.
+
+For neural network experiments, Python and PyTorch were the primary tools due to their flexibility and extensive support for deep learning applications. PyTorch's CUDA integration facilitated efficient training on GPU hardware.
+
+For the N-Tuple network experiments, we used C++ for its performance efficiency and control over system resources. The C++ code was compiled using GCC version 11.4.0, and the build process was managed with GNU Make version 4.3.
+
+Version control was managed using Git version 2.40.1, ensuring consistent code management and collaboration. All experiments were conducted in a Linux environment, specifically Ubuntu 22.04.3 LTS, to maintain consistency across different machines and to leverage the robustness of Linux for computational tasks.
+
+\subsection{Hardware Configuration}
+
+The experiments were conducted on machines equipped with the following hardware specifications:
+
+\begin{itemize}
+    \item \textbf{CPU}: Intel Core i7-9800X (8 cores / 16 threads) at 3.8 GHz
+    \item \textbf{Memory}: 128 GB DDR4 RAM
+    \item \textbf{GPU}: Two NVIDIA GeForce RTX 2080 Ti GPUs, each with 11 GB of VRAM
+    \item \textbf{Operating System}: Ubuntu 22.04.3 LTS
+\end{itemize}
+
+Although each machine was equipped with two GPUs, our experiments utilized only a single GPU per run to ensure consistency and reproducibility. The GPUs provided the necessary computational power to train the deep neural networks efficiently, especially for models requiring extensive computation like the TD-afterstate-full and 2-ply TD-afterstate methods.
+
+The CUDA toolkit version used was 12.3, compatible with our hardware and software configurations. CUDA facilitated GPU acceleration for neural network training, significantly reducing training times compared to CPU-only computations.
+
+For the neural network experiments:
+
+\begin{itemize}
+    \item GPU acceleration was enabled via PyTorch.
+    \item Training and inference processes leveraged the high parallelism of GPUs.
+    \item Memory management was carefully handled to accommodate the models within the 11 GB VRAM limit of the RTX 2080 Ti.
+\end{itemize}
+
+For the N-Tuple network experiments:
+
+\begin{itemize}
+    \item Implemented in C++ to maximize execution speed and efficiency.
+    \item GPU acceleration was not utilized, as the computational demands were sufficiently met by the CPU.
+    \item Multithreading was employed where appropriate to leverage the multi-core CPU architecture.
+\end{itemize}
+
+The hardware configuration was selected to balance computational efficiency with resource availability, ensuring that experiments could be completed in a reasonable timeframe without compromising the integrity of the results.
+
+\subsection{Common Experimental Settings}
+
+All neural network-based 2048 agents were trained using the same common experimental settings to ensure a fair comparison between different models. The training framework utilized a generator-trainer model based on prior work~\cite{Mats21}, implemented using the PyTorch deep learning library. The common settings are as follows:
+
+
+
+\begin{itemize}
+    \item \textbf{Multiprocessing:} Training data generation was handled by four parallel processes, each running gameplay using the latest neural network model. This approach accelerates data collection and improves the diversity of training samples.
+    \item \textbf{Jump Start:} Initial game boards were allowed to contain tiles with values exceeding the standard starting tiles. This technique helps the agent experience a wider range of game states during training.
+    \item \textbf{Restart:} After the end of each game, gameplay was restarted from the midpoint of the episode. This practice increases the number of training samples from different game stages without requiring complete game simulations each time.
+    \item \textbf{Batch Size:} The batch size for neural network training was set to 1024, balancing memory efficiency and convergence speed.
+    \item \textbf{Optimizer:} The Adam optimization algorithm \cite{adam} was employed for training, with an initial learning rate of $0.001$.
+
+\end{itemize}
+
+
+These common settings were chosen to enhance training efficiency and model performance, following best practices established in previous studies.
+
+%\section{Baseline Experiment: CNN22}
+%
+%The baseline experiment serves as a control against which the performance of the global embedding methods is compared. The baseline model used in our experiments is CNN22, as proposed by Matsuzaki and Fukushima \cite{Mats21}.
+%
+%\subsection{Network Architecture}
+%
+%CNN22 is a convolutional neural network designed specifically for the 2048 game, as detailed in Section~\ref{sec:Areas for Improvement}. The architecture comprises two convolutional layers followed by three fully connected layers. The input to CNN22 is a one-hot encoded tensor representing the game board state, with dimensions $4 \times 4 \times 18$, where each tile's value is encoded into an 18-dimensional one-hot vector. The network outputs a scalar value estimating the expected cumulative reward from the current afterstate until the end of the game.
+%
+%\subsection{Action Selection Strategy}
+%
+%During gameplay, the agent selects actions using a greedy strategy based on the estimated values from the network. The action at time step $t$ is chosen as:
+%
+%\begin{equation}
+%a_{t} = \arg\max_{a} \left( R(S_{t}, a) + V(S'_{t}) \right),
+%\label{eq:at}
+%\end{equation}
+%
+%where $S_{t}$ is the current state, $a$ is a possible action, $R(S_{t}, a)$ is the immediate reward obtained by applying action $a$ in state $S_{t}$, and $V(S'_{t})$ is the estimated value of the afterstate $S'_{t}$ resulting from action $a$.
+%
+%\subsection{Temporal Difference Afterstate (TD-afterstate) Learning Method}
+%
+%The network is trained using the TD-afterstate learning method, where the value function is updated based on the temporal difference between successive afterstates. The update rule is:
+%
+%\begin{equation}
+%V(S'_t) \leftarrow R(S_{t+1}, a_{t+1}) + V(S'_{t+1}),
+%\label{eq:tda}
+%\end{equation}
+%
+%where $R(S_{t+1}, a_{t+1})$ is the reward obtained by applying action $a_{t+1}$ in state $S_{t+1}$, and $V(S'_{t+1})$ is the estimated value of the next afterstate.
+%
+%\subsection{Implementation Details}
+%
+%For the baseline experiments, we implemented CNN22 following the methodology described by Matsuzaki and Fukushima \cite{Mats21} to ensure consistency and comparability. The network architecture is shown in Figure~\ref{fig:input}.
+%
+%\subsection{Training Procedure}
+%
+%The training data for CNN22 was generated using self-play with the standard TD-afterstate learning method. The agent played a large number of games, and the afterstate transitions were recorded to form the training dataset. The training procedure involved:
+%
+%\begin{enumerate}
+%    \item \textbf{Data Generation:} Collecting game episodes by allowing the agent to play using the greedy action selection strategy defined in Equation~\eqref{eq:at}.
+%    \item \textbf{Model Training:} Training the CNN22 model using the generated dataset, minimizing the MSE between the predicted values and the target cumulative rewards as per Equation~\eqref{eq:tda}.
+%    \item \textbf{Seed Variation:} To ensure the robustness and generalizability of our results, the baseline model was trained using four different random seeds. Each seed corresponds to a unique initialization of the neural network and training process. For each seed, the model was trained over $2 \times 10^{9}$ actions, resulting in four independently trained CNN22 models.
+%\end{enumerate}
+
+
+\section{Evaluation Methods}\label{sec:evaluation_methods}
+
+This section describes the methods used to evaluate the performance of each 2048 game agent. The evaluation employs two primary search strategies—greedy search and expectimax search—to assess the agents' decision-making capabilities and overall game performance. Additionally, the section outlines the evaluation metrics used to quantify performance and the statistical analysis methods employed to ensure the reliability of the results.
+
+\subsection{Evaluation Strategies}
+
+To evaluate the performance of the 2048 game agents, we employ two distinct search strategies: greedy search and expectimax search. These strategies provide insights into both immediate and long-term decision-making capabilities of the agents.
+
+\subsubsection{Greedy Search}
+
+Greedy search selects actions based solely on the highest predicted value from the neural network without any lookahead. The agent evaluates the immediate reward and the value of the resulting afterstate, choosing the action that maximizes the sum of these two quantities. Mathematically, the action selection at time step \( t \) is defined as:
+
+\begin{equation}
+a_{t} = \arg\max_{a} \left( R(S_{t}, a) + V(S'_{t}) \right),
+\label{eq:at}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item \( S_{t} \) is the current state,
+    \item \( a \) is a possible action,
+    \item \( R(S_{t}, a) \) is the immediate reward obtained by applying action \( a \) in state \( S_{t} \),
+    \item \( V(S'_{t}) \) is the estimated value of the afterstate \( S'_{t} \) resulting from action \( a \).
+\end{itemize}
+
+This strategy focuses on maximizing immediate gains without considering future consequences, providing a baseline measure of the agent's performance.
+
+\subsubsection{Expectimax Search}
+
+Expectimax search incorporates lookahead by evaluating potential future states up to a specified depth (ply). In our experiments, we utilize a 3-ply expectimax search. This method considers not only the immediate action but also the expected outcomes of subsequent actions, providing a more informed decision-making process that accounts for long-term rewards. The expectimax algorithm recursively applies the action selection and value estimation steps, as outlined in Algorithm~\ref{code:get_value}.
+
+\begin{algorithm}[H]
+\SetAlgoLined
+\caption{Evaluate Node at Specified Ply\_number}
+\label{code:get_value}
+\DontPrintSemicolon
+\SetKwFunction{FGetValue}{Get\_Value}
+\SetKwProg{Fn}{Function}{:}{}
+\SetKwIF{If}{ElseIf}{Else}{if}{:}{else if}{else}{}
+\SetKw{Return}{return}
+
+\BlankLine
+\Fn{\FGetValue{$node, ply\_number$}}{
+    \If{ply\_number == 0}{
+        \Return Network.predict($node$)\;
+    }
+    \ElseIf{node.is\_end\_state()}{
+        \Return 0\;
+    }
+    \ElseIf{node.is\_state()}{
+        \Return Max ($Get\_value(node.children[i], ply\_number) + reward[i]$)\;
+    }
+    \ElseIf{node.is\_afterstate()}{
+        \Return Average ($Get\_value(node.children[i], ply\_number-1) \times P[i]$)\;
+    }
+}
+\end{algorithm}
+
+\subsection{Evaluation Metrics}\label{sec:evaluation_metrics}
+
+To objectively assess the performance of the agents, we focus on the following key metrics:
+
+\begin{itemize}
+    \item \textbf{Average Game Score}: This metric represents the mean score achieved by the agent over a substantial number of game runs (e.g., 300 games) for each trained model. Given that each model is trained with a different random seed, we obtain four distinct average scores corresponding to the four seeds. The average game score serves as a reliable measure of the agent's overall performance and ability to maximize points within the game.
+    
+    \item \textbf{$95\%$ Confidence Interval}: This metric provides a statistical range within which the true mean performance of the agent is expected to fall with $95\%$ probability. By computing the interval around the sample mean score (based on repeated runs with different random seeds), we can assess the reliability and robustness of the agent’s performance estimates. A narrower interval indicates more stable outcomes across runs, while a wider interval reflects higher variability.
+    
+\item \textbf{95\% Confidence Interval and Standard Deviation across Seeds}: 
+This metric provides a statistical range ($95\%$ CI) for the mean performance of the agent and reports the standard deviation across different random seeds. Together, they offer insights into both the statistical reliability and robustness of the agent's performance.
+
+\end{itemize}
+
+These metrics provide a comprehensive understanding of the agents' performance by highlighting both their ability to achieve high scores and the consistency of these achievements across different training initializations. Focusing on the average game score and its variance allows for a clear comparison between the baseline model and the proposed global embedding methods, ensuring that any observed improvements are both significant and reliable.
+
+
+
+\subsection{Evaluation Procedure}
+
+To comprehensively evaluate the performance of the trained models, we implemented a structured evaluation procedure that systematically assesses each checkpoint of the models. The evaluation process is detailed as follows:
+
+\begin{enumerate}
+    \item \textbf{Checkpoint Selection}: 
+    - For each trained model, checkpoints were selected at every \(10^8\) actions during the training process. Given that each model was trained for \(2 \times 10^9\) actions, this resulted in 20 checkpoints per model.
+    
+    \item \textbf{Simulation Runs per Checkpoint}:
+    - For each selected checkpoint, the model was evaluated using two search strategies: 1-ply greedy search and 3-ply expectimax search.
+    - Specifically, for each checkpoint:
+        \begin{itemize}
+            \item \textbf{1-ply Greedy Search}: Conducted 75 independent game simulations. In each simulation, the agent selects actions based solely on the highest predicted value from the neural network without any lookahead.
+            \item \textbf{3-ply Expectimax Search}: Conducted 50 independent game simulations. In each simulation, the agent uses a 3-ply expectimax search strategy, which considers potential future states up to three steps ahead to make more informed decisions.
+        \end{itemize}
+    - This results in a total of 125 simulations per checkpoint (75 greedy + 50 expectimax).
+    
+    \item \textbf{Total Simulations}:
+    - With 20 checkpoints per model and 4 models (each trained with a different random seed), the total number of simulations conducted is:
+    \[
+    20 \text{ checkpoints/model} \times 4 \text{ models} \times 125 \text{ simulations/checkpoint} = 10,000 \text{ game simulations}
+    \]
+    
+    \item \textbf{Performance Metrics Recording}:
+    - For each simulation run, the following metrics were recorded:
+        \begin{itemize}
+            \item \textbf{Average Greedy Game Score}: The mean score achieved over the 75 greedy(1-ply) search runs.
+            \item \textbf{Average Expectimax Game Score}: The mean score achieved over the 50 expectimax 3-ply search runs.
+            \item \textbf{95\% Confidence Interval and Standard Deviation across Seeds}: The $95\%$ confidence interval of the average scores, together with the standard deviation across different random seeds, providing insight into both the statistical reliability and the robustness of the agent's performance.
+
+        \end{itemize}
+    
+
+\end{enumerate}
+
+Figure~\ref{fig:evaluation} depicts a comparison between the greedy and expectimax search strategies. In each strategy, aside from the action reward, the chosen action ``$a$" is determined solely based on the network value of the specific ``Afterstates'', as indicated by the blue lines in the figure.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figures/Greedy-Expectimax.pdf}
+    \caption{Comparison of Greedy and Expectimax Search Strategies. The maximal search depths are highlighted with blue lines, illustrating how actions are selected based on the network's valuation of afterstates.}
+    \label{fig:evaluation}
+\end{figure}
+
+
+
+
+
+\section{Experimental Setup for Global Embedding Methods} \label{sec:GE_experiment}
+
+In this section, we present the experimental evaluation of the proposed global embedding methods aimed at enhancing the performance of the 2048 game agent. The global embedding methods implemented include BP-CNN, FC-CNN, CNN-CNN, and T-CNN, each introducing distinct mechanisms to integrate global contextual information into the baseline CNN22 model. The experimental setup for these methods is detailed below.
+
+\subsection{Overview}
+
+The primary goal of the global embedding methods is to enhance the neural network's ability to comprehend and utilize global contextual information alongside local feature extraction. 
+Each method achieves this through different architectural modifications:
+
+\begin{itemize}
+    \item \textbf{BP-CNN (Bypass CNN)}: Augments the input representation by adding positional information to the tile value encoding.
+    \item \textbf{FC-CNN (Fully Connected Embedding CNN)}: Introduces fully connected layers to generate a global embedding vector, which is merged with the input before convolutional layers.
+    \item \textbf{CNN-CNN (Convolutional Embedding CNN)}: Adds additional convolutional layers dedicated to extracting global contextual features.
+    \item \textbf{T-CNN (Transformer Embedding CNN)}: Integrates a Transformer encoder layer to capture complex global dependencies.
+\end{itemize}
+
+Each method was evaluated under the same common experimental settings to ensure a fair comparison with the baseline CNN22 model.
+During gameplay, the agent selects actions using a greedy strategy based on the estimated values from the network. The action at time step $t$ is chosen as:
+
+\begin{equation}
+a_{t} = \arg\max_{a} \left( R(S_{t}, a) + V(S'_{t}) \right),
+\label{eq:at}
+\end{equation}
+
+$S_{t}$ is the current state, $a$ is a possible action, $R(S_{t}, a)$ is the immediate reward obtained by applying action $a$ in state $S_{t}$, and $V(S'_{t})$ is the estimated value of the afterstate $S'_{t}$ resulting from action $a$.
+
+The network is trained using the TD-afterstate learning method, where the value function is updated based on the temporal difference between successive afterstates. The update rule is:
+
+\begin{equation}
+V(S'_t) \leftarrow R(S_{t+1}, a_{t+1}) + V(S'_{t+1}),
+\label{eq:tda}
+\end{equation}
+
+$R(S_{t+1}, a_{t+1})$ is the reward obtained by applying action $a_{t+1}$ in state $S_{t+1}$, and $V(S'_{t+1})$ is the estimated value of the next afterstate.
+
+\subsection{Global Embedding Methods Implementation}
+
+In this subsection, we will show our experiment designing details for each method. Each method will be trained with 4 different random seed. We will first train each method for $5\times10^8$ actions and show the greedy average score for them. Then, we will train the best method for $2\times10^9$ actions to futher show the performance.
+
+\subsubsection{BP-CNN (Bypass CNN)}
+
+\paragraph{Implementation Details}
+
+BP-CNN augments the input tensor by concatenating additional channels representing the $x$ and $y$ coordinates of each tile. Specifically, the input tensor size is increased from $4 \times 4 \times 18$ to $4 \times 4 \times 26$. This augmentation provides the network with explicit spatial context, enhancing its ability to recognize and utilize spatial patterns critical for strategic decision-making.
+
+\paragraph{Training Procedure}
+
+The only modification was the augmented input tensor, ensuring that the network could leverage positional information effectively.
+
+\subsubsection{FC-CNN (Fully Connected Embedding CNN)}
+
+\paragraph{Implementation Details}
+
+FC-CNN introduces two fully connected layers to generate a global embedding vector from the flattened input tensor. This global embedding is then reshaped and concatenated with the original input before being fed into the convolutional layers. This approach allows the network to capture and integrate comprehensive game state information more effectively.
+
+\paragraph{Training Procedure}
+
+The addition of fully connected layers provided a robust mechanism for embedding global context, enhancing the network's decision-making capabilities.
+
+\subsubsection{CNN-CNN (Convolutional Embedding CNN)}
+
+\paragraph{Implementation Details}
+
+CNN-CNN adds two additional convolutional layers dedicated to extracting global contextual features. These layers process the augmented input tensor and produce a global embedding that is incorporated into the main convolutional layers. This design enables the network to capture complex spatial dependencies and global patterns across the game board.
+
+\paragraph{Training Procedure}
+
+The additional convolutional layers facilitated enhanced global feature extraction, improving the agent's strategic performance.
+
+\subsubsection{T-CNN (Transformer Embedding CNN)}
+
+\paragraph{Implementation Details}
+
+T-CNN integrates a Transformer encoder layer to capture global dependencies. The Transformer processes the enriched input sequence, leveraging its self-attention mechanism to model complex relationships across the entire board. The output embedding from the Transformer is then combined with the original input for subsequent processing.
+
+\paragraph{Training Procedure}
+
+The inclusion of a Transformer layer enabled the network to effectively capture and utilize global contextual information, enhancing strategic decision-making.
+
+
+\section{Experimental Setup for Refining Evaluation Functions}\label{Refining_experiment}
+
+\subsection{Overview}
+
+This section outlines the experimental design and procedures used to evaluate the enhanced training methods introduced in Section~\ref{Refining_method}. We focus on assessing the performance improvements of the 2-ply TD-afterstate method with various action selection strategies and the TD-afterstate-full method. The valuation network utilized in these experiments is the FC-CNN, identified as the best-performing network in the previous experimental setup. Two training approaches were employed: training from scratch and fine-tuning from pretrained checkpoints. This comprehensive evaluation ensures a thorough understanding of the effectiveness and robustness of the proposed methods.
+
+\subsection{Training Approaches}
+
+To evaluate the effectiveness of the proposed enhanced methods, we adopted the following two training approaches:
+
+\begin{enumerate}
+    \item \textbf{Training from Scratch}: Models were initialized with random weights and trained using the enhanced methods without any prior knowledge. This approach allows us to observe the initial learning capabilities and convergence behavior of the methods.
+    
+    \item \textbf{Fine-Tuning from Pretrained Checkpoints}: Models were initialized using the parameters from the final checkpoint of the baseline FC-CNN + TD-afterstate model trained over \(2 \times 10^9\) actions. The models were then further trained using the enhanced methods. This approach leverages previously learned representations to accelerate training and improve performance while conserving computational resources.
+\end{enumerate}
+
+
+\subsubsection{Purpose of Each Approach}
+
+Training from scratch was primarily conducted to demonstrate the initial performance of the various enhanced methods, providing a baseline for how well the methods can learn without any prior knowledge. Fine-tuning, on the other hand, represents the final performance of these methods when leveraging the knowledge acquired from the baseline model. This approach is crucial for achieving higher performance levels while conserving computational resources. To obtain more accurate results, a larger number of episodes were tested during the fine-tuning phase when evaluating the average scores of the experimental outcomes.
+
+\subsection{Experimental Procedures}
+
+\subsubsection{2-Ply TD-Afterstate Method Experiments}
+
+Initially, we focused on the 2-ply TD-afterstate method, experimenting with different action selection strategies to determine the most effective approach. The following steps were undertaken:
+
+\paragraph{Training Process}
+
+\begin{itemize}
+    \item \textbf{Training Duration}: Each model was trained for \(5 \times 10^8\) actions.
+    \item \textbf{Training Approaches}: Both training from scratch and fine-tuning were applied to each variant of the 2-ply TD-afterstate method.
+    \item \textbf{Checkpoint Intervals}: Checkpoints were saved every \(5 \times 10^7\) actions to monitor training progress.
+\end{itemize}
+
+\paragraph{Evaluation Procedure}
+
+At each checkpoint, the following evaluations were conducted:
+
+\begin{itemize}
+    \item \textbf{Training from Scratch}:
+    \begin{itemize}
+        \item \textbf{1-Ply Greedy Search}: Conducted 75 independent game simulations per seed using 1-ply greedy search, totaling 300 simulations across the four random seeds.
+        \item \textbf{3-Ply Expectimax Search}: Conducted 50 independent game simulations per seed using 3-ply expectimax search, totaling 200 simulations across the four random seeds.
+    \end{itemize}
+    
+    \item \textbf{Fine-Tuning}:
+    \begin{itemize}
+        \item \textbf{1-Ply Greedy Search}: Conducted 75 independent game simulations per seed, totaling 300 simulations.
+        \item \textbf{3-Ply Expectimax Search}: Conducted 50 independent game simulations per seed, totaling 200 simulations.
+    \end{itemize}
+\end{itemize}
+
+These evaluations allowed us to compare the performance of different action selection strategies within the 2-ply TD-afterstate method and to assess the benefits of fine-tuning over training from scratch.
+
+\subsubsection{TD-Afterstate-Full Method Experiments}
+
+Following the 2-ply experiments, we extended our investigation to include the TD-afterstate-full method. The experimental setup was similar to that of the 2-ply TD-afterstate method.
+
+\paragraph{Training Process}
+
+\begin{itemize}
+    \item \textbf{Training Duration}: Models were trained for \(5 \times 10^8\) actions.
+    \item \textbf{Training Approaches}: Both training from scratch and fine-tuning were applied.
+    \item \textbf{Checkpoint Intervals}: Checkpoints were saved every \(5 \times 10^7\) actions.
+\end{itemize}
+
+\paragraph{Evaluation Procedure}
+
+At each checkpoint, the following evaluations were conducted:
+
+\begin{itemize}
+    \item \textbf{1-Ply Greedy Search}: Conducted 75 simulations per seed using 1-ply greedy search, totaling 300 simulations.
+    \item \textbf{3-Ply Expectimax Search}: Conducted 50 simulations per seed using 3-ply expectimax search, totaling 200 simulations.
+\end{itemize}
+
+
+\subsection{Action Selection Strategies in 2-Ply TD-Afterstate Method}
+
+In the 2-ply TD-afterstate method, we explore two types of action selection strategies:
+
+\begin{enumerate}
+    \item \textbf{Standard Action Selection:} Following the traditional approach as described in Equation~\ref{eq:standard_action}, the action \( a_t \) is chosen to maximize the immediate reward and the estimated value of the resulting afterstate \( V(S'_t) \):
+    
+    \begin{equation}
+    a_t = \arg\max_{a} [ R(S_t, a) + V(S'_t) ].
+    \label{eq:standard_action}
+    \end{equation}
+    
+    This strategy maintains consistency with the baseline method and serves as a control to ensure variable consistency across experiments.
+    
+    \item \textbf{Deep Value-Based Action Selection:} To investigate whether actions selected through deeper searches can enhance training effectiveness, we introduce an alternative action selection strategy based on the deep value \( DV(S'_t) \):
+    
+    \begin{equation}
+    a_t = \arg\max_{a} [ R(S_t, a) + DV(S'_t) ].
+    \label{eq:2ply-at}
+    \end{equation}
+    
+    This approach selects actions that are expected to yield the highest cumulative reward over a deeper search horizon, potentially leading to more strategic gameplay.
+\end{enumerate}
+
+By evaluating these strategies, we aim to determine which approach leads to better performance in terms of average game score and consistency across different random seeds. The Standard Action Selection serves as a baseline for comparison, while the Deep Value-Based Action Selection explores the potential benefits of incorporating deeper value estimations into the decision-making process.
+
+\section{Experimental Setup for Reducing Value Gaps}\label{Reducing_Experiment}
+
+\subsection{Overview}
+
+This section presents the experimental design and procedures used to evaluate the enhanced training methods introduced in Section~\ref{value gap method}. Our focus is on reducing the value gaps that arise in the TD-afterstate training method. For all experiments, we employ the FC-CNN architecture, which was identified as the best-performing network in the previous experimental setup. Both methods are trained in a refining stage, starting from the best 1-ply score checkpoint obtained with TD-afterstate.
+
+\subsection{Experimental Procedures}
+
+\subsubsection{TDA-all Method Experiments}
+
+To evaluate the effectiveness of the TDA-all method, we conducted a series of experiments based on the refining setup described in the overview. The training started from the best 1-ply checkpoint obtained with TD-afterstate, and the network was further optimized using the TDA-all updating method. During this stage, all possible afterstates were updated at each step, allowing us to directly assess whether expanding updates beyond the best afterstate can reduce the observed value gaps.
+
+\paragraph{Training Process} 
+
+\begin{itemize}
+    \item \textbf{Initialization}: The TDA-all agent was initialized from the checkpoint that achieved the highest 1-ply score in the TD-afterstate training. This provides a strong baseline for refining instead of starting from random initialization.  
+    \item \textbf{Training Length}: We trained the agent with four different random seeds. Each run was trained for $3 \times 10^{8}$ actions. The relatively short training horizon was chosen because preliminary experiments showed severe performance degradation, so further training was not pursued.  
+    \item \textbf{Checkpoint Recording}: Each checkpoint was recorded every $0.5 \times 10^{8}$ actions to monitor the training dynamics.  
+\end{itemize}
+
+\paragraph{Evaluating Process}
+\begin{itemize}
+    \item \textbf{1-Ply Greedy Search}: Conducted 75 independent game simulations per seed (300 in total). This provides a stable estimate of the agent’s performance at different training stages.  
+    \item \textbf{1-Ply Value Check}: Conducted 75 independent game simulations per seed (300 in total). For each game, we averaged the estimated values of all chosen afterstates. This evaluation was only applied to the final checkpoint.  
+\end{itemize}
+
+\subsubsection{DDQN TDA-all Method Experiments}
+
+To evaluate the effectiveness of the DDQN TDA-all method, we conducted experiments under the refining setup described in the overview. Similar to the TDA-all experiments, the training started from the checkpoint that achieved the highest 1-ply score in the TD-afterstate training. By incorporating the DDQN updating strategy, we aimed to test whether the separation of action selection and action evaluation could mitigate the overestimation issue observed in TDA-all and further reduce value gaps.
+
+\paragraph{Training Process} 
+
+\begin{itemize}
+    \item \textbf{Initialization}: The DDQN TDA-all agent was initialized from the checkpoint that achieved the highest 1-ply score in the TD-afterstate training. This ensures a strong baseline for refining rather than starting from random initialization.  
+    \item \textbf{Training Length}: We trained the agent with four different random seeds. Each run was trained until the performance reached a plateau, with a total of $2.5 \times 10^{9}$ actions.  
+    \item \textbf{Checkpoint Recording}: Each checkpoint was recorded every $5 \times  10^{7}$ actions to monitor the training dynamics.  
+\end{itemize}
+
+\paragraph{Evaluating Process}
+
+\begin{itemize}
+    \item \textbf{1-Ply Greedy Search}: Conducted 75 independent game simulations per seed (300 in total). This provides a stable estimate of the agent’s performance.  
+    \item \textbf{Value Gap Analysis}: At each checkpoint, we performed 100 independent game simulations per seed (400 in total). For each game, we recorded the estimated values of both 1-ply and 2-ply afterstates and computed their differences. This analysis was designed to quantify the reduction of value gaps during training.  
+\end{itemize}
+
+\subsubsection{DDQN TDA-all with TDA-full Experiments}
+
+To further investigate the effect of combining methods, we selected the checkpoint with the best 1-ply score from DDQN TDA-all training and continued training it with the TDA-full method. This setup allows us to evaluate whether refining with TDA-full can further improve performance while observing the behavior of value estimation.
+
+\paragraph{Training Process} 
+
+\begin{itemize}
+    \item \textbf{Initialization}: The agent was initialized from the best 1-ply checkpoint obtained during DDQN TDA-all training. This ensures that the refinement starts from a stable and non-collapsed model.  
+    \item \textbf{Training Length}: We trained the agent with four different random seeds for a total of $5 \times 10^{8}$ actions under the TDA-full method.  
+    \item \textbf{Checkpoint Recording}: Each checkpoint was recorded every $5 \times 10^{7}$ actions to track the progress of the refinement process.  
+\end{itemize}
+
+\paragraph{Evaluating Process}
+
+\begin{itemize}
+    \item \textbf{1-Ply Greedy Search}: Conducted 75 independent game simulations per seed (300 in total) to provide a stable estimate of the baseline greedy performance.  
+    \item \textbf{3-Ply Expectimax Search}: Conducted 50 independent game simulations per seed (200 in total) to measure deeper lookahead performance.  
+    \item \textbf{Value Gap Analysis}: At each checkpoint, 100 independent game simulations per seed (400 in total) were run to record both 1-ply and 2-ply afterstate values. The differences were calculated to assess whether refining with TDA-full reintroduced value gaps.  
+\end{itemize}
+
+
+

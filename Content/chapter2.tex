@@ -1,0 +1,413 @@
+\chapter{Literature Review}
+
+\section{Introduction}
+
+A comprehensive literature review is crucial for situating the current research within the existing body of knowledge and identifying gaps that the study aims to address. In the field of artificial intelligence (AI), particularly in deep reinforcement learning (Deep RL) and game AI, significant advancements have been made over the past decade. Deep RL has demonstrated remarkable capabilities in learning complex behaviors in high-dimensional environments, leading to breakthroughs in areas such as robotics, natural language processing, and strategic game playing \citep{arulkumaran2017, franccois2018introduction}.
+
+Despite these successes, challenges persist in the efficient utilization of data to enhance learning efficiency and agent performance. In complex and stochastic environments, the way agents collect, process, and leverage data greatly impacts their ability to learn optimal policies \citep{li2017deep}. Inefficient data utilization can lead to slow learning, suboptimal performance, and an inability to generalize across different tasks or environments.
+
+In the domain of game AI, Deep RL has been instrumental in achieving superhuman performance in games like Go, Chess, and Shogi through models like AlphaGo and AlphaZero \citep{silver2016mastering, silver2017mastering}. However, certain games with unique challenges, such as the stochastic tile-placement game 2048, still present difficulties for Deep RL agents in matching or surpassing traditional methods \citep{guez2015investigation, schaul2015better}.
+
+This literature review explores the fundamental concepts of Deep RL and its integration with data utilization strategies. It examines the importance of effectively leveraging global information and generating accurate training data to improve agent performance. The review also delves into existing AI approaches to the game 2048, analyzing their strengths and limitations, particularly concerning data utilization and global information processing. By critically assessing current methodologies, this chapter aims to highlight the research gaps that the current study intends to address, setting the foundation for proposing enhanced data utilization methods in Deep RL agents for game AI.
+
+
+
+\section{Deep Reinforcement Learning}
+
+Deep reinforcement learning (Deep RL) is a subfield of machine learning that combines reinforcement learning (RL) with deep neural networks. This integration allows agents to learn optimal policies directly from high-dimensional sensory inputs, such as raw images, by approximating value functions or policies using deep learning architectures. Deep RL has achieved remarkable success in various domains, including game playing, robotics, and natural language processing \citep{Arulkumaran2017, Li2018}.
+
+\subsection{Fundamentals of Reinforcement Learning}
+
+Reinforcement learning is a computational approach to understanding and automating goal-directed learning and decision-making. In RL, an agent interacts with an environment $\mathcal{E}$ over discrete time steps. At each time step $t$, the agent observes a state $s_t \in \mathcal{S}$, selects an action $a_t \in \mathcal{A}$ according to a policy $\pi(a_t|s_t)$, receives a scalar reward $r_t$, and transitions to a new state $s_{t+1}$ \citep{SuttonBarto2018}.
+
+The objective of the agent is to learn a policy that maximizes the expected cumulative reward, also known as the return $G_t$. The return is typically defined as the discounted sum of future rewards:
+
+\[
+G_t = \sum_{k=0}^{\infty} \gamma^{k} r_{t+k+1},
+\]
+
+where $\gamma \in [0,1]$ is the discount factor determining the present value of future rewards \citep{SuttonBarto2018}.
+
+Two central concepts in RL are the state-value function $V^{\pi}(s)$ and the action-value function $Q^{\pi}(s,a)$, which estimate the expected return starting from state $s$ and state-action pair $(s, a)$, respectively, under policy $\pi$:
+
+\[
+V^{\pi}(s) = \mathbb{E}_{\pi} [ G_t | s_t = s ],
+\]
+
+\[
+Q^{\pi}(s, a) = \mathbb{E}_{\pi} [ G_t | s_t = s, a_t = a ].
+\]
+
+These value functions satisfy recursive relationships known as the Bellman equations \citep{Bellman1957}, forming the foundation for many RL algorithms.
+
+Reinforcement learning methods can be broadly categorized into:
+
+\begin{itemize}
+    \item \textbf{Value-based methods}: These methods focus on estimating the optimal value function. An example is Q-learning \citep{Watkins1992}, which aims to learn the optimal action-value function $Q^*(s, a)$.
+    \item \textbf{Policy-based methods}: These methods directly optimize the policy without using a value function. The REINFORCE algorithm \citep{Williams1992} is a classic example, utilizing policy gradients to adjust the policy parameters in the direction that maximizes expected rewards.
+    \item \textbf{Actor-Critic methods}: These combine value-based and policy-based approaches, where the actor updates the policy based on feedback from the critic, which evaluates the action-value function. An example is the Actor-Critic algorithm proposed by \citet{Konda2000}.
+\end{itemize}
+
+A fundamental challenge in RL is the trade-off between exploration and exploitation. The agent must balance exploiting known actions that yield high rewards and exploring new actions to discover potentially better strategies \citep{SuttonBarto2018}.
+
+Traditional RL algorithms have been successful in solving problems with small state and action spaces. However, they struggle with high-dimensional inputs, such as raw images or complex sensory data. This limitation has been addressed by integrating deep learning techniques, leading to the development of Deep RL methods capable of handling complex, high-dimensional environments.
+
+
+
+\subsection{Integration of Deep Learning in Reinforcement Learning}
+
+The integration of deep learning into reinforcement learning has led to significant advancements, enabling agents to learn effective policies directly from high-dimensional and raw sensory inputs. Deep neural networks serve as powerful function approximators, allowing agents to generalize across large state and action spaces \citep{Mnih2015}.
+
+One of the pioneering works in this area is the Deep Q-Network (DQN) introduced by \citet{Mnih2015}. DQN combines Q-learning with convolutional neural networks (CNNs) to enable agents to learn value functions directly from pixel inputs in Atari 2600 games. Key innovations in DQN include the use of experience replay and target networks to stabilize training.
+
+Policy-based methods have also benefited from deep learning. The Asynchronous Advantage Actor-Critic (A3C) algorithm proposed by \citet{Mnih2016} leverages deep neural networks to learn both policy and value functions. A3C utilizes multiple parallel agents to stabilize learning and improve training efficiency.
+
+Deep deterministic policy gradient (DDPG) \citep{Lillicrap2016} extends actor-critic methods to continuous action spaces by combining deterministic policy gradients with deep neural networks. Similarly, Proximal Policy Optimization (PPO) \citep{Schulman2017} introduces a surrogate objective to improve training stability in policy gradient methods.
+
+The integration of deep learning has also enabled the development of algorithms capable of mastering complex games like Go and Chess. The AlphaGo system \citep{Silver2016} employs deep neural networks to evaluate board positions and policy moves, combining supervised learning from human expert games with reinforcement learning through self-play.
+
+Overall, the incorporation of deep learning techniques into reinforcement learning frameworks has expanded the applicability of RL to a wide range of challenging domains, making it possible to tackle problems that were previously intractable due to high-dimensional state and action spaces.
+
+\subsection{Challenges in Deep Reinforcement Learning} \label{sec:challenges}
+
+Despite the successes of deep reinforcement learning, several challenges remain that hinder its broader adoption and effectiveness.
+
+\textbf{Sample Inefficiency}: Deep RL algorithms often require large amounts of training data to converge to optimal or even satisfactory policies \citep{Levine2020}. This sample inefficiency can be problematic in real-world applications where data collection is expensive or time-consuming.
+
+\textbf{Stability and Convergence Issues}: Training deep neural networks within an RL context can be unstable due to issues like catastrophic forgetting, vanishing or exploding gradients, and sensitivity to hyperparameters \citep{Henderson2018}. The non-stationarity of data distributions in RL, where the data distribution depends on the policy being learned, exacerbates these issues.
+
+\textbf{Exploration vs. Exploitation Trade-off}: Balancing exploration and exploitation is a fundamental challenge in RL \citep{Osband2016}. Insufficient exploration can lead to convergence on suboptimal policies, while excessive exploration can slow down learning and increase the risk of encountering harmful states in safety-critical applications.
+
+\textbf{Credit Assignment Problem}: Determining which actions are responsible for future rewards, especially when rewards are sparse or delayed, remains a difficult problem \citep{SuttonBarto2018}.
+
+\textbf{Overestimation Bias}: In value-based methods like Q-learning, overestimation of action values can occur, leading to suboptimal policies \citep{VanHasselt2016}. Techniques like Double DQN have been proposed to mitigate this bias.
+
+\textbf{High Variance in Gradient Estimates}: Policy gradient methods can suffer from high variance in gradient estimates, which can slow down learning and require careful tuning of learning rates and batch sizes \citep{Schulman2015}.
+
+\textbf{Efficient Data Utilization}: Efficiently utilizing the collected data to improve learning is crucial. Techniques like experience replay \citep{Lin1992} and prioritized experience replay \citep{Schaul2016} have been introduced, but there is still room for improvement in how agents leverage past experiences.
+
+\textbf{Safety and Robustness}: Ensuring that agents behave safely and robustly in the face of uncertainties and adversarial conditions is an ongoing concern \citep{Garcia2015}.
+
+Addressing these challenges is essential for advancing the field of deep reinforcement learning and enabling its application to a broader range of complex, real-world problems.
+
+
+\section{Data Utilization in Deep Reinforcement Learning}
+
+Efficient data utilization is a critical aspect of deep reinforcement learning (Deep RL), significantly influencing the learning speed, stability, and overall performance of agents. In Deep RL, agents learn from interactions with the environment, which can be costly in terms of time and computational resources. Therefore, maximizing the value extracted from each piece of data is essential for practical and effective learning \citep{Li2018}. This section discusses the importance of data utilization in Deep RL and reviews techniques developed to enhance it.
+
+\subsection{Importance of Data Utilization}
+
+In reinforcement learning, data efficiency refers to the agent's ability to learn optimal policies from a limited amount of interaction with the environment. Efficient data utilization is crucial for several reasons:
+
+\begin{itemize}
+    \item \textbf{Sample Efficiency}: Real-world applications often involve environments where data collection is expensive, time-consuming, or risky. Improving data utilization allows agents to achieve better performance with fewer interactions \citep{Hester2018}.
+    \item \textbf{Learning Stability}: Effective use of data can lead to more stable learning processes by reducing variance and preventing overfitting to recent experiences \citep{Schaul2016}.
+    \item \textbf{Performance Improvement}: Maximizing the informational content extracted from each experience helps in faster convergence to optimal policies and improves the agent's ability to generalize across different states and scenarios \citep{Levine2020}.
+\end{itemize}
+
+In Deep RL, the high dimensionality of state and action spaces amplifies the importance of data utilization. Agents must learn complex mappings from observations to actions, which requires processing vast amounts of data effectively \citep{Arulkumaran2017}. Inefficient data usage can lead to slow learning rates, increased computational costs, and suboptimal policies.
+
+\subsection{Techniques for Improving Data Utilization}
+
+Several techniques have been developed to enhance data utilization in Deep RL. Key methods include experience replay, prioritized experience replay, and data augmentation strategies.
+
+\subsubsection{Experience Replay}
+
+Experience replay is a technique introduced by \citet{Lin1992} to improve data efficiency and break correlations between sequential data samples. In this approach, experiences are stored in a replay buffer and sampled randomly during training. This method allows the agent to reuse past experiences multiple times, improving learning efficiency and stability by smoothing over temporal correlations.
+
+Experience replay has been instrumental in the success of Deep Q-Networks (DQN) \citep{Mnih2015}, where it helped stabilize learning from high-dimensional inputs like raw pixels. By revisiting past experiences, the agent can continue learning from diverse states and transitions, which is particularly important in environments with sparse rewards.
+
+\subsubsection{Prioritized Experience Replay}
+
+Prioritized experience replay builds upon the basic experience replay mechanism by sampling important experiences more frequently \citep{Schaul2016}. In standard experience replay, all experiences are sampled uniformly, which may not be optimal since some experiences provide more learning value than others.
+
+In prioritized experience replay, each experience is assigned a priority based on the magnitude of its temporal-difference (TD) error. Experiences with higher TD errors indicate that the agent's predictions were significantly different from the actual outcomes, suggesting that learning from these experiences could reduce the agent's overall error more effectively. By sampling these experiences more frequently, the agent can focus on learning from the most informative data.
+
+This method has been shown to improve learning speed and performance in various Deep RL tasks by ensuring that critical experiences are revisited and learned from more thoroughly \citep{Schaul2016}.
+
+\subsubsection{Data Augmentation Strategies}
+
+Data augmentation involves creating additional training data by applying transformations to existing data without altering their underlying semantics. In Deep RL, data augmentation can help improve generalization and robustness by exposing the agent to a wider variety of inputs \citep{Laskin2020}.
+
+Common data augmentation techniques in RL include random crops, flips, rotations, and noise injection. By training on augmented data, agents can learn more invariant representations and improve performance in environments where observations may vary due to noise or other factors.
+
+For example, \citet{Laskin2020} introduced RAD (Reinforcement Learning with Augmented Data), demonstrating that simple data augmentation techniques can significantly improve sample efficiency and performance in visual control tasks.
+
+\subsubsection{Other Techniques}
+
+Additional methods for improving data utilization include:
+
+\begin{itemize}
+    \item \textbf{Hindsight Experience Replay (HER)}: Proposed by \citet{Andrychowicz2017}, HER allows agents to learn from failed attempts by reinterpreting unsuccessful episodes as successful ones for different goals, thus increasing the utility of each experience.
+    \item \textbf{Off-Policy Learning}: Algorithms like Soft Actor-Critic (SAC) \citep{Haarnoja2018} leverage off-policy data to improve sample efficiency by learning from data generated by different policies.
+    \item \textbf{Curiosity-Driven Exploration}: Encouraging agents to explore novel states can lead to the collection of more informative data \citep{Pathak2017}.
+\end{itemize}
+
+These techniques highlight the importance of innovative data utilization strategies in enhancing the performance and efficiency of Deep RL agents. By effectively leveraging available data, agents can learn more robust policies, adapt to complex environments, and achieve better overall performance.
+
+\subsection{Global Information Integration}
+
+Efficient data utilization in deep reinforcement learning (Deep RL) not only depends on how data is collected and stored but also on how it is processed and interpreted by the agent. Integrating global information from the environment plays a crucial role in enhancing data utilization by enabling agents to comprehend and leverage the broader context of their experiences. Traditional Deep RL approaches often emphasize local feature extraction, which can limit the agent's ability to capture comprehensive patterns and dependencies within the data \citep{Zambaldi2018, Jiang2018}. By incorporating global information, agents can develop more robust and informative representations, leading to improved policy learning and performance.
+
+\textbf{Enhanced Representation Learning}: Integrating global information allows agents to learn representations that encompass the entire state of the environment rather than isolated local features. This holistic understanding facilitates the extraction of more meaningful patterns from the data, enabling the agent to make better-informed decisions \citep{Guestrin2002}. For instance, in complex environments where relationships between different entities are critical, global information integration ensures that these interactions are adequately captured and utilized during the learning process.
+
+\textbf{Improved Generalization}: Agents that effectively integrate global information are better equipped to generalize their learning across diverse states and scenarios. By understanding the global context, agents can apply learned strategies more effectively in new or unseen environments, enhancing their ability to perform well beyond the specific instances encountered during training \citep{Wang2018}. This generalization is particularly important in tasks with high-dimensional state spaces, where the variability of states can be substantial.
+
+\textbf{Efficient Data Utilization}: Incorporating global information helps in reducing redundancy and focusing the learning process on the most informative aspects of the data. By emphasizing the relationships and dependencies that span the entire environment, agents can prioritize learning from experiences that provide the most significant insights, thereby making more efficient use of the collected data \citep{Vaswani2017}. This targeted learning approach can lead to faster convergence and improved performance with fewer training samples.
+
+Several techniques have been developed to facilitate the integration of global information into Deep RL agents, each contributing to more effective data utilization:
+
+\subsubsection{Attention Mechanisms}
+
+Attention mechanisms enable agents to selectively focus on relevant parts of their input data by assigning different weights to different elements based on their importance. In the context of Deep RL, attention allows agents to process and prioritize global features that are most pertinent to decision-making \citep{Vaswani2017}. For example, \citet{Zambaldi2018} introduced relational deep reinforcement learning, where self-attention mechanisms capture relationships between entities in the environment, enabling agents to reason about interactions at a global scale. This selective focus ensures that the agent utilizes the most informative data, enhancing overall learning efficiency.
+
+\subsubsection{Graph Neural Networks}
+
+Graph Neural Networks (GNNs) provide a framework for modeling relational data, making them well-suited for environments where entities and their interactions form complex structures \citep{Scarselli2009}. In Deep RL, GNNs can encode the global state by representing the environment as a graph, where nodes represent entities and edges represent their relationships \citep{Wang2018}. For instance, \citet{Wang2018} applied GNNs to multi-agent RL tasks, allowing agents to learn cooperative strategies by capturing interactions among multiple agents. By modeling these relationships explicitly, GNNs enhance the agent's ability to utilize global information effectively, leading to more informed policy updates.
+
+\subsubsection{Transformers}
+
+Transformers, originally developed for natural language processing, have been adapted for RL tasks to process and integrate global information efficiently \citep{Parisotto2020}. Transformers utilize self-attention mechanisms to model dependencies between different parts of the input data, making them ideal for handling global context in high-dimensional environments. \citet{Parisotto2020} introduced the Gated Transformer-XL architecture for RL, demonstrating improved performance in environments where capturing long-range dependencies is crucial. By leveraging the power of transformers, agents can better utilize global information, enhancing data representation and policy learning.
+
+\subsubsection{Communication Mechanisms in Multi-Agent RL}
+
+In multi-agent reinforcement learning (MARL), effective communication among agents is essential for integrating global information and achieving coordinated behavior \citep{Foerster2016}. Communication mechanisms enable agents to share information about their observations and intentions, facilitating the aggregation of global data that can inform collective decision-making. Methods such as CommNet \citep{Sukhbaatar2016} and Differentiable Inter-Agent Learning (DIAL) \citep{Foerster2016} allow for differentiable communication among agents, ensuring that global information is seamlessly incorporated into each agent's policy. This collaborative data utilization enhances the overall performance and efficiency of multi-agent systems.
+
+\subsubsection{Hierarchical Reinforcement Learning}
+
+Hierarchical Reinforcement Learning (HRL) decomposes complex tasks into simpler subtasks, enabling agents to operate at multiple levels of abstraction \citep{Barto2003}. By structuring learning hierarchically, agents can integrate global goals and context into their decision-making processes. Techniques like the Option-Critic architecture \citep{Bacon2017} allow agents to learn both low-level actions and high-level strategies, effectively utilizing global information across different temporal and spatial scales. This hierarchical approach enhances data utilization by ensuring that agents can leverage both local and global information to achieve more effective and efficient learning.
+
+\subsubsection{World Models}
+
+World models involve learning a predictive model of the environment, which agents use to simulate future states and plan actions accordingly \citep{Ha2018}. By modeling the global dynamics of the environment, agents can integrate global information into their policy learning, enabling them to make informed decisions based on an understanding of how actions affect the overall state. World models improve sample efficiency by allowing agents to generate synthetic experiences and utilize global information to enhance their learning from real interactions \citep{Ha2018}.
+
+\subsection{Summary}
+
+Integrating global information into deep reinforcement learning agents is a fundamental strategy for enhancing data utilization. By leveraging techniques such as attention mechanisms, graph neural networks, transformers, communication in multi-agent settings, hierarchical reinforcement learning, and world models, agents can develop more comprehensive and informative representations of their environments. This holistic approach to data processing enables more efficient and effective learning, leading to improved policy performance and greater generalization across complex and high-dimensional tasks. Effective global information integration not only maximizes the utility of collected data but also paves the way for advanced decision-making capabilities in Deep RL agents.
+
+
+
+
+
+\section{Game AI and Applications of Deep Reinforcement Learning}
+
+\subsection{Successes of Deep RL in Game AI}
+
+Deep reinforcement learning (Deep RL) has achieved remarkable success in the domain of game artificial intelligence (Game AI), demonstrating the ability to learn complex strategies and achieve superhuman performance in various games. This section provides an overview of significant achievements of Deep RL in games such as Atari, Go, Chess, and Shogi.
+
+\subsubsection{Atari Games}
+
+One of the earliest breakthroughs in Deep RL was the development of the Deep Q-Network (DQN) by \citet{mnih2015human}. DQN combined Q-learning with deep convolutional neural networks to enable an agent to learn control policies directly from high-dimensional sensory inputs, such as raw pixels, in Atari 2600 games. The agent achieved human-level performance in several games, demonstrating the potential of Deep RL for complex decision-making tasks.
+
+The success of DQN spurred further research, leading to improvements such as Double DQN \citep{van2016deep}, Dueling Networks \citep{wang2016dueling}, and Prioritized Experience Replay \citep{schaul2016prioritized}, which enhanced learning stability and performance.
+
+\subsubsection{AlphaGo and the Game of Go}
+
+The game of Go, with its immense search space and strategic depth, was long considered a grand challenge for AI. \citet{silver2016mastering} introduced AlphaGo, a system that combined deep neural networks with Monte Carlo Tree Search (MCTS) to evaluate board positions and select moves. AlphaGo defeated top professional players, culminating in its victory against the world champion Lee Sedol.
+
+AlphaGo utilized policy networks to predict the probability distribution over legal moves and value networks to estimate the expected outcome from a given position. The system was trained using a combination of supervised learning from expert human games and reinforcement learning through self-play, enabling it to surpass human expertise.
+
+\subsubsection{AlphaZero: Mastering Chess, Shogi, and Go}
+
+Building upon AlphaGo, \citet{silver2018general} developed AlphaZero, a more generalized version capable of learning to play Chess, Shogi, and Go without any domain-specific knowledge beyond the basic game rules. AlphaZero used a unified algorithm that combined Deep RL with MCTS, relying solely on self-play to learn optimal strategies.
+
+AlphaZero achieved superhuman performance in all three games, defeating the world-champion programs Stockfish in Chess and elmo in Shogi. This demonstrated the power of Deep RL and self-play in mastering complex games without human expertise.
+
+\subsubsection{OpenAI Five and Dota 2}
+
+In the realm of multiplayer online battle arena (MOBA) games, OpenAI developed OpenAI Five, an AI system that achieved remarkable performance in \textit{Dota 2} \citep{openai2019dota}. OpenAI Five used a combination of Deep RL techniques and large-scale training to learn policies for controlling multiple agents in a highly complex, dynamic environment.
+
+The system was trained through self-play and was able to defeat professional \textit{Dota 2} teams, showcasing the scalability of Deep RL methods to more intricate and cooperative games.
+
+\subsubsection{Other Notable Achievements}
+
+Deep RL has also been applied successfully to a variety of other games and domains, including:
+
+\begin{itemize}
+    \item \textbf{StarCraft II}: DeepMind's AlphaStar achieved Grandmaster level performance in \textit{StarCraft II}, a real-time strategy game with immense complexity \citep{vinyals2019grandmaster}.
+    \item \textbf{Poker}: Libratus and Pluribus, developed by researchers at Carnegie Mellon University, utilized reinforcement learning and search algorithms to defeat top human players in Heads-Up No-Limit Texas Hold'em and multiplayer poker, respectively \citep{brown2019superhuman, brown2019pluribus}.
+    \item \textbf{General Game Playing}: Reinforcement learning agents have demonstrated capabilities in learning to play multiple games using general architectures, highlighting the potential for developing versatile AI systems \citep{cobbe2020leveraging}.
+\end{itemize}
+
+These successes underscore the significant advancements in Deep RL and its capacity to tackle complex decision-making tasks in various game environments.
+
+\subsection{Limitations and Challenges in Game AI}
+
+Despite the remarkable achievements, Deep RL faces several limitations and challenges when applied to game AI, particularly in complex or stochastic environments.
+
+\subsubsection{Sample Inefficiency}
+
+Deep RL algorithms often require vast amounts of data to learn effective policies. The sample inefficiency arises from the need for extensive exploration and the high dimensionality of state and action spaces \citep{dulac2020empirical}. This can be problematic in environments where data collection is costly or time-consuming.
+
+\subsubsection{Stability and Convergence Issues}
+
+Training Deep RL agents can be unstable due to factors such as function approximation errors, non-stationarity of data distributions, and sensitivity to hyperparameters \citep{henderson2018deep}. Achieving stable convergence to optimal policies remains a significant challenge.
+
+\subsubsection{Exploration-Exploitation Trade-off}
+
+Balancing exploration and exploitation is critical in Deep RL. Insufficient exploration can lead to suboptimal policies, while excessive exploration may result in inefficient learning or unsafe behaviors \citep{osband2016deep}. Designing exploration strategies that are both efficient and effective is an ongoing area of research.
+
+\subsubsection{Generalization and Transfer Learning}
+
+Deep RL agents often struggle to generalize learned policies to new environments or variations of the same task \citep{zhang2018dissection}. The lack of transferability limits the applicability of agents trained in specific settings to broader contexts.
+
+\subsubsection{Complex and Stochastic Environments}
+
+In games with high degrees of randomness or partial observability, such as 2048 or procedurally generated environments, Deep RL agents may perform poorly \citep{yuan2022survey}. The stochastic nature of these games introduces additional challenges in learning stable and robust policies.
+
+\subsubsection{Computational Resources and Scalability}
+
+Many successful Deep RL applications, such as AlphaGo and OpenAI Five, require substantial computational resources and specialized hardware \citep{silver2016mastering, openai2019dota}. This raises concerns about the scalability and accessibility of such methods for wider use.
+
+\subsubsection{Ethical and Safety Considerations}
+
+As AI agents become more capable, ensuring their safe and ethical deployment becomes increasingly important. Issues such as unintended behaviors, exploitation of game mechanics, or alignment with human values present challenges that need to be addressed \citep{amodei2016concrete}.
+
+\subsection{Areas for Improvement}
+
+Addressing these limitations requires advancements in several areas:
+
+\begin{itemize}
+    \item \textbf{Data Efficiency}: Developing algorithms that can learn effectively from fewer interactions, such as model-based RL or leveraging prior knowledge \citep{moerland2020model}.
+    \item \textbf{Stability and Robustness}: Enhancing training procedures and architectures to improve stability and convergence \citep{agarwal2021deep}.
+    \item \textbf{Exploration Strategies}: Designing smarter exploration methods that balance the trade-off more effectively \citep{badia2020never}.
+    \item \textbf{Generalization Techniques}: Implementing approaches that promote better generalization and transfer learning, such as meta-learning or representation learning \citep{finn2017model}.
+    \item \textbf{Scalable Algorithms}: Developing more computationally efficient algorithms that can achieve high performance without excessive resource requirements \citep{espeholt2018impala}.
+    \item \textbf{Safety and Ethics}: Incorporating safety constraints and ethical considerations into the design of AI agents \citep{garcia2015comprehensive}.
+\end{itemize}
+
+By addressing these challenges, the field can advance towards creating more capable, efficient, and reliable AI agents for complex and stochastic game environments.
+
+
+
+\section{The Game 2048 and Artificial Intelligence Approaches}
+
+\subsection{Overview of the 2048 Game}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Figures/Rule.pdf}
+    \caption{An example of the game 2048.}
+    \label{fig:rule}
+\end{figure}
+
+The game 2048 is a single-player sliding block puzzle game developed by Gabriele Cirulli in 2014 \citep{cirulli2014}. It is played on a \(4 \times 4\) grid with numbered tiles that slide when a player moves them using the four directional arrows: up, down, left, or right. When two tiles with the same number collide during a move, they merge into a tile with the sum of their numbers. The objective is to create a tile with the number 2048, although players can continue playing to reach higher numbers.
+
+At the start of the game, two tiles appear in random positions on the grid, each with a value of either 2 or 4. After each move, a new tile with a value of 2 (90\% probability) or 4 (10\% probability) spawns in a random empty cell \citep{szubert2016temporal}. The stochastic nature of tile placements introduces randomness into the game, making it challenging to predict future states and plan accordingly.
+
+The game ends when no valid moves are possible, which occurs when the grid is full, and no adjacent tiles have the same value. The player's score increases by the value of the tiles combined during moves, incentivizing the creation of higher-value tiles. The simplicity of the game's rules contrasts with its strategic depth, making it an interesting subject for artificial intelligence research.
+Figure~\ref{fig:rule} shows an example of the game 2048.
+
+
+
+
+\subsection{Traditional AI Approaches to 2048}
+
+Several traditional AI techniques have been applied to the game 2048, achieving notable success in reaching high scores. Two prominent methods are expectimax search algorithms and N-tuple networks.
+
+\subsubsection{Expectimax Search Algorithms}
+
+Expectimax is an extension of the minimax algorithm used in decision-making processes, adapted to handle stochastic environments by incorporating chance nodes into the game tree \citep{michulke2014playing}. In the context of 2048, expectimax search considers both the player's moves and the random tile placements as part of the game tree, evaluating the expected utility of each action by averaging over possible chance outcomes.
+
+Implementations of expectimax for 2048, such as the one by \citet{szubert2016temporal}, have demonstrated strong performance by exploring possible future states to a certain depth and selecting moves that maximize the expected score. The primary advantage of expectimax is its ability to plan ahead by considering the probabilistic outcomes of tile placements, making it effective in managing the game's stochasticity.
+
+However, the expectimax approach faces limitations due to the exponential growth of the game tree with increased search depth, leading to high computational costs. Practical implementations often limit the search depth to manage computational resources, which can restrict the algorithm's ability to anticipate long-term consequences of actions fully.
+
+\subsubsection{N-Tuple Networks}
+
+N-tuple networks are value function approximators that estimate the value of a game state based on patterns (tuples) extracted from the board \citep{lubbers2001line}. In 2048, an N-tuple network consists of several tuples, each representing a specific arrangement of tiles, and associates weights with these tuples to approximate the expected utility of the game state.
+
+\citet{szubert2016temporal} applied temporal difference learning with N-tuple networks to 2048, achieving state-of-the-art performance at the time. The method involves updating the weights of the tuples based on the difference between predicted and actual rewards, allowing the network to learn effective value estimations from experience.
+
+The strengths of N-tuple networks include their low computational requirements and the ability to capture important features of the game through carefully designed tuples. They can generalize across similar states and are efficient for online learning. However, their performance heavily depends on the selection of tuples and the quality of the learning process. Designing effective tuples requires domain knowledge, and the networks may struggle to capture long-range dependencies and global board configurations due to their focus on local patterns.
+
+\subsection{Deep Reinforcement Learning Approaches to 2048}
+
+Deep reinforcement learning (Deep RL) methods have been explored for 2048 to leverage deep neural networks' ability to handle high-dimensional state spaces. These approaches aim to learn value functions or policies directly from raw game states without the need for manual feature engineering.
+
+One common approach involves using deep Q-networks (DQN) \citep{mnih2015human}, where a convolutional neural network (CNN) processes the game board and outputs Q-values for each possible action. The agent learns by minimizing the temporal difference error between predicted and target Q-values, using techniques like experience replay to stabilize training.
+
+Despite the potential of Deep RL, applying these methods to 2048 has not surpassed the performance of traditional approaches like N-tuple networks \citep{szubert2016temporal}. Several challenges contribute to this outcome:
+
+\begin{itemize}
+
+    \item \textbf{Limited Utilization of Global Information}: CNNs primarily focus on local feature extraction due to their limited receptive fields. This constraint hinders the network's ability to capture global board configurations and long-range dependencies essential for strategic planning in 2048.
+
+
+    \item \textbf{High Variance in Training Data}: The stochastic tile placements introduce significant randomness, leading to high variance in the training data. This makes it difficult for neural networks to learn accurate value estimations and can cause instability during training.
+
+    \item \textbf{Shallow Search Depths}: Deep RL methods often rely on single-step updates without incorporating deeper search strategies. This limitation restricts the agent's foresight and ability to plan ahead effectively, which is crucial for achieving higher scores in the game.
+    
+    \item \textbf{Low Exploration}: Existing Deep RL methods in 2048 often update only the best afterstate during training, which limits exploration of alternative possibilities. This problem leads to underutilization of valuable information from non-best afterstates, causing value gaps between 1-ply and 2-ply evaluations and reducing the stability of learning.
+    
+\end{itemize}
+
+Efforts to improve Deep RL performance in 2048 have included experimenting with different neural network architectures and training techniques. However, these methods often come with increased computational complexity and have yet to match the effectiveness of traditional approaches. The challenges show the need for novel methods that enhance data utilization and integrate global information into the learning process.
+
+
+
+
+
+\section{Summary and Research Gap Identification}
+
+This literature review has explored the fundamentals of deep reinforcement learning, the significance of efficient data utilization, and the application of AI methods to the game 2048. Traditional AI approaches, such as expectimax search and N-tuple networks, have achieved considerable success but come with limitations, including high computational costs and reliance on manual feature engineering.
+
+Deep RL methods, on the other hand, offer the potential to learn directly from raw game states without manual feature design. However, in the context of 2048, these methods have yet to surpass traditional approaches due to challenges such as inefficient data utilization, high variance in training data, limited capacity to process global information, shallow planning depth, and insufficient exploration.
+
+The key research gaps identified are summarized as follows:
+
+\begin{itemize}
+    \item \textbf{Enhancing Data Utilization:} Existing Deep RL methods often fail to fully exploit available gameplay data. Reducing variance in training and improving the stability of learning are essential to achieving stronger performance.
+    
+    \item \textbf{Integrating Global Information:} Current architectures, such as CNN-based models, primarily capture local patterns but lack the ability to effectively process global board configurations, which are crucial for long-term strategic decision-making in 2048.
+    
+    \item \textbf{Improving Planning and Foresight:} Many Deep RL approaches rely on shallow one-step updates, limiting their ability to anticipate future consequences. Incorporating deeper search strategies or refining evaluation functions is necessary to enhance decision quality.
+    
+    \item \textbf{Strengthening Exploration:} Standard methods tend to update only the best afterstate during training, resulting in under-exploration of alternative states and large value gaps between 1-ply and 2-ply evaluations.
+\end{itemize}
+
+Addressing these research gaps is essential for advancing the performance of Deep RL agents in 2048 and similar stochastic, high-dimensional environments. This motivates the present study, which proposes three directions to enhance data utilization: (1) leveraging global embedding techniques to better capture holistic information, (2) refining evaluation functions to reduce variance and improve training stability, and (3) reducing value gaps by enhancing exploration ability. These strategies together aim to push the boundaries of Deep RL in 2048 and bridge the performance gap between Deep RL agents and traditional methods.
+
+
+%\subsection{Identified Gaps and Limitations}
+%
+%The current AI approaches to 2048, both traditional and Deep RL methods, face several limitations:
+%
+%\begin{itemize}
+%    \item \textbf{Inefficient Data Utilization}: Existing methods may not fully exploit the available data from game experiences. High variance in training data and the stochastic nature of tile placements lead to unstable learning processes in Deep RL approaches.
+%
+%    \item \textbf{Limited Global Information Processing}: Neural network architectures used in Deep RL often focus on local features and fail to capture global board configurations. This limitation affects the agent's ability to make strategic decisions that consider the entire game state.
+%
+%    \item \textbf{Computational Constraints}: Methods like expectimax search can be computationally intensive due to the exponential growth of the game tree, limiting their practicality for real-time applications.
+%
+%    \item \textbf{Reliance on Manual Feature Engineering}: Traditional methods like N-tuple networks require careful selection of tuples and manual tuning, which can be time-consuming and may not generalize well to other games or environments.
+%
+%    \item \textbf{Shallow Planning and Foresight}: Both traditional and Deep RL methods may lack depth in planning, restricting the agent's ability to anticipate long-term consequences of actions and hindering performance in achieving higher tile values.
+%\end{itemize}
+%
+%These gaps underscore the necessity for advanced approaches that can enhance data utilization, effectively process global information, and improve the stability and efficiency of learning algorithms in 2048.
+%
+%\section{Summary and Research Gap Identification}
+%
+%This literature review has explored the fundamentals of deep reinforcement learning, the significance of efficient data utilization, and the application of AI methods to the game 2048. Traditional AI approaches, such as expectimax search and N-tuple networks, have achieved considerable success but come with limitations like high computational costs and reliance on manual feature engineering.
+%
+%Deep RL methods offer the potential to learn directly from raw game states without manual feature design. However, in the context of 2048, these methods have yet to surpass traditional approaches due to challenges like inefficient data utilization, high variance in training data, and limited processing of global information.
+%
+%The identified research gaps include:
+%
+%\begin{itemize}
+%    \item \textbf{Enhancing Data Utilization}: There is a need for methods that can better exploit the available data, reduce variance in training, and improve learning stability to enhance the agent's performance.
+%
+%    \item \textbf{Integrating Global Information}: Designing neural network architectures and algorithms that effectively capture and utilize global board configurations is crucial for strategic decision-making in 2048.
+%
+%    \item \textbf{Improving Planning and Foresight}: Incorporating deeper search strategies or planning mechanisms can enhance the agent's ability to anticipate future states and make more informed decisions.
+%
+%    \item \textbf{Reducing Computational Complexity}: Developing efficient algorithms that balance performance with computational demands is necessary for practical applications.
+%
+%    \item \textbf{Generalization and Adaptability}: Creating methods that generalize well across different games and environments without extensive manual tuning is important for broader applicability.
+%\end{itemize}
+%
+%Addressing these gaps is essential for advancing the performance of AI agents in 2048 and similar stochastic, high-dimensional environments. The subsequent chapters will focus on developing approaches that enhance data utilization and integrate global information to overcome the limitations of existing methods.
+
+
+

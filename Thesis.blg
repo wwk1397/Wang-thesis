@@ -1,0 +1,123 @@
+This is BibTeX, Version 0.99d (TeX Live 2022)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Thesis.aux
+A level-1 auxiliary file: Content/chapter1.aux
+A level-1 auxiliary file: Content/chapter2.aux
+Case mismatch error between cite keys Arulkumaran2017 and arulkumaran2017
+---line 12 of file Content/chapter2.aux
+ : \citation{Arulkumaran2017
+ :                          ,Li2018}
+I'm skipping whatever remains of this command
+Case mismatch error between cite keys Arulkumaran2017 and arulkumaran2017
+---line 45 of file Content/chapter2.aux
+ : \citation{Arulkumaran2017
+ :                          }
+I'm skipping whatever remains of this command
+A level-1 auxiliary file: Content/chapter6.aux
+A level-1 auxiliary file: Content/chapter7.aux
+A level-1 auxiliary file: Content/chapter8.aux
+A level-1 auxiliary file: Content/chapter9.aux
+The style file: unsrtnat.bst
+Database file #1: main.bib
+Repeated entry---line 210 of file main.bib
+ : @book{SuttonBarto2018
+ :                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 262 of file main.bib
+ : @article{Li2018
+ :                ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 278 of file main.bib
+ : @inproceedings{Schaul2016
+ :                          ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 285 of file main.bib
+ : @article{Levine2020
+ :                    ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 292 of file main.bib
+ : @article{Arulkumaran2017
+ :                         ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 303 of file main.bib
+ : @article{Lin1992
+ :                 ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 314 of file main.bib
+ : @article{Mnih2015
+ :                  ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 496 of file main.bib
+ : @article{silver2016mastering
+ :                             ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 684 of file main.bib
+ : @article{szubert2016temporal
+ :                             ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 710 of file main.bib
+ : @article{mnih2015human
+ :                       ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 720 of file main.bib
+ : @article{silver2016mastering
+ :                             ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 887 of file main.bib
+ : @article{watk92
+ :                ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 897 of file main.bib
+ : @article{smit06
+ :                ,
+I'm skipping whatever remains of this entry
+Warning--can't use both volume and number fields in franccois2018introduction
+Warning--can't use both volume and number fields in Watkins1992
+Warning--can't use both volume and number fields in VanHasselt2016
+Warning--can't use both volume and number fields in Hester2018
+Warning--can't use both volume and number fields in Barto2003
+Warning--can't use both volume and number fields in Bacon2017
+Warning--can't use both volume and number fields in van16
+Warning--can't use both volume and number fields in jiang2021
+You've used 83 entries,
+            2481 wiz_defined-function locations,
+            982 strings with 16285 characters,
+and the built_in function-call counts, 34952 in all, are:
+= -- 3038
+> -- 1641
+< -- 87
++ -- 647
+- -- 472
+* -- 2445
+:= -- 5225
+add.period$ -- 262
+call.type$ -- 83
+change.case$ -- 165
+chr.to.int$ -- 74
+cite$ -- 91
+duplicate$ -- 1924
+empty$ -- 3304
+format.name$ -- 611
+if$ -- 7733
+int.to.chr$ -- 10
+int.to.str$ -- 84
+missing$ -- 84
+newline$ -- 424
+num.names$ -- 249
+pop$ -- 804
+preamble$ -- 1
+purify$ -- 83
+quote$ -- 0
+skip$ -- 1258
+stack$ -- 0
+substring$ -- 1661
+swap$ -- 500
+text.length$ -- 38
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 575
+warning$ -- 8
+while$ -- 288
+width$ -- 0
+write$ -- 1083
+(There were 15 error messages)

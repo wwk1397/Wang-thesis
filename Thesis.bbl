@@ -1,0 +1,525 @@
+\begin{thebibliography}{83}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Vaswani et~al.(2017{\natexlab{a}})Vaswani, Shazeer, Parmar, Uszkoreit,
+  Jones, Gomez, Kaiser, and Polosukhin]{VANN17}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock \emph{Advances in neural information processing systems}, 30,
+  2017{\natexlab{a}}.
+
+\bibitem[Silver et~al.(2016{\natexlab{a}})Silver, Schrittwieser, Simonyan,
+  Antonoglou, Huang, Guez, Hubert, Baker, Lai, Bolton,
+  et~al.]{silver2016mastering}
+David Silver, Julian Schrittwieser, Karen Simonyan, Ioannis Antonoglou,
+  Aja~Huang Huang, Arthur Guez, Thomas Hubert, Lucas Baker, Matthew Lai, Adrian
+  Bolton, et~al.
+\newblock Mastering the game of go without human knowledge.
+\newblock In \emph{Nature}, volume 529, pages 484--489. Nature Publishing
+  Group, 2016{\natexlab{a}}.
+
+\bibitem[Silver et~al.(2017)Silver, Hubert, Schrittwieser, Antonoglou, Lai,
+  Guez, Sifre, Kumaran, Graepel, Lillicrap, et~al.]{silver2017mastering}
+David Silver, Thomas Hubert, Julian Schrittwieser, Ioannis Antonoglou, Karen
+  Lai, Arthur Guez, Laurent Sifre, Dharshan Kumaran, Thore Graepel, Timothy
+  Lillicrap, et~al.
+\newblock Mastering chess and shogi by self-play with a general reinforcement
+  learning algorithm.
+\newblock In \emph{arXiv preprint arXiv:1712.01815}, 2017.
+
+\bibitem[Guei et~al.(2021)Guei, Chen, and Wu]{guei2021optimistic}
+Hung Guei, Lung-Pin Chen, and I-Chen Wu.
+\newblock Optimistic temporal difference learning for 2048.
+\newblock \emph{IEEE Transactions on Games}, 2021.
+
+\bibitem[Arulkumaran et~al.(2017)Arulkumaran, Deisenroth, Brundage, and
+  Bharath]{arulkumaran2017}
+Kai Arulkumaran, Marc~Peter Deisenroth, Miles Brundage, and Anil~Anthony
+  Bharath.
+\newblock A brief survey of deep reinforcement learning.
+\newblock \emph{IEEE Signal Processing Magazine}, 34\penalty0 (6):\penalty0
+  26--38, 2017.
+
+\bibitem[Fran{\c{c}}ois-Lavet et~al.(2018)Fran{\c{c}}ois-Lavet, Henderson,
+  Islam, Bellemare, and Pineau]{franccois2018introduction}
+V~Fran{\c{c}}ois-Lavet, P~Henderson, R~Islam, M-G Bellemare, and J~Pineau.
+\newblock An introduction to deep reinforcement learning.
+\newblock In \emph{Foundations and Trends® in Machine Learning}, volume~11,
+  pages 219--354. Now Publishers, Inc., 2018.
+
+\bibitem[Li(2017)]{li2017deep}
+Yuxi Li.
+\newblock Deep reinforcement learning: An overview.
+\newblock \emph{arXiv preprint arXiv:1701.07274}, 2017.
+
+\bibitem[Guez et~al.(2015)Guez, Stengel, and Szepesvari]{guez2015investigation}
+Arthur Guez, Robert Stengel, and Csaba Szepesvari.
+\newblock Investigation of the performance of the game 2048 using reinforcement
+  learning techniques.
+\newblock In \emph{Proceedings of the 24th European Conference on Machine
+  Learning}, pages 234--247. Springer, 2015.
+
+\bibitem[Schaul et~al.(2016{\natexlab{a}})Schaul, Quan, Antonoglou, and
+  Silver]{schaul2015better}
+Tom Schaul, John Quan, Ioannis Antonoglou, and David Silver.
+\newblock Prioritized experience replay.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2016{\natexlab{a}}.
+
+\bibitem[Sutton and Barto(2018)]{SuttonBarto2018}
+Richard~S. Sutton and Andrew~G. Barto.
+\newblock \emph{Reinforcement Learning: An Introduction}.
+\newblock MIT Press, 2nd edition, 2018.
+
+\bibitem[Bellman(1957)]{Bellman1957}
+Richard Bellman.
+\newblock \emph{Dynamic Programming}.
+\newblock Princeton University Press, 1957.
+
+\bibitem[Watkins and Dayan(1992{\natexlab{a}})]{Watkins1992}
+Christopher~J.C.H. Watkins and Peter Dayan.
+\newblock Q-learning.
+\newblock In \emph{Machine Learning}, volume~8, pages 279--292. Springer,
+  1992{\natexlab{a}}.
+
+\bibitem[Williams(1992)]{Williams1992}
+Ronald~J. Williams.
+\newblock Simple statistical gradient-following algorithms for connectionist
+  reinforcement learning.
+\newblock \emph{Machine Learning}, 8\penalty0 (3-4):\penalty0 229--256, 1992.
+
+\bibitem[Konda and Tsitsiklis(2000)]{Konda2000}
+Vijay~R. Konda and John~N. Tsitsiklis.
+\newblock Actor-critic algorithms.
+\newblock \emph{SIAM Journal on Control and Optimization}, 38\penalty0
+  (1):\penalty0 94--123, 2000.
+
+\bibitem[Mnih et~al.(2015{\natexlab{a}})]{Mnih2015}
+Volodymyr Mnih et~al.
+\newblock Human-level control through deep reinforcement learning.
+\newblock \emph{Nature}, 518\penalty0 (7540):\penalty0 529--533,
+  2015{\natexlab{a}}.
+
+\bibitem[Mnih et~al.(2016)Mnih, Badia, et~al.]{Mnih2016}
+Volodymyr Mnih, Adri{\`a}~Puigdom{\`e}nech Badia, et~al.
+\newblock Asynchronous methods for deep reinforcement learning.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning}, pages 1928--1937. PMLR, 2016.
+
+\bibitem[Lillicrap et~al.(2016)]{Lillicrap2016}
+Timothy~P Lillicrap et~al.
+\newblock Continuous control with deep reinforcement learning.
+\newblock \emph{International Conference on Learning Representations}, 2016.
+
+\bibitem[Schulman et~al.(2017)Schulman, Wolski, Dhariwal, Radford, and
+  Klimov]{Schulman2017}
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem[Silver et~al.(2016{\natexlab{b}})]{Silver2016}
+David Silver et~al.
+\newblock Mastering the game of go with deep neural networks and tree search.
+\newblock \emph{Nature}, 529\penalty0 (7587):\penalty0 484--489,
+  2016{\natexlab{b}}.
+
+\bibitem[Levine et~al.(2020)Levine, Kumar, Fu, and Tucker]{Levine2020}
+Sergey Levine, Aviral Kumar, Justin Fu, and George Tucker.
+\newblock Offline reinforcement learning: Tutorial, review, and perspectives on
+  open problems.
+\newblock \emph{arXiv preprint arXiv:2005.01643}, 2020.
+
+\bibitem[Henderson et~al.(2018{\natexlab{a}})]{Henderson2018}
+Peter Henderson et~al.
+\newblock Deep reinforcement learning that matters.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  32\penalty0 (1), 2018{\natexlab{a}}.
+
+\bibitem[Osband et~al.(2016{\natexlab{a}})Osband, Blundell, Pritzel, and
+  Van~Roy]{Osband2016}
+Ian Osband, Charles Blundell, Alexander Pritzel, and Benjamin Van~Roy.
+\newblock Deep exploration via bootstrapped dqn.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~29, pages 4026--4034, 2016{\natexlab{a}}.
+
+\bibitem[van Hasselt et~al.(2016)van Hasselt, Guez, and Silver]{VanHasselt2016}
+Hado van Hasselt, Arthur Guez, and David Silver.
+\newblock Deep reinforcement learning with double q-learning.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~30, 2016.
+
+\bibitem[Schulman et~al.(2016)Schulman, Moritz, Levine, Jordan, and
+  Abbeel]{Schulman2015}
+John Schulman, Philipp Moritz, Sergey Levine, Michael~I Jordan, and Pieter
+  Abbeel.
+\newblock High-dimensional continuous control using generalized advantage
+  estimation.
+\newblock In \emph{International Conference on Learning Representations}, 2016.
+
+\bibitem[Lin(1992)]{Lin1992}
+Long-Ji Lin.
+\newblock Self-improving reactive agents based on reinforcement learning,
+  planning and teaching.
+\newblock \emph{Machine Learning}, 8\penalty0 (3--4):\penalty0 293--321, 1992.
+
+\bibitem[Schaul et~al.(2016{\natexlab{b}})Schaul, Quan, Antonoglou, and
+  Silver]{Schaul2016}
+Tom Schaul, John Quan, Ioannis Antonoglou, and David Silver.
+\newblock Prioritized experience replay.
+\newblock In \emph{International Conference on Learning Representations},
+  2016{\natexlab{b}}.
+
+\bibitem[Garc{\'\i}a and Fern{\'a}ndez(2015)]{Garcia2015}
+Javier Garc{\'\i}a and Fernando Fern{\'a}ndez.
+\newblock A comprehensive survey on safe reinforcement learning.
+\newblock \emph{Journal of Machine Learning Research}, 16\penalty0
+  (1):\penalty0 1437--1480, 2015.
+
+\bibitem[Li(2018)]{Li2018}
+Yuxi Li.
+\newblock Deep reinforcement learning: An overview.
+\newblock \emph{arXiv preprint arXiv:1701.07274}, 2018.
+
+\bibitem[Hester et~al.(2018)]{Hester2018}
+Todd Hester et~al.
+\newblock Deep q-learning from demonstrations.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~32, 2018.
+
+\bibitem[Laskin et~al.(2020)Laskin, Lee, Stooke, Pinto, Abbeel, and
+  Srinivas]{Laskin2020}
+Michael Laskin, Kimin Lee, Adam Stooke, Lerrel Pinto, Pieter Abbeel, and
+  Aravind Srinivas.
+\newblock Reinforcement learning with augmented data.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, pages 19884--19895, 2020.
+
+\bibitem[Andrychowicz et~al.(2017)]{Andrychowicz2017}
+Marcin Andrychowicz et~al.
+\newblock Hindsight experience replay.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, pages 5048--5058, 2017.
+
+\bibitem[Haarnoja et~al.(2018)Haarnoja, Zhou, Abbeel, and Levine]{Haarnoja2018}
+Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, and Sergey Levine.
+\newblock Soft actor-critic: Off-policy maximum entropy deep reinforcement
+  learning with a stochastic actor.
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning}, pages 1861--1870. PMLR, 2018.
+
+\bibitem[Pathak et~al.(2017)Pathak, Agrawal, Efros, and Darrell]{Pathak2017}
+Deepak Pathak, Pulkit Agrawal, Alexei~A Efros, and Trevor Darrell.
+\newblock Curiosity-driven exploration by self-supervised prediction.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition Workshops}, pages 16--17, 2017.
+
+\bibitem[Zambaldi et~al.(2018)]{Zambaldi2018}
+Vinicius Zambaldi et~al.
+\newblock Relational deep reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:1806.01830}, 2018.
+
+\bibitem[Jiang and Lu(2018)]{Jiang2018}
+Junhyuk Jiang and Fei Lu.
+\newblock Learning attentional communication for multi-agent cooperation.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  7254--7264, 2018.
+
+\bibitem[Guestrin et~al.(2002)Guestrin, Lagoudakis, and Parr]{Guestrin2002}
+Carlos Guestrin, Michail~G Lagoudakis, and Ronald Parr.
+\newblock Coordinated reinforcement learning.
+\newblock In \emph{Proceedings of the Nineteenth International Conference on
+  Machine Learning}, pages 227--234, 2002.
+
+\bibitem[Wang et~al.(2018)]{Wang2018}
+Yujia Wang et~al.
+\newblock Nervenet: Learning structured policy with graph neural networks.
+\newblock In \emph{International Conference on Learning Representations}, 2018.
+
+\bibitem[Vaswani et~al.(2017{\natexlab{b}})]{Vaswani2017}
+Ashish Vaswani et~al.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  5998--6008, 2017{\natexlab{b}}.
+
+\bibitem[Scarselli et~al.(2009)]{Scarselli2009}
+Franco Scarselli et~al.
+\newblock The graph neural network model.
+\newblock \emph{IEEE Transactions on Neural Networks}, 20\penalty0
+  (1):\penalty0 61--80, 2009.
+
+\bibitem[Parisotto and et~al.(2020)]{Parisotto2020}
+Emilio Parisotto and et~al.
+\newblock Stabilizing transformers for reinforcement learning.
+\newblock \emph{International Conference on Machine Learning}, pages
+  7487--7498, 2020.
+
+\bibitem[Foerster et~al.(2016)]{Foerster2016}
+Jakob Foerster et~al.
+\newblock Learning to communicate with deep multi-agent reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  2137--2145, 2016.
+
+\bibitem[Sukhbaatar and Fergus(2016)]{Sukhbaatar2016}
+Sainbayar Sukhbaatar and Rob Fergus.
+\newblock Learning multiagent communication with backpropagation.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  2244--2252, 2016.
+
+\bibitem[Barto and Mahadevan(2003)]{Barto2003}
+Andrew~G Barto and Sridhar Mahadevan.
+\newblock Recent advances in hierarchical reinforcement learning.
+\newblock In \emph{Discrete Event Dynamic Systems}, volume~13, pages 41--77.
+  Springer, 2003.
+
+\bibitem[Bacon et~al.(2017)Bacon, Harb, and Precup]{Bacon2017}
+Pierre-Luc Bacon, Mohammad Harb, and Doina Precup.
+\newblock The option-critic architecture.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~31, 2017.
+
+\bibitem[Ha and Schmidhuber(2018)]{Ha2018}
+David Ha and J{\"u}rgen Schmidhuber.
+\newblock World models.
+\newblock \emph{arXiv preprint arXiv:1803.10122}, 2018.
+
+\bibitem[Mnih et~al.(2015{\natexlab{b}})]{mnih2015human}
+Volodymyr Mnih et~al.
+\newblock Human-level control through deep reinforcement learning.
+\newblock \emph{Nature}, 518\penalty0 (7540):\penalty0 529--533,
+  2015{\natexlab{b}}.
+
+\bibitem[Van~Hasselt et~al.(2016{\natexlab{a}})Van~Hasselt, Guez, and
+  Silver]{van2016deep}
+Hado Van~Hasselt, Arthur Guez, and David Silver.
+\newblock Deep reinforcement learning with double q-learning.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  30\penalty0 (1), 2016{\natexlab{a}}.
+
+\bibitem[Wang et~al.(2016)Wang, Schaul, Hessel, Van~Hasselt, Lanctot, and
+  De~Freitas]{wang2016dueling}
+Ziyu Wang, Tom Schaul, Matteo Hessel, Hado Van~Hasselt, Marc Lanctot, and Nando
+  De~Freitas.
+\newblock Dueling network architectures for deep reinforcement learning.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  1995--2003. PMLR, 2016.
+
+\bibitem[Schaul et~al.(2016{\natexlab{c}})Schaul, Quan, Antonoglou, and
+  Silver]{schaul2016prioritized}
+Tom Schaul, John Quan, Ioannis Antonoglou, and David Silver.
+\newblock Prioritized experience replay.
+\newblock In \emph{International Conference on Learning Representations},
+  2016{\natexlab{c}}.
+
+\bibitem[Silver et~al.(2018)]{silver2018general}
+David Silver et~al.
+\newblock A general reinforcement learning algorithm that masters chess, shogi,
+  and go through self-play.
+\newblock \emph{Science}, 362\penalty0 (6419):\penalty0 1140--1144, 2018.
+
+\bibitem[OpenAI(2019)]{openai2019dota}
+OpenAI.
+\newblock Openai five.
+\newblock \emph{Accessed on: Oct 1, 2023. [Online]. Available:
+  \url{https://openai.com/five}}, 2019.
+
+\bibitem[Vinyals et~al.(2019)]{vinyals2019grandmaster}
+Oriol Vinyals et~al.
+\newblock Grandmaster level in starcraft ii using multi-agent reinforcement
+  learning.
+\newblock \emph{Nature}, 575\penalty0 (7782):\penalty0 350--354, 2019.
+
+\bibitem[Brown and Sandholm(2018)]{brown2019superhuman}
+Noam Brown and Tuomas Sandholm.
+\newblock Superhuman ai for heads-up no-limit poker: Libratus beats top
+  professionals.
+\newblock \emph{Science}, 359\penalty0 (6374):\penalty0 418--424, 2018.
+
+\bibitem[Brown and Sandholm(2019)]{brown2019pluribus}
+Noam Brown and Tuomas Sandholm.
+\newblock Superhuman ai for multiplayer poker.
+\newblock \emph{Science}, 365\penalty0 (6456):\penalty0 885--890, 2019.
+
+\bibitem[Cobbe et~al.(2020)Cobbe, Hesse, Hilton, and
+  Schulman]{cobbe2020leveraging}
+Karl Cobbe, Christopher Hesse, Jacob Hilton, and John Schulman.
+\newblock Leveraging procedural generation to benchmark reinforcement learning.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  2048--2056. PMLR, 2020.
+
+\bibitem[Dulac-Arnold et~al.(2020)Dulac-Arnold, Mankowitz, and
+  Hester]{dulac2020empirical}
+Gabriel Dulac-Arnold, Daniel Mankowitz, and Todd Hester.
+\newblock An empirical investigation of the challenges of real-world
+  reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2003.11881}, 2020.
+
+\bibitem[Henderson et~al.(2018{\natexlab{b}})]{henderson2018deep}
+Peter Henderson et~al.
+\newblock Deep reinforcement learning that matters.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  32\penalty0 (1), 2018{\natexlab{b}}.
+
+\bibitem[Osband et~al.(2016{\natexlab{b}})Osband, Blundell, Pritzel, and
+  Van~Roy]{osband2016deep}
+Ian Osband, Charles Blundell, Alexander Pritzel, and Benjamin Van~Roy.
+\newblock Deep exploration via bootstrapped dqn.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  4026--4034, 2016{\natexlab{b}}.
+
+\bibitem[Zhang et~al.(2018)Zhang, Vinyals, Munos, and
+  Bengio]{zhang2018dissection}
+Chiyuan Zhang, Oriol Vinyals, Remi Munos, and Samy Bengio.
+\newblock A dissection of overfitting and generalization in deep reinforcement
+  learning.
+\newblock \emph{arXiv preprint arXiv:1806.07937}, 2018.
+
+\bibitem[Yuan et~al.(2022)Yuan, Zhang, Zeng, and Xu]{yuan2022survey}
+Zhe Yuan, Huakun Zhang, Jianhua Zeng, and Zongben Xu.
+\newblock A survey on reinforcement learning for combinatorial optimization.
+\newblock \emph{IEEE Transactions on Cybernetics}, 52\penalty0 (4):\penalty0
+  2498--2512, 2022.
+
+\bibitem[Amodei et~al.(2016)]{amodei2016concrete}
+Dario Amodei et~al.
+\newblock Concrete problems in ai safety.
+\newblock \emph{arXiv preprint arXiv:1606.06565}, 2016.
+
+\bibitem[Moerland et~al.(2020)Moerland, Broekens, and
+  Jonker]{moerland2020model}
+Thomas~M Moerland, Joost Broekens, and Catholijn~M Jonker.
+\newblock Model-based reinforcement learning: A survey.
+\newblock \emph{arXiv preprint arXiv:2006.16712}, 2020.
+
+\bibitem[Agarwal et~al.(2021)Agarwal, Machado, Castro, and
+  Bellemare]{agarwal2021deep}
+Rishabh Agarwal, Marlos~C Machado, Pablo~Samuel Castro, and Marc~G Bellemare.
+\newblock Deep reinforcement learning at the edge of the statistical precipice.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  34:\penalty0 29304--29320, 2021.
+
+\bibitem[Badia et~al.(2020)]{badia2020never}
+Adri{\`a}~Puigdom{\`e}nech Badia et~al.
+\newblock Never give up: Learning directed exploration strategies.
+\newblock \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Finn et~al.(2017)Finn, Abbeel, and Levine]{finn2017model}
+Chelsea Finn, Pieter Abbeel, and Sergey Levine.
+\newblock Model-agnostic meta-learning for fast adaptation of deep networks.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  1126--1135. PMLR, 2017.
+
+\bibitem[Espeholt et~al.(2018)]{espeholt2018impala}
+Lasse Espeholt et~al.
+\newblock Impala: Scalable distributed deep-rl with importance weighted
+  actor-learner architectures.
+\newblock \emph{International Conference on Machine Learning}, pages
+  1407--1416, 2018.
+
+\bibitem[Garc{\i}a and Fern{\'a}ndez(2015)]{garcia2015comprehensive}
+Javier Garc{\i}a and Fernando Fern{\'a}ndez.
+\newblock A comprehensive survey on safe reinforcement learning.
+\newblock \emph{Journal of Machine Learning Research}, 16\penalty0
+  (1):\penalty0 1437--1480, 2015.
+
+\bibitem[Cirulli(2014)]{cirulli2014}
+Gabriele Cirulli.
+\newblock 2048.
+\newblock \url{https://github.com/gabrielecirulli/2048}, 2014.
+\newblock Accessed: October 1, 2023.
+
+\bibitem[Szubert and Ja{\'s}kowski(2014)]{szubert2016temporal}
+Marcin Szubert and Wojciech Ja{\'s}kowski.
+\newblock Temporal difference learning of n-tuple networks for the game 2048.
+\newblock In \emph{2014 IEEE Conference on Computational Intelligence and
+  Games}, pages 1--8. IEEE, 2014.
+
+\bibitem[Michulke and Wu(2014)]{michulke2014playing}
+Dennis Michulke and Pei Wu.
+\newblock Playing 2048 with deep reinforcement learning.
+\newblock In \emph{University of Freiburg, Technical Report}, 2014.
+
+\bibitem[Lubberts and Miikkulainen(2001)]{lubbers2001line}
+Nicholas Lubberts and Risto Miikkulainen.
+\newblock On-line construction of n-tuple networks for games.
+\newblock In \emph{Proceedings of the Genetic and Evolutionary Computation
+  Conference (GECCO)}, pages 635--642, 2001.
+
+\bibitem[Matsuzaki(2021)]{Mats21}
+Kiminori Matsuzaki.
+\newblock Developing value networks for game 2048 with reinforcement learning.
+\newblock \emph{Journal of Information Processing}, 29:\penalty0 336--346,
+  2021.
+
+\bibitem[Sutton(1988)]{sutt88}
+Richard~S Sutton.
+\newblock Learning to predict by the methods of temporal differences.
+\newblock \emph{Machine learning}, 3:\penalty0 9--44, 1988.
+
+\bibitem[Weikai and Kiminori(2022)]{Wang22}
+Wang Weikai and Matsuzaki Kiminori.
+\newblock Improving dnn-based 2048 players with global embedding.
+\newblock In \emph{2022 IEEE Conference on Games (CoG)}, pages 628--631. IEEE,
+  2022.
+
+\bibitem[Ja{\'s}kowski(2017)]{jask17}
+Wojciech Ja{\'s}kowski.
+\newblock Mastering 2048 with delayed temporal coherence learning, multistage
+  weight promotion, redundant encoding, and carousel shaping.
+\newblock \emph{IEEE Transactions on Games}, 10\penalty0 (1):\penalty0 3--14,
+  2017.
+
+\bibitem[Van~Hasselt et~al.(2016{\natexlab{b}})Van~Hasselt, Guez, and
+  Silver]{van16}
+Hado Van~Hasselt, Arthur Guez, and David Silver.
+\newblock Deep reinforcement learning with double q-learning.
+\newblock In \emph{Proceedings of the AAAI conference on artificial
+  intelligence}, volume~30, 2016{\natexlab{b}}.
+
+\bibitem[Kingma and Ba(2015)]{adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{Proceedings of the 3rd International Conference on Learning
+  Representations (ICLR)}, 2015.
+
+\bibitem[Van~den Steen(2004)]{van04}
+Eric Van~den Steen.
+\newblock Rational overoptimism (and other biases).
+\newblock \emph{American Economic Review}, 94\penalty0 (4):\penalty0
+  1141--1151, 2004.
+
+\bibitem[Smith and Winkler(2006)]{smit06}
+James~E Smith and Robert~L Winkler.
+\newblock The optimizer’s curse: Skepticism and postdecision surprise in
+  decision analysis.
+\newblock \emph{Management Science}, 52\penalty0 (3):\penalty0 311--322, 2006.
+
+\bibitem[Watkins and Dayan(1992{\natexlab{b}})]{watk92}
+Christopher~JCH Watkins and Peter Dayan.
+\newblock Q-learning.
+\newblock \emph{Machine learning}, 8:\penalty0 279--292, 1992{\natexlab{b}}.
+
+\bibitem[Hasselt(2010)]{hass10}
+Hado Hasselt.
+\newblock Double q-learning.
+\newblock \emph{Advances in neural information processing systems}, 23, 2010.
+
+\bibitem[Jiang et~al.(2021)Jiang, Xie, and Yang]{jiang2021}
+Haobo Jiang, Jin Xie, and Jian Yang.
+\newblock Action candidate based clipped double q-learning for discrete and
+  continuous action tasks.
+\newblock In \emph{Proceedings of the AAAI conference on artificial
+  intelligence}, volume~35, pages 7979--7986, 2021.
+
+\bibitem[Antonoglou et~al.(2021)Antonoglou, Schrittwieser, Ozair, Hubert, and
+  Silver]{Anto21}
+Ioannis Antonoglou, Julian Schrittwieser, Sherjil Ozair, Thomas~K Hubert, and
+  David Silver.
+\newblock Planning in stochastic environments with a learned model.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\end{thebibliography}

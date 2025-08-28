@@ -1,0 +1,153 @@
+\chapter{Conclusion and Future Work}
+
+\section{Main Contributions}
+
+In this thesis, we have explored and developed advanced methodologies to enhance the performance of neural network models in playing the game 2048. Our research focused on three primary strategies: integrating global embedding techniques into the neural network architecture, refining evaluation functions through advanced temporal difference (TD) learning methods, and reducing value gaps by enhancing the exploration ability of agents. The main contributions of this work are summarized as follows:
+
+
+\subsection{Integration of Global Embedding Techniques}
+
+We introduced novel global embedding methods to augment the baseline CNN22 neural network model. By incorporating global contextual information alongside local feature extraction, we enabled the neural network to make more informed and strategic decisions. The key innovations and contributions in this area include:
+
+\begin{itemize}
+    \item \textbf{Bypass CNN (BP-CNN):} We enhanced the input representation by concatenating positional information directly into the input layer. This allowed the network to have explicit spatial context, improving its ability to recognize and utilize spatial patterns critical for strategic decision-making in the game.
+    
+    \item \textbf{Fully Connected Embedding CNN (FC-CNN):} We integrated global contextual information through dedicated fully connected layers. This method effectively captured and embedded global patterns, providing the network with a holistic view of the game state, leading to more accurate valuations of afterstates and improved strategic decision-making.
+    
+    \item \textbf{Convolutional Embedding CNN (CNN-CNN):} We introduced additional convolutional layers dedicated to embedding global information. By leveraging the inherent strengths of convolutional operations, CNN-CNN captured complex spatial dependencies and global patterns across the entire board.
+    
+    \item \textbf{Transformer Embedding CNN (T-CNN):} We integrated a Transformer Encoder layer to capture complex global dependencies across the entire board. Utilizing the self-attention mechanism inherent in Transformers, T-CNN effectively modeled long-range dependencies and global interactions between tiles.
+\end{itemize}
+
+These global embedding methods significantly outperformed the baseline CNN22 model, as demonstrated by our experimental results. By providing the convolutional layers with enriched feature representations that include both local and global perspectives of the game state, our models achieved higher mean scores and increased probabilities of reaching higher tile values during gameplay.
+
+\subsection{Refining Evaluation Functions}
+
+We addressed the limitations of traditional TD-afterstate methods by introducing advanced training methodologies designed to refine the evaluation functions. The key contributions in this area include:
+
+\begin{itemize}
+    \item \textbf{Full-width TD-afterstate (TD-afterstate-full):} We reduced variance in the training data by considering all possible future states from a given afterstate. By evaluating every possible next state, the agent obtained a more accurate estimate of the value of the current afterstate, leading to more stable learning and improved performance.
+    
+    \item \textbf{TD-afterstate with 2-ply Search (2-ply TD-afterstate):} We enhanced foresight in decision-making by incorporating deeper search strategies into the training process. By extending the search depth to two layers (plies), the agent accounted for a broader range of future scenarios, improving its ability to plan ahead and make more informed decisions.
+    
+    \item \textbf{Fine-Tuning Approaches:} We demonstrated that fine-tuning the advanced models based on pre-trained networks further enhanced their performance. The fine-tuned TD-afterstate-full model achieved the highest mean scores among all evaluated models.
+\end{itemize}
+
+These methods effectively addressed the high variance and shallow search issues present in traditional TD learning approaches. By generating and training with more precise and informative data, our models showed substantial improvements over the standard TD-afterstate approach.
+
+\subsection{Reducing Value Gaps}
+
+We investigated the problem of value gaps, which arise from discrepancies between 1-ply and 2-ply evaluations in the TD-afterstate framework. Traditional methods only update the best afterstate, leaving other possible afterstates underexplored, which leads to insufficient exploration and unstable value estimation. To address this challenge, we designed novel approaches that enhance the exploration ability of agents and improve the stability of training. The key contributions in this area include:
+
+\begin{itemize}
+    \item \textbf{All-updated TD-afterstate (TDA-all):} We extended the TD-afterstate update rule by updating all possible afterstates instead of only the best one. This approach encouraged broader exploration and reduced the reliance on a single afterstate. However, we observed that TDA-all suffered from severe overestimation, which limited its effectiveness.
+
+    \item \textbf{Double Deep Q-Network based All-updated TD-afterstate (DDQN TDA-all):} To overcome the overestimation problem of TDA-all, we introduced DDQN TDA-all, which separates action selection and action evaluation using two neural networks. This design mitigated overestimation, resulting in more stable training and controlled value estimates.
+
+    \item \textbf{Combination with TDA-full Refinement:} We further combined DDQN TDA-all with TDA-full fine-tuning. This hybrid approach not only stabilized training but also achieved competitive performance compared to state-of-the-art n-tuple methods, with our best model (FC-CNN + DDQN TDA-all + TDA-full) reaching a 3-ply score of $5.64 \times 10^5$, significantly surpassing our baseline method.
+\end{itemize}
+
+These contributions show the importance of addressing insufficient exploration in Deep RL agents for 2048. By reducing value gaps and mitigating overestimation, our proposed methods enhanced both the stability and the ultimate performance of the agents.
+
+\section{Research Limitations}
+
+While our research has yielded promising results, there are certain limitations and factors that may influence the outcomes. Recognizing these limitations is crucial for interpreting the results accurately and for guiding future research efforts.
+
+\subsection{Computational Complexity}
+
+One of the primary limitations of our proposed methods, particularly the TD-afterstate-full and 2-ply TD-afterstate methods, is the increased computational complexity. Evaluating all possible next states and their corresponding afterstates requires significantly more computational resources and time. The combinatorial explosion of possible states, especially in the TD-afterstate-full method, poses practical challenges for real-time implementation and scalability.
+
+\subsection{Limited Exploration of Hyperparameters}
+
+Due to time and resource constraints, our experiments may not have exhaustively explored the entire hyperparameter space for the neural network models and training procedures. Parameters such as learning rates, network architectures, and training schedules can significantly impact the performance of the models. There may exist configurations that could further enhance the models' performance, which were not discovered during our experimentation.
+
+\subsection{Generalization to Other Games}
+
+While the methods developed have the potential to be applied to other games and sequential decision-making tasks, our research was specifically focused on the 2048 game. The effectiveness of global embedding techniques and advanced TD learning methods in other domains remains to be validated. Factors unique to other games, such as different state spaces, action complexities, and reward structures, may influence the applicability and performance of our methods.
+
+\subsection{Randomness in the Game Environment}
+
+The inherent randomness in the 2048 game, due to the random placement of new tiles, can still introduce variance in the results, despite our efforts to mitigate it through advanced training methods. This randomness may affect the consistency of the models' performance across different game sessions and could influence the statistical significance of the observed improvements.
+
+\subsection{Evaluation Metrics Limitations}
+
+Our evaluation primarily focused on metrics such as mean scores, standard deviations, and the probabilities of reaching specific tile values. While these metrics provide valuable insights into the models' performance, they may not capture all aspects of strategic gameplay, such as the efficiency of move sequences or adaptability to different game situations.
+
+\section{Future Work Outlook}
+
+Building upon the findings and limitations of our research, several avenues for future work can be pursued to further enhance the performance of neural network models in the game 2048 and extend the applicability of our methods to other domains.
+
+\subsection{Optimization of Computational Efficiency}
+
+Addressing the computational complexity of the advanced TD learning methods is a critical area for future research. Potential approaches include:
+
+\begin{itemize}
+    \item \textbf{Efficient Sampling Techniques:} Instead of evaluating all possible next states, smart sampling methods could be employed to approximate the expected values with reduced computational overhead.
+    
+    \item \textbf{Parallel Computing and Hardware Acceleration:} Utilizing parallel processing capabilities and hardware accelerators such as GPUs or TPUs can significantly reduce computation time and enable the exploration of deeper search depths.
+    
+    \item \textbf{Pruning Strategies:} Implementing pruning techniques to eliminate less promising branches during the search process can help focus computational resources on the most relevant states.
+\end{itemize}
+
+\subsection{Exploration of Alternative Neural Network Architectures}
+
+Further research into different neural network architectures may yield performance improvements:
+
+\begin{itemize}
+    \item \textbf{Deeper Networks:} Investigating deeper convolutional networks or residual networks may enhance the models' ability to capture complex patterns and dependencies.
+    
+    \item \textbf{Recurrent Neural Networks (RNNs):} Incorporating RNNs or Long Short-Term Memory (LSTM) networks could help model temporal dependencies and sequences of moves in the game.
+    
+    \item \textbf{Graph Neural Networks (GNNs):} Since the game board can be represented as a graph, GNNs might effectively capture the relationships between tiles and improve strategic planning.
+\end{itemize}
+
+\subsection{Application to Other Games and Domains}
+
+Extending our methods to other games and sequential decision-making tasks is a promising direction:
+
+\begin{itemize}
+    \item \textbf{Testing on Different Games:} Applying the global embedding techniques and advanced TD learning methods to games with varying complexities, such as Go, Chess, or other puzzle games, can validate the generality of our approaches.
+    
+    \item \textbf{Real-World Decision-Making Tasks:} Adapting the methods to real-world problems, such as robotics, resource management, or traffic control, where sequential decision-making is crucial, could demonstrate the practical applicability of our research.
+\end{itemize}
+
+\subsection{Enhancement of Training Techniques}
+
+Improving the training procedures and exploring new techniques could further enhance model performance:
+
+\begin{itemize}
+    \item \textbf{Curriculum Learning:} Implementing curriculum learning strategies, where the model is trained on tasks of increasing difficulty, may facilitate better learning and generalization.
+    
+    \item \textbf{Transfer Learning:} Leveraging pre-trained models from related tasks or games could provide a strong initialization and accelerate the learning process.
+    
+    \item \textbf{Reinforcement Learning Algorithms:} Experimenting with other reinforcement learning algorithms, such as Q-learning, policy gradients, or actor-critic methods, might yield additional performance gains.
+\end{itemize}
+
+\subsection{Incorporation of Advanced Search Strategies}
+
+Combining neural network models with advanced search strategies could enhance decision-making:
+
+\begin{itemize}
+    \item \textbf{Monte Carlo Tree Search (MCTS):} Integrating MCTS with the neural network's value estimations could improve the agent's ability to plan ahead and explore more promising move sequences.
+    
+    \item \textbf{Hybrid Approaches:} Developing hybrid models that combine heuristic search methods with learned value functions may balance computational efficiency with strategic depth.
+\end{itemize}
+
+\subsection{Robustness and Adaptability Studies}
+
+Investigating the robustness and adaptability of the models under varying conditions is important:
+
+\begin{itemize}
+    \item \textbf{Adversarial Testing:} Evaluating the models against adversarial strategies or modified game rules can assess their adaptability and resilience.
+    
+    \item \textbf{Uncertainty Modeling:} Incorporating uncertainty estimation methods to quantify the confidence of the model's predictions may enhance decision-making under uncertain conditions.
+\end{itemize}
+
+\section{Closing Remarks}
+
+In conclusion, this thesis has made significant strides in enhancing neural network-based agents for the game 2048 through the integration of global embedding techniques, refining the evaluation functions, and reducing the value gaps. The proposed methods have demonstrated substantial improvements over baseline models, contributing valuable ideas to the fields of game artificial intelligence and machine learning.
+
+While challenges remain, particularly regarding computational efficiency and generalizability, the research provides a foundation for future exploration. By addressing the identified limitations and pursuing the suggested future work directions, further advancements can be achieved, potentially extending the benefits of these methods to a wide range of applications requiring strategic decision-making and planning.
+
+The ongoing development and refinement of these techniques hold promise for advancing artificial intelligence capabilities, ultimately contributing to the creation of more intelligent, adaptable, and efficient systems across various domains.
+

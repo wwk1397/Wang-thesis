@@ -1,0 +1,21 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Results for model: FC-CNN (1-ply)\relax }}{79}{table.caption.233}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Results for model: FC-CNN (3-ply)\relax }}{80}{table.caption.234}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Results for model: TDA-2ply (1-ply)\relax }}{80}{table.caption.240}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Results for model: TDA-2ply (3-ply)\relax }}{81}{table.caption.241}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Results for model: TDA-2ply-refining (1-ply)\relax }}{81}{table.caption.244}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Results for model: TDA-2ply-refining (3-ply)\relax }}{82}{table.caption.245}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces The network value for afterstates\relax }}{82}{table.caption.247}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Results for model: TDA-full (1-ply)\relax }}{84}{table.caption.251}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Results for model: TDA-full (3-ply)\relax }}{84}{table.caption.252}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Results for model: TDA-full-refining (1-ply)\relax }}{85}{table.caption.255}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Results for model: TDA-full-refining (3-ply)\relax }}{85}{table.caption.256}%
+\contentsline {table}{\numberline {5.12}{\ignorespaces The network value for afterstates\relax }}{87}{table.caption.264}%
+\contentsline {table}{\numberline {5.13}{\ignorespaces Results for model: DDQN TDA-all with TDA-full (1-ply)\relax }}{90}{table.caption.271}%
+\contentsline {table}{\numberline {5.14}{\ignorespaces Results for model: DDQN TDA-all with TDA-full (3-ply)\relax }}{91}{table.caption.272}%
+\contentsline {table}{\numberline {5.15}{\ignorespaces Highest Score\relax }}{93}{table.caption.279}%
+\addvspace {10\p@ }

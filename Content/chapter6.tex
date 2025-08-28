@@ -1,0 +1,724 @@
+\chapter{Methodology and Model Design}
+%\section{Overview}
+
+%To be writen. 
+
+
+
+\section{Global Embedding}
+
+In this section, we present enhancements to the neural network architecture.
+These enhancements involve integrating global information embeddings into our baseline neural network, CNN22.
+The primary objective of this improvement is to augment the network's ability to comprehend and utilize global contextual information.
+This is done alongside local feature extraction.
+By embedding global information, we enable the neural network to make more informed and strategic decisions, thereby enhancing its performance in the target game, 2048. 
+This integration involves generating a global embedding vector that encapsulates the overall state of the game board and incorporating this vector into the existing convolutional layers of the baseline CNN22. 
+The fusion of global and local features facilitates a more holistic understanding of the game environment, leading to improved decision-making and higher efficiency in learning optimal strategies.
+
+\subsection{Overview}
+
+\subsubsection{Research Background}
+
+
+Deep Reinforcement Learning (Deep RL) has emerged as a powerful approach in the field of Game AI, enabling agents to learn optimal strategies through interaction with complex environments. 
+By leveraging deep neural networks, Deep RL can effectively handle high-dimensional state spaces and make sequential decisions, which are essential for mastering various games. 
+Notable successes include DeepMind's AlphaGo and AlphaZero, which have demonstrated superhuman performance in strategic games such as Go, Chess, and Shogi \cite{silver2016mastering, silver2017mastering}.
+
+In the context of the 2048 game, Deep RL offers promising methods for developing intelligent agents capable of achieving high scores. 
+However, prior to this work, the best open sourced DNN-based 2048 agents~\cite{Mats21} have not outperformed the state-of-the-art agent based on N-Tuple Networks~\cite{guei2021optimistic}.
+Given the success of DNNs in other games, we expect that it is still possible to improve their performance in 2048 by addressing these limitations, potentially through enhanced feature representation and better strategy formulation mechanisms.
+
+\subsubsection{Areas for Improvement}\label{sec:Areas for Improvement}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.25\textwidth]{Figures/CNN22-18.pdf}
+    \caption{The structure of CNN22.}
+    \label{fig:input}
+\end{figure}
+
+%Our baseline model, CNN22, is structured as shown in Figure~\ref{fig:input}. 
+%CNN22 consists of two convolutional layers and three fully connected (FC) layers. 
+%The input to CNN22 is a one-hot encoding representation of the board's values, and the output is the valuation of the current afterstate, representing the expected cumulative reward from the current afterstate until the end of the game. 
+%While the FC layers enable CNN22 to capture and analyze global information, the shallow convolutional layers are limited to processing only local information due to the inherent constraints of convolutional networks.
+%
+%Global information is highly beneficial for strategic decision-making in the 2048 game. 
+%Therefore, providing global contextual information to the shallow convolutional layers presents an opportunity for enhancing the performance of CNN22.
+
+
+Our baseline model, CNN22, is structured as shown in Figure~\ref{fig:input}. CNN22 consists of two convolutional layers and three fully connected (FC) layers. The input to CNN22 is a one-hot encoding representation of the board's values, and the output is the valuation of the current afterstate, representing the expected cumulative reward from the current afterstate until the end of the game. While the FC layers enable CNN22 to capture and analyze global information, the shallow convolutional layers are limited to processing only local information due to the inherent constraints of convolutional networks.
+
+The inherent constraints of convolutional networks primarily arise from their localized receptive fields and the nature of the convolution operation. Mathematically, a convolutional layer applies a set of filters (kernels) that perform element-wise multiplication and summation over local regions of the input data. Each filter typically has a fixed size, such as \(2 \times 2\), defining the extent of the local neighborhood it can process. In a shallow network with only a few convolutional layers, the effective receptive field—the region of the input data that influences a particular output unit—is relatively small. For instance, with two consecutive \(2 \times 2\) convolutional layers, the receptive field expands to \(3 \times 3\), allowing the network to capture patterns within this localized area. However, global contextual information, which requires understanding relationships and dependencies across the entire board, remains inaccessible because the network cannot aggregate information from distant regions without significantly increasing the depth or employing techniques like dilated convolutions or pooling layers. Addressing the mathematical limitation by incorporating mechanisms that facilitate the integration of global information into the convolutional layers may be essential for enhancing the performance of CNN22.
+
+Global information is highly beneficial for strategic decision-making in the 2048 game. For example, knowing the position of the maximum tile can guide the placement and merging of other tiles to prevent high-value tiles from being blocked. Additionally, understanding the complete state of each row and column allows the network to make more accurate evaluations of potential moves, ensuring that merges are optimized for future steps. Therefore, providing global contextual information to the shallow convolutional layers presents a significant opportunity for enhancing the performance of CNN22. By integrating global embeddings directly into the convolutional layers, the network can better understand and utilize comprehensive game state information, leading to more informed and effective decision-making processes.
+
+\subsubsection{Core Concepts}
+
+Our core concept revolves around integrating global board information into the shallow convolutional layers of the baseline CNN22 model. By doing so, we aim to enhance the network's ability to capture comprehensive game state information. This integration is achieved through the introduction of global embedding vectors that encapsulate the overall board state and are merged with the original input of our baseline neural network.
+Mathematically, this involves concatenating the global embedding vectors to the inputs of the convolutional layers, thereby providing the network with both local and global perspectives of the game state. For instance, knowing the position of the maximum tile and the state of each row and column may improve the accuracy of afterstate valuations by informing the network about potential merging opportunities and strategic tile placements. This holistic approach is expected to improve the accuracy of afterstate valuations and enable the agent to develop more effective strategies for achieving higher scores.
+
+
+\subsection{Model and Algorithm Design}
+
+In this subsection, we delve into the design and innovative aspects of the four proposed global embedding methods: BP-CNN, FC-CNN, CNN-CNN, and T-CNN. Each method offers a unique approach to integrating global contextual information into the baseline CNN22 model, thereby enhancing its performance in the 2048 game.
+
+
+\subsubsection{Bypass CNN (BP-CNN)}
+
+\paragraph{Design Philosophy}
+BP-CNN introduces a straightforward yet effective modification to the baseline CNN22 by incorporating positional information directly into the input layer. In the original CNN22 architecture, the input is a one-hot encoded tensor of size \(4 \times 4 \times 18\), where each tile's value is represented by an 18-dimensional one-hot vector. This encoding effectively captures the value of each tile but lacks explicit information about the tile's position on the board.
+
+To address this limitation, BP-CNN extends the input representation by concatenating one-hot encoded vectors of the \(x\) and \(y\) coordinates to each tile's value vector. Specifically, for each tile, an additional one-hot vector representing its \(x\)-coordinate and another for its \(y\)-coordinate are appended, resulting in a new input tensor of size \(4 \times 4 \times 26\). Mathematically, if \(V_{i,j}\) denotes the 18-dimensional one-hot vector for the tile at position \((i,j)\), \(X_i\) represents the one-hot encoded \(x\)-coordinate, and \(Y_j\) represents the one-hot encoded \(y\)-coordinate, then the BP-CNN input \(I_{i,j}\) for each tile is given by:
+\[
+I_{i,j} = [V_{i,j}; X_i; Y_j]
+\]
+where \([;]\) denotes the concatenation operation.
+
+The neural network structure of BP-CNN is shown in Figure~\ref{fig:BP-CNN}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/BP-CNN.pdf}
+    \caption{The structure of BP-CNN.}
+    \label{fig:BP-CNN}
+\end{figure}
+
+\paragraph{Innovation and Benefits}
+The primary innovation of BP-CNN lies in its ability to provide the neural network with explicit spatial context. By informing the network of each tile's exact location, BP-CNN enhances the model's capacity to recognize and utilize spatial patterns critical for strategic decision-making in the 2048 game. For instance, tiles positioned at the edges or corners of the board hold different strategic values compared to those in other positions. Understanding the value of tiles in these specific locations can help prevent high-value tiles from being blocked and enable more effective merging strategies.
+
+
+
+
+This modification offers several advantages:
+\begin{itemize}
+    \item \textbf{Enhanced Feature Representation:} By combining value and positional data, the network gains a more comprehensive understanding of the game state, allowing for more informed decision-making.
+    \item \textbf{Minimal Architectural Changes:} BP-CNN achieves these enhancements without increasing the network's depth or complexity, maintaining computational efficiency while significantly boosting performance.
+\end{itemize}
+
+In summary, BP-CNN leverages the straightforward strategy of augmenting the input representation with positional information. This modification not only enhances the network's ability to process comprehensive game state information but also lays the groundwork for further architectural innovations aimed at optimizing strategic decision-making in the 2048 game.
+
+\subsubsection{Fully Connected Embedding CNN (FC-CNN)}
+
+Fully Connected Embedding CNN (FC-CNN) enhances the baseline CNN22 by integrating global contextual information through dedicated fully connected (FC) layers. Building upon the BP-CNN approach, FC-CNN processes the enriched input tensor of size \(4 \times 4 \times 26\) and embeds global information more effectively.
+
+
+\textbf{Design Philosophy}
+
+
+In the original CNN22 architecture, the input is a one-hot encoded tensor of size \(4 \times 4 \times 18\), representing the values of each tile on the 2048 game board. BP-CNN extends this input by concatenating one-hot encoded \(x\) and \(y\) coordinates to each tile's value vector, resulting in an input tensor of size \(4 \times 4 \times 26\). FC-CNN further leverages this enriched input by introducing fully connected layers to create a robust global embedding.
+
+Specifically, the embedding layers of FC-CNN are detailed as follows:
+
+\begin{itemize}
+      \item \textbf{Input Reshaping and Flattening:} The input tensor \(V_{\text{input}}\) of size \((4, 4, 26)\) is reshaped and flattened into a vector \(V_{\text{flat}}\) of size \((416,)\), where \(416 = 4 \times 4 \times 26\).
+
+    \item \textbf{Global Embedding via Fully Connected Layers:} The flattened input \(V_{\text{flat}}\) is processed through two fully connected layers to embed global information:
+    \begin{align*}
+        F_1 &= \text{ReLU}(W_1 V_{\text{flat}} + b_1), \quad W_1 \in \mathbb{R}^{32 \times 416}, \\
+        F_2 &= \text{ReLU}(W_2 F_1 + b_2), \quad W_2 \in \mathbb{R}^{128 \times 32},
+    \end{align*}
+    where \(F_1\) is a 32-dimensional vector, and \(F_2\) is a 128-dimensional global embedding.
+
+    \item \textbf{Reshaping the Embedding:} The global embedding \(F_2\) is reshaped into a tensor \(E\) of size \((4, 4, 8)\), as \(4 \times 4 \times 8 = 128\).
+
+    \item \textbf{Extracting Value Channels and Concatenation:} The original value one-hot encoded input \(V_{\text{value}}\) of size \((4, 4, 18)\) is extracted from \(V_{\text{input}}\). The reshaped embedding \(E\) is then concatenated with \(V_{\text{value}}\) along the channel dimension to form a new input tensor \(I\) of size \((4, 4, 26)\):
+    \[
+    I = [V_{\text{value}}; E],
+    \]
+    where \([\,;\,]\) denotes concatenation along the channel axis.
+   
+\end{itemize}
+
+
+
+%The resulting embedding \(E_2\) has a dimensionality of 128, which is then reshaped to \(4 \times 4 \times 8\) to align with the spatial dimensions of the original input. This reshaped embedding is concatenated with the original value one-hot input of size \(4 \times 4 \times 18\), forming a new input tensor of size \(4 \times 4 \times 26\). Mathematically, this can be expressed as:
+%\[
+%I = [V_{original}; E_2^{reshaped}]
+%\]
+%where \(V_{original}\) is the original one-hot encoded input of size \(4 \times 4 \times 18\), and \(E_2^{reshaped}\) is the reshaped embedding from the second FC layer. 
+The neural network structure is shown as the figure~\ref{fig:FC-CNN}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.55\textwidth]{Figures/FC-CNN.pdf}
+    \caption{The structure of FC-CNN with global embedding.}
+    \label{fig:FC-CNN}
+\end{figure}
+
+\textbf{Innovation and Benefits}
+
+The primary innovation of FC-CNN lies in its method of embedding global information through fully connected layers, enabling the network to capture and integrate comprehensive game state information more effectively. By embedding global context directly into the input tensor, FC-CNN provides the convolutional layers with enriched feature representations, allowing for more accurate valuations of afterstates and improved strategic decision-making in the 2048 game.
+
+This approach offers several advantages:
+
+\begin{itemize}
+    \item \textbf{Enhanced Global Feature Integration:} The fully connected layers effectively capture and embed global patterns, providing the network with a holistic view of the game state.
+    \item \textbf{Improved Decision-Making Accuracy:} With comprehensive global information, the network can make more informed and strategic moves, leading to higher performance in the game.
+    \item \textbf{Combining FC and CNN Strengths:} The architecture merges the global context modeling of fully connected layers with the local feature extraction capabilities of convolutional layers.
+    \item \textbf{Inherited Positional Context from BP-CNN:} By utilizing the enriched input from BP-CNN, FC-CNN builds upon existing positional information, enhancing the network's understanding of tile placement and strategic importance.
+\end{itemize}
+
+
+\textbf{Strategic Importance}
+
+Global information embedded by the fully connected layers is crucial for strategic decision-making in the 2048 game. FC-CNN can identify patterns and relationships involving the overall board configuration, such as the distribution of high-value tiles and potential merging paths. By processing the entire board's state through fully connected layers, the network gains a comprehensive understanding of the game state, helping to avoid unfavorable moves and promoting strategies that may lead to higher scores.
+
+
+
+\textbf{Summary}
+
+FC-CNN addresses the limitations of the baseline CNN22 by embedding global information through fully connected layers. This enhancement allows the network to better understand and utilize comprehensive game state information, leading to more informed and effective strategic decision-making in the 2048 game. 
+
+
+\subsubsection{Convolutional Embedding CNN (CNN-CNN)}
+
+Convolutional Embedding CNN (CNN-CNN) enhances the baseline CNN22 by integrating global contextual information through additional convolutional layers dedicated to embedding. Building upon the BP-CNN approach, CNN-CNN processes the enriched input tensor of size \(4 \times 4 \times 26\) and embeds global information more effectively.
+
+
+\textbf{Design Philosophy}
+
+In the original CNN22 architecture, the input is a one-hot encoded tensor of size \(4 \times 4 \times 18\), representing the values of each tile on the 2048 game board. BP-CNN extends this input by concatenating one-hot encoded \(x\) and \(y\) coordinates to each tile's value vector, resulting in an input tensor of size \(4 \times 4 \times 26\). CNN-CNN further leverages this enriched input by introducing convolutional layers to create a robust global embedding.
+
+The embedding layers of CNN-CNN are detailed as follows:
+
+
+\begin{itemize}
+
+    \item \textbf{Global Embedding via Convolutional Layers:} The input \(V_{\text{input}}\) is processed through two convolutional layers to embed global information:
+    \begin{itemize}
+        \item \textbf{First Convolutional Layer (cc1):} Applies 16 filters of size \(2 \times 2\) with stride 1 and no padding, producing an output tensor \(C_1\) of shape \((3, 3, 16)\):
+        \[
+        C_1 = \text{ReLU}(\text{Conv}_{cc1}(V_{\text{input}}))
+        \]
+        \item \textbf{Second Convolutional Layer (cc2):} Applies 128 filters of size \(3 \times 3\) with stride 1 and no padding, resulting in an output tensor \(C_2\) of shape \((1, 1, 128)\):
+        \[
+        C_2 = \text{ReLU}(\text{Conv}_{cc2}(C_1))
+        \]
+    \end{itemize}
+
+    \item \textbf{Reshaping the Embedding:} The output \(C_2\) is reshaped into a tensor \(E\) of size \((4, 4, 8)\) to align with the spatial dimensions of the original input, as \(4 \times 4 \times 8 = 128\).
+
+    \item \textbf{Extracting Value Channels and Concatenation:} The original value one-hot encoded input \(V_{\text{value}}\) of size \((4, 4, 18)\) is extracted from \(V_{\text{input}}\). The reshaped embedding \(E\) is then concatenated with \(V_{\text{value}}\) along the channel dimension to form a new input tensor \(I\) of size \((4, 4, 26)\):
+    \[
+    I = [V_{\text{value}}; E],
+    \]
+    where \([\,;\,]\) denotes concatenation along the channel axis.
+    
+\end{itemize}
+
+%The resulting embedding \(E_2\) with a dimensionality of \(1 \times 1 \times 128\) is reshaped to \(4 \times 4 \times 8\) to align with the spatial dimensions of the original input. This reshaped embedding is concatenated with the original value one-hot input of size \(4 \times 4 \times 16\), forming a new input tensor of size \(4 \times 4 \times 24\). Mathematically, this can be expressed as:
+%\[
+%I = [V_{original}; E_2^{reshaped}]
+%\]
+%where \(V_{original}\) is the original one-hot encoded input of size \(4 \times 4 \times 16\), and \(E_2^{reshaped}\) is the reshaped embedding from the second convolutional layer.
+
+The structure of CNN-CNN is shown as the following figure~\ref{fig:CNN-CNN}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.55\textwidth]{Figures/FC-CNN.pdf}
+    \caption{The structure of CNN-CNN with global embedding.}
+    \label{fig:CNN-CNN}
+\end{figure}
+
+\textbf{Innovation and Benefits}
+
+The primary innovation of CNN-CNN lies in its method of embedding global information through dedicated convolutional layers, leveraging the inherent strengths of convolutional operations to capture comprehensive game state information. By embedding global context directly into the input tensor via convolutional layers, CNN-CNN provides the convolutional layers with enriched feature representations, allowing for more accurate valuations of afterstates and improved strategic decision-making in the 2048 game.
+
+This approach offers the following advantages:
+\begin{itemize}
+    \item \textbf{Enhanced Global Feature Integration:} The two additional convolutional layers effectively capture and embed global patterns, providing the network with a holistic view of the game state.
+    \item \textbf{Improved Decision-Making Accuracy:} With comprehensive global information, the network can make more informed and strategic moves, leading to higher performance in the game.
+    \item \textbf{Leveraging Spatial Hierarchies:} Convolutional layers inherently capture spatial hierarchies and patterns, enhancing the network's ability to recognize complex relationships across the board.
+    \item \textbf{Inherited Positional Context from BP-CNN:} By utilizing the enriched input from BP-CNN, CNN-CNN builds upon existing positional information, further enhancing the network's understanding of tile placement and strategic importance.
+\end{itemize}
+
+\textbf{Strategic Importance}
+
+
+Global information is highly beneficial for strategic decision-making in the 2048 game. Unlike FC-CNN, which primarily focuses on embedding positional information, CNN-CNN leverages convolutional layers to capture complex spatial dependencies and global patterns across the entire board. When capturing image features or board features, CNNs may be more effective than fully connected layers.
+ 
+
+
+\textbf{Summary}
+
+CNN-CNN addresses the inherent limitations of shallow convolutional layers by embedding global information through additional convolutional layers. This enhancement allows the network to better understand and utilize comprehensive game state information, leading to more informed and effective strategic decision-making in the 2048 game. 
+
+
+\subsubsection{Transformer Embedding CNN (T-CNN)}
+
+T-CNN enhances the baseline CNN22 by integrating global contextual information through a Transformer Encoder layer. Building upon the previous models, T-CNN utilizes the Transformer architecture to capture complex global dependencies across the entire board, providing a powerful mechanism for embedding global information.
+
+\textbf{Design Philosophy}
+
+In the original CNN22 architecture, the input is a one-hot encoded tensor of size \(4 \times 4 \times 18\), representing the values of each tile on the 2048 game board. BP-CNN and FC-CNN extend this by incorporating positional information and embedding global context through fully connected layers or additional convolutional layers. T-CNN introduces a Transformer Encoder layer to process the enriched input, capturing global relationships more effectively due to the self-attention mechanism inherent in Transformers.
+
+Specifically, T-CNN processes the input tensor as follows:
+
+\begin{enumerate}
+    \item \textbf{Input Reshaping and Preparation:} The input tensor \(V_{Input}\) of size \(4 \times 4 \times 26\) (including positional information from BP-CNN) is reshaped to a sequence suitable for the Transformer Encoder. It is reshaped to \((16, 26)\), where each of the 16 positions corresponds to a tile on the board.
+
+    \item \textbf{Transformer Encoding:} A Transformer Encoder layer processes the input sequence, capturing global dependencies through self-attention. The output \(E_{Trans}\) retains the same shape \((16, 26)\).
+
+    \item \textbf{Global Embedding Compression:} The output from the Transformer Encoder is passed through a linear layer to compress the embedding from 26 dimensions to 8 dimensions, resulting in \(E_{Comp}\) of shape \((8, 16)\).
+
+    \item \textbf{Reshaping and Concatenation:} The compressed embedding \(E_{Comp}\) is reshaped back to spatial dimensions \((4, 4, 8)\). It is then concatenated with the original input of size \((4, 4, 18)\), forming a new input tensor \(I\) of size \((4, 4, 26)\):
+    \[
+    I = [V_{Input}; E_{Comp}^{reshaped}]
+    \]
+    where \([;\)] denotes concatenation along the channel dimension.
+
+\end{enumerate}
+
+The overall architecture effectively combines the strengths of Transformer models in capturing global dependencies with the spatial feature extraction capabilities of convolutional layers. The structure is shown as the Figure~\ref{fig:T-CNN}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/T-CNN.pdf}
+    \caption{The structure of T-CNN with global embedding. The structure of the Transformer Encoder is the same as the paper~\cite{VANN17}}
+    \label{fig:T-CNN}
+\end{figure}
+
+
+\textbf{Innovation and Benefits}
+
+The primary innovation of T-CNN lies in its utilization of a Transformer Encoder layer to embed global information, leveraging the self-attention mechanism to capture complex relationships across the entire game board. This approach offers several advantages:
+
+\begin{itemize}
+    \item \textbf{Advanced Global Feature Integration:} The Transformer Encoder effectively models long-range dependencies and global interactions between tiles, providing a comprehensive understanding of the game state.
+    \item \textbf{Enhanced Decision-Making Accuracy:} By capturing intricate global patterns, T-CNN enables the network to make more informed and strategic moves, leading to improved performance in the game.
+    \item \textbf{Combining Transformer and CNN Strengths:} The architecture merges the global context modeling of Transformers with the local feature extraction of convolutional layers, optimizing the network's ability to process both global and local information.
+    \item \textbf{Scalability and Flexibility:} The Transformer component allows for flexible modeling of input sequences of varying lengths and can be extended or adjusted to capture additional complexities in the game state.
+\end{itemize}
+
+\textbf{Strategic Importance}
+
+Global information captured by the Transformer Encoder is crucial for strategic decision-making in the 2048 game. T-CNN can identify complex patterns and relationships that are not easily captured by convolutional layers alone. For instance, it can detect potential merging opportunities that involve tiles located far apart on the board or recognize patterns that could lead to deadlocks if not addressed promptly. By modeling these global dependencies, T-CNN provides more accurate evaluations of afterstates, helping to prevent unfavorable moves and promoting strategies that lead to higher scores.
+
+\textbf{Summary}
+
+T-CNN addresses the limitations of the baseline models by integrating a Transformer Encoder layer to embed global information effectively. This enhancement allows the network to better understand and utilize comprehensive game state information, combining the advantages of Transformers and convolutional neural networks. As a result, T-CNN may improve strategic decision-making in the 2048 game.
+
+
+\subsection{Summary of Global Embedding}
+
+This section has detailed the development and theoretical underpinnings of the global embedding technique within the broader scope of enhancing decision-making in game AI, specifically for the game 2048. By integrating global contextual information into the neural network architecture, the global embedding approach is designed to leverage a comprehensive understanding of the game state, thereby facilitating more informed and strategic decision-making processes.
+
+\textbf{Technical Contributions:}
+The primary innovation of the global embedding technique lies in its ability to synthesize and incorporate broad game state data within the network. This is achieved through the novel application of embedding layers that process not just local tile information but also the relational and positional context of the game board. These layers transform the raw data into a format that is more conducive to extracting strategic insights, which may be crucial for high-level game play in 2048.
+
+\textbf{Theoretical Implications:}
+Theoretically, this approach extends the traditional use of convolutional neural networks in game AI by adding a layer of abstraction that captures global dynamics, which are often missed by purely local analyses. 
+This method promises to overcome some of the common limitations encountered in traditional game AI architectures, such as the inability of shallow network layers in standard CNNs to fully capture the comprehensive information of the game board. By incorporating global embedding, the network can gain the capability to access and utilize a complete representation of the game state at every decision point, enhancing its strategic accuracy.
+
+
+
+\textbf{Potential Applications:}
+The global embedding technique developed in this research has broad applicability beyond the specific case of the 2048 game. By providing a comprehensive view of the entire game board at any given decision point, this method can be adapted to other strategic games that require a deep understanding of current game states. Examples include chess or Go, where the ability to evaluate the entire board configuration in real-time can fundamentally enhance decision-making processes.
+Moreover, this approach can also be beneficial in non-gaming contexts that demand a holistic understanding of complex scenarios. For instance, in robotics, where navigating an environment effectively requires a complete and instant understanding of surrounding elements, or in traffic management systems, where the state of an entire network needs to be considered to optimize flow and reduce congestion. 
+By enabling systems to integrate and analyze all relevant data points simultaneously, global embedding can significantly improve the effectiveness of systems in various fields that rely on comprehensive situational awareness.
+
+
+\textbf{Future Directions:}
+Future research will focus on refining the efficiency of the embedding process to reduce computational demands and enhance real-time applicability. Additionally, exploring adaptive and dynamic embedding techniques that can adjust to the evolving context of the game or task at hand will be critical. Continued development will also aim to validate and quantify the benefits of global embedding through empirical testing, which will be crucial for substantiating the theoretical advantages proposed.
+
+In conclusion, the global embedding framework sets a foundational methodology for enhancing neural network architectures with a global perspective, promising significant advancements in the field of game AI and beyond.
+
+
+
+
+
+
+\section{Refining Evaluation Functions} \label{Refining_method}
+
+To enhance the performance of neural network-based agents in the game 2048, it is crucial to focus on the generation and utilization of more accurate training data. Traditional methods, while effective to a certain extent, are often hindered by high variance and shallow search strategies, which limit the agent's ability to make well-informed decisions. In this section, we introduce our advanced training methodologies designed to address these limitations. By generating data with reduced randomness and incorporating deeper search techniques, our methods aim to provide a more stable and comprehensive training framework.
+
+\subsection{Overview}
+
+This section introduces our approach to enhancing the training of 2048 game agents by generating and utilizing more accurate data. We begin with the research background, highlighting the use of Temporal Difference (TD) learning in previous works and our baseline model. We then identify areas for improvement in existing methods and present the core concepts of our proposed techniques.
+
+\subsubsection{Research Background}
+
+Temporal Difference (TD) learning~\cite{sutt88} is a fundamental reinforcement learning method that combines ideas from Monte Carlo methods and dynamic programming. It allows agents to learn directly from raw experience. TD learning has been successfully applied in various domains, including game playing.
+
+In the context of the 2048 game, prior to this work, the best open-sourced deep neural network (DNN)-based agents~\cite{Mats21} employed the TD-afterstate method for training. 
+TD-afterstate is a variant of TD(0). This approach enables agents to learn value functions that evaluate afterstates and guide decision-making effectively.
+The updating method for TD-afterstate is shown as the Fig.~\ref{fig:TDA}.
+While TD-afterstate is effective, this method has limitations that present opportunities for improvement.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/update-TDA.pdf}
+    \caption{The updating method of TD-afterstate}
+    \label{fig:TDA}
+\end{figure}
+
+
+\subsubsection{Areas for Improvement} \label{sec:refining-improvement}
+
+Despite the success of TD-afterstate in training 2048 agents, there are notable challenges that hinder optimal performance:
+
+\begin{itemize}
+
+\item \textbf{High Variance in Training Data:} The randomness inherent in the 2048 game, particularly the random placement of new tiles after each move, introduces significant variance in the training data. This variance can lead to less stable learning and suboptimal estimation of state values.
+
+\item \textbf{Shallow Search Depth:} Traditional TD(0) methods rely on updates based on immediate rewards and the estimated value of the next state. This shallow search may not capture the long-term consequences of actions, limiting the agent's ability to plan ahead effectively.
+
+\end{itemize}
+
+Addressing these issues is crucial for developing agents that can achieve higher scores and exhibit more strategic play in the 2048 game.
+
+\subsubsection{Core Concepts}
+
+To overcome the identified limitations, we propose two novel training methods that utilize more accurate data:
+
+\begin{enumerate}
+    \item \textbf{Full-width TD-afterstate (TD-afterstate-full):} This method reduces variance in the training data by considering all possible future states from a given afterstate. By evaluating every possible next state, the agent can obtain a more accurate estimate of the value of the current afterstate, leading to more stable learning.
+    \item \textbf{TD-afterstate with 2-ply search (2-ply TD-afterstate):} This method enhances foresight in decision-making by incorporating deeper searches into the training process. By extending the search depth to two layers (plies), the agent can account for a broader range of future scenarios, improving its ability to plan ahead and make more informed decisions.
+\end{enumerate}
+
+These methods aim to improve the training of 2048 agents by generating and training with more precise and informative data, addressing the high variance and shallow search issues present in traditional TD learning approaches. The subsequent sections will delve into the detailed methodologies and theoretical foundations of these proposed methods.
+
+\subsection{Algorithm Design}
+
+\subsubsection{Full-width TD-afterstate (TD-afterstate-full)}  \label{TDA-full-method}
+
+As discussed in Section~\ref{sec:refining-improvement}, the traditional TD-afterstate training method suffers from high variance due to the randomness inherent in the game's tile placement. To mitigate this issue, we propose the Full-width TD-afterstate (TD-afterstate-full) method, an advanced training approach designed to enhance the accuracy of the neural network in the 2048 game.
+
+\paragraph{Method Description}
+
+The updating method for TDA-full is shown in the Fig.~\ref{fig:TDA-full} .
+The action selection of TD-afterstate-full method is defined in Equation~\ref{eq:at_TDAF}. After selecting an action $a_t$, we obtain the corresponding afterstate $S'_t$. Unlike the traditional TD-afterstate method, which considers only one possible next state due to the random tile addition, the TD-afterstate-full method calculates a deep value $DV(S'_t)$ by exploring all possible next states $S_{t+1}$ that can result from the random placement of a new tile.
+
+\begin{equation}
+a_{t} =\mathrm{argmax}_{a} (R( S_{t} , a ) + V(S'_{t}) )
+\label{eq:at_TDAF}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/update-TDA-full.pdf}
+    \caption{The updating method of TDA-full}
+    \label{fig:TDA-full}
+\end{figure}
+
+
+
+The deep value $DV(S'_t)$ is computed by taking the sum over all possible next states, weighting each by its probability $P(S_{t+1}|S'_t)$, and multiplying by the maximum expected value obtainable from each state. Specifically, for each possible next state $S_{t+1}$, we consider the highest possible sum of the immediate reward $R(S_{t+1}, a_{t+1})$ and the estimated value of the subsequent afterstate $V(S_{t+1}.move(a_{t+1}))$, where $a_{t+1}$ represents the next action taken from state $S_{t+1}$.
+
+The formula for calculating $DV(S'_t)$ is as follows:
+
+\begin{equation}
+\begin{aligned}
+DV(S'_t) = \sum_{S_{t+1}} P(S_{t+1}|S'_t) \times \max_{a_{t+1}} \left[ R(S_{t+1}, a_{t+1}) + V(S'_{t+1}) \right],
+\end{aligned}
+\label{eq:deep_value}
+\end{equation}
+
+where $S'_{t+1} = S_{t+1}.move(a_{t+1})$ is the afterstate resulting from action $a_{t+1}$ applied to state $S_{t+1}$.
+
+After computing $DV(S'_t)$, the TD-afterstate-full method updates the value function $V(S'_t)$ directly using this deep value:
+
+\begin{equation}
+V(S'_t) \leftarrow DV(S'_t).
+\label{eq:td_afterstate_full_update}
+\end{equation}
+
+\paragraph{Advantages}
+
+By considering all possible next states, the TD-afterstate-full method effectively reduces the variance introduced by the randomness of tile placements in the game. This comprehensive evaluation leads to more accurate and stable estimates of the value function $V(S'_t)$, enhancing the learning process of the neural network. The method ensures that the update to $V(S'_t)$ accounts for the expected outcomes over all possible future scenarios, rather than relying on a single, randomly determined next state.
+
+\paragraph{Challenges}
+
+The primary drawback of the TD-afterstate-full method is the increased computational complexity. Evaluating all possible next states and their corresponding afterstates requires significantly more computational resources and time. For each afterstate $S'_t$, the method must consider every empty tile position where a new tile can appear and both possible tile values (typically 2 or 4), leading to a combinatorial increase in the number of states to evaluate.
+
+\paragraph{Implementation Considerations}
+
+Implementing the TD-afterstate-full method involves generating all possible next states $S_{t+1}$ from the afterstate $S'_t$. For each empty position on the board, a new tile (2 or 4) can appear with certain probabilities (commonly 0.9 for tile 2 and 0.1 for tile 4). The probabilities $P(S_{t+1}|S'_t)$ are calculated based on these tile placement probabilities and the number of empty positions.
+
+For each possible next state $S_{t+1}$, the method computes the maximum expected value over all possible actions $a_{t+1}$, including the immediate reward and the estimated value of the resulting afterstate $V(S'_{t+1})$. This process requires accessing the neural network to estimate $V(S'_{t+1})$ for each possible action, which can be computationally intensive.
+
+\paragraph{Summary}
+
+The TD-afterstate-full method addresses the high variance issue of the traditional TD-afterstate approach by incorporating a full evaluation of all possible next states in the update of the value function. While this leads to more accurate and stable learning, it also introduces significant computational challenges due to the increased number of states to evaluate. Balancing the improved accuracy with the computational cost is a key consideration in the practical implementation of this method.
+
+The detailed experimental setup and the results demonstrating the effectiveness of the TD-afterstate-full method are presented in Section~\ref{Refining_experiment} and Section~\ref{sec:Refining_result}.
+
+
+
+\subsubsection{TD-Afterstate with 2-ply search (2-ply TD-afterstate)}
+
+Building upon the limitations identified in the traditional TD-afterstate method, particularly concerning shallow search depth, we introduce the TD-afterstate with 2-ply search (2-ply TD-afterstate) method. This novel approach is designed to enhance the training of 2048 game agents by incorporating deeper search strategies, thereby utilizing more comprehensive information from future game states.
+
+\paragraph{Motivation}
+
+As highlighted in Section~\ref{sec:challenges}, the conventional TD-afterstate method updates the network based on the value of the immediately following afterstate. However, previous studies~\cite{Wang22, Mats21} have demonstrated that deeper search strategies often lead to higher average scores. Shallow searches may not adequately capture the long-term consequences of actions, limiting the agent's ability to plan effectively.
+
+\paragraph{Method Description}
+
+The 2-ply TD-afterstate method extends the search depth to two layers (plies), allowing the network to update based on values that reflect deeper game dynamics. This approach provides the agent with a more foresighted perspective, potentially leading to more strategic decision-making.
+
+The updating method is shown in the Fig.~\ref{fig:TDA-2ply}.
+And the update formula for the 2-ply TD-afterstate method is presented as follows:
+
+\begin{equation}
+V(S'_t) \leftarrow R(S_{t+1}, a_{t+1}) + DV(S'_{t+1}),
+\label{eq:TD-Af-2ply}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/update-TDA-2ply.pdf}
+    \caption{The updating method of TDA-2ply}
+    \label{fig:TDA-2ply}
+\end{figure}
+
+
+where \( DV(S'_{t+1}) \) represents the deep value of the next afterstate \( S'_{t+1} \), calculated by considering all possible subsequent states resulting from random tile placements. The deep value \( DV(S'_{t+1}) \) is computed similarly to Equation~\ref{eq:deep_value_2ply}:
+
+\begin{equation}
+\begin{aligned}
+DV(S'_{t+1}) = \sum_{S_{t+2}} P(S_{t+2}|S'_{t+1}) \times \max_{a_{t+2}} [ R(S_{t+2}, a_{t+2}) + V(S'_{t+2}) ],
+\end{aligned}
+\label{eq:deep_value_2ply}
+\end{equation}
+
+where \( S_{t+2} \) represents all possible states resulting from adding a random tile to \( S'_{t+1} \), and \( S'_{t+2} = S_{t+2}.move(a_{t+2}) \) is the afterstate resulting from action \( a_{t+2} \).
+
+\paragraph{Action Selection Strategies}
+
+In the 2-ply TD-afterstate method, we explore two types of action selection strategies:
+
+\begin{enumerate}
+    \item \textbf{Standard Action Selection:} Following the traditional approach as in Equation~\ref{eq:at}, the action \( a_t \) is chosen to maximize the immediate reward and the estimated value of the resulting afterstate \( V(S'_t) \):
+
+    \begin{equation}
+    a_t = \arg\max_{a} [ R(S_t, a) + V(S'_t) ].
+    \label{eq:standard_action}
+    \end{equation}
+
+    This strategy maintains consistency with the baseline method and serves as a control for variable consistency.
+
+    \item \textbf{Deep Value-Based Action Selection:} To investigate whether actions selected through deeper searches can enhance training effectiveness, we introduce an alternative action selection strategy based on the deep value \( DV(S'_t) \):
+
+    \begin{equation}
+    a_t = \arg\max_{a} [ R(S_t, a) + DV(S'_t) ].
+    \label{eq:2ply-at}
+    \end{equation}
+
+    This approach selects actions that are expected to yield the highest cumulative reward over a deeper search horizon, potentially leading to more strategic gameplay.
+\end{enumerate}
+
+\paragraph{Comparison with Baseline Method}
+
+Compared to the baseline TD-afterstate method, which updates the value function using Equation~\ref{eq:tda} and selects actions based on immediate rewards and estimated afterstate values, the 2-ply TD-afterstate method:
+
+\begin{itemize}
+    \item Utilizes a revised update equation (Equation~\ref{eq:TD-Af-2ply}) that incorporates the deep value \( DV(S'_{t+1}) \), accounting for a broader range of future outcomes.
+    \item Employs two action selection strategies (Equations~\ref{eq:standard_action} and~\ref{eq:2ply-at}) to evaluate the impact of deeper search information on action choice.
+\end{itemize}
+
+This dual approach aims to determine whether leveraging data from more informed policies can enhance the effectiveness of training 2048 game agents.
+
+\paragraph{Computational Considerations}
+
+Implementing the 2-ply TD-afterstate method requires additional computational resources due to the necessity of conducting deeper searches to calculate the deep values \( DV(S'_t) \) and \( DV(S'_{t+1}) \). The increased computational complexity arises from:
+
+\begin{itemize}
+    \item Generating all possible next states \( S_{t+1} \) and \( S_{t+2} \) by considering every possible tile placement.
+    \item Evaluating the maximum expected value over all possible actions \( a_{t+1} \) and \( a_{t+2} \) at each ply.
+    \item Accessing the neural network to estimate \( V(S'_{t+1}) \) and \( V(S'_{t+2}) \) for each potential afterstate.
+\end{itemize}
+
+Despite the increased computational demands, the 2-ply TD-afterstate method is expected to provide more accurate value estimates and promote better strategic planning.
+
+\paragraph{Summary}
+
+The 2-ply TD-afterstate method addresses the limitations of shallow search in the traditional TD-afterstate approach by incorporating deeper search depths into the training process. By updating the value function based on the deep values of future afterstates and exploring alternative action selection strategies, this method seeks to enhance the foresight and performance of 2048 game agents.
+
+Both the TD-afterstate-full and 2-ply TD-afterstate methods require more computational resources than the baseline TD-afterstate method. However, their underlying principles differ:
+
+\begin{itemize}
+    \item \textbf{TD-afterstate-full} reduces variance in the training data by considering all possible next states \( S_{t+1} \) when updating \( V(S'_t) \).
+    \item \textbf{2-ply TD-afterstate} updates \( V(S'_t) \) using a deeper search value \( DV(S'_{t+1}) \), incorporating information from an extended search horizon.
+\end{itemize}
+
+The detailed experimental setup and results demonstrating the effectiveness of the 2-ply TD-afterstate method are presented in Sections~\ref{Refining_experiment} and~\ref{sec:Refining_result}.
+
+
+
+\section{Reducing Value Gaps} \label{value gap method}
+
+The previous methods \emph{global embedding} and \emph{refining evaluation functions} focused on improvements from two parts: the design of neural network architectures and the training methodology. In this subsection, we further examine the limitations of existing 2048 agents and identify the presence of \emph{value gaps} among afterstates with different ranks. The following subsections provide a detailed description of the problem and the corresponding method.
+
+\subsection{Overview}
+
+\subsubsection{Areas for Improvement} \label{areas for value gaps}
+
+In the TD-afterstate training framework, we update the current afterstate’s value by using the subsequent afterstate’s value combined with the reward. 
+Consequently, once training has converged, the 1-ply value of each afterstate should closely match its corresponding 2-ply value (which incorporates the immediate reward). 
+
+Figure~\ref{fig:histogram-valuegaps} displays histograms of 1-ply and 2-ply values for afterstates from 100 games sampled from the best checkpoint of the TD-afterstate + FC-CNN model. The ranks 1 through 4 correspond to the average 1-ply values from the best to worst choices. The differences between 2-ply and 1-ply values for the 1st, 2nd, 3rd, and 4th ranks are respectively 2, 689, 7829, and 20284. Notably, as the rank increases, the gap between 2-ply and 1-ply values also grows. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/histogram-valuegaps.pdf}
+    \caption{The histograms of 1-ply and 2-ply values for afterstates in different ranks}
+    \label{fig:histogram-valuegaps}
+\end{figure}
+
+
+Figure~\ref{fig:scatters} presents a scatter plot of these differences across ranks, where points near the line $y = x$ indicate afterstates whose 1-ply and 2-ply values are similar, while points located below the line (towards the lower right) denote afterstates with substantially larger 2-ply values. Here, $n$ denotes the number of randomly sampled afterstates. Consistent with the histogram, the scatter plot further illustrates that the proportion of afterstates with 2-ply values exceeding 1-ply values increases as rank grows.
+
+
+\begin{figure}[h]
+  \centering
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\textwidth]{Figures/scatter_rank1.pdf}
+    \caption{1st}
+    \label{fig:rank1}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\textwidth]{Figures/scatter_rank2.pdf}
+    \caption{2nd}
+    \label{fig:rank2}
+  \end{subfigure}
+
+  \vspace{1em}
+
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\textwidth]{Figures/scatter_rank3.pdf}
+    \caption{3rd}
+    \label{fig:rank3}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\textwidth]{Figures/scatter_rank4.pdf}
+    \caption{4th}
+    \label{fig:rank4}
+  \end{subfigure}
+
+  \caption{Scatter diagrams of the difference between 2-ply and 1-ply values across different ranks.}
+  \label{fig:scatters}
+\end{figure}
+
+Beyond the best afterstate, all other afterstates exhibit notable mismatches between their 2-ply and 1-ply values. 
+We hypothesize that this value gap is from the TD-afterstate training method’s tendency to always select the highest-valued action, which leads to insufficient exploration of all possible afterstates. 
+However, in the training of 2048 agents, neither $\epsilon$-greedy nor softmax exploration strategies work for 2048~\cite{jask17}.
+In the following parts, we will propose methods designed specifically to address this issue.
+
+\subsubsection{Core Concepts}
+
+To overcome the identified limitations, we designed updating methods for reducing the value gaps:
+
+\begin{enumerate}
+  \item \textbf{All-updated TD-afterstate (TDA-all):}  
+    TDA-all is similar to the previously introduced TDA-full (in Subsection~\ref{TDA-full-method}), with one critical difference: instead of updating only the best afterstate, it updates the value estimates of all possible afterstates. Our result from experiments shows that TDA-all suffers from severe overestimation problem, which causes the training failure.
+
+  \item \textbf{Double Deep Q-Network based All-updated TD-afterstate (DDQN TDA-all):}  
+    To solve the overestimation problem in TDA-all, we follow the idea from the Double Deep Q-Network (DDQN) framework~\cite{van16}. By integrating this principle into TDA-all, DDQN TDA-all achieves more stable learning and successfully reduces the value gaps.
+\end{enumerate}
+
+
+\subsection{Algorithm Design}
+
+\subsubsection{All-updated TD-afterstate (TDA-all)}
+
+
+As discussed in Section~\ref{areas for value gaps}, the TD-afterstate training method suffers from high value gaps between 1ply search and 2ply search value in the afterstates other than the best afterstates. To mitigate this issue, we propose the All-updated TD-afterstate (TDA-all) method.
+
+\paragraph{Method Description}
+
+The updating method for TDA-all is shown in the Fig.~\ref{fig:TDA-all} .
+The action selection of TDA-all method is defined in Equation~\ref{eq:at_TDAA}. After selecting an action $a_t$, we obtain the corresponding afterstate $S'_t$. The TDA-all method calculates a deep value $DV(S'_t)$ by exploring all possible next states $S_{t+1}$ that can result from the random placement of a new tile.
+
+\begin{equation}
+a_{t} =\mathrm{argmax}_{a} (R( S_{t} , a ) + V(S'_{t}) )
+\label{eq:at_TDAA}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/TDA-all.pdf}
+    \caption{The updating method of TDA-all}
+    \label{fig:TDA-all}
+\end{figure}
+
+
+The deep value $DV(S'_t)$ is computed by taking the sum over all possible next states, weighting each by its probability $P(S_{t+1}|S'_t)$, and multiplying by the maximum expected value obtainable from each state. Specifically, for each possible next state $S_{t+1}$, we consider the highest possible sum of the immediate reward $R(S_{t+1}, a_{t+1})$ and the estimated value of the subsequent afterstate $V(S_{t+1}.move(a_{t+1}))$, where $a_{t+1}$ represents the next action taken from state $S_{t+1}$.
+
+The formula for calculating $DV(S'_t)$ is as follows:
+
+\begin{equation}
+\begin{aligned}
+DV(S'_t) = \sum_{S_{t+1}} P(S_{t+1}|S'_t) \times \max_{a_{t+1}} \left[ R(S_{t+1}, a_{t+1}) + V(S'_{t+1}) \right],
+\end{aligned}
+\label{eq:deep_value}
+\end{equation}
+
+where $S'_{t+1} = S_{t+1}.move(a_{t+1})$ is the afterstate resulting from action $a_{t+1}$ applied to state $S_{t+1}$.
+
+After computing $DV(S'_t)$, the TDA-all method updates the value function $V(S'_t)$ for all possible afterstates $S'_t$ directly using this deep value:
+
+\begin{equation}
+V(S'_t) \leftarrow DV(S'_t).
+\label{eq:tda_all_update}
+\end{equation}
+
+Compared with TDA-full method, TDA-all will update all possible afterstates instead of only update the best afterstate.
+
+\paragraph{Advantages}
+
+By updating all possible afterstates for each state, TDA-all tries to address the value gaps caused by the insufficient exploration problem in the standard TD-afterstate method. Although traditional exploration strategies such as $\epsilon$-greedy and softmax have been shown to be ineffective in the context of training 2048 agents, we can still enhance value estimation by updating the values of non-best afterstates—without changing the action selection policy itself.
+
+\paragraph{Challenges}
+
+Updating the values of all possible afterstates will slow down the training process, as the model must perform additional forward and backward passes for each state transition. More critically, our experiments show that TDA-all suffers from severe overestimation bias, which leads to unstable learning and eventual training failure.
+
+\subsubsection{Double Deep Q-Network based All-updated TD-afterstate (DDQN TDA-all)}
+
+Since TDA-all suffers from severe overestimation, which leads to training failure, we adopt the idea of Double Deep Q-Network (DDQN)~\cite{van16} to design the Double Deep Q-Network based All-updated TD-afterstate (DDQN TDA-all). This method aims to solve the overestimation issue in TDA-all training method.
+
+\paragraph{Method Description}
+
+The update procedure of DDQN TDA-all is similar to that of TDA-all, but it incorporates the core idea of DDQN, namely the separation of action selection and action evaluation. In our design, we employ two neural networks, denoted as $A$ and $B$. During data generation, network $A$ is responsible for selecting actions, while network $B$ provides the corresponding value estimates. Finally, only network $A$ is updated, ensuring that the evaluation process remains decoupled and thereby reducing the overestimation problem.
+
+The action selection of DDQN TDA-all is defined in Equation~\ref{eq:at_DDQNTDAA}. After selecting an action $a_t$, we obtain the corresponding afterstate $S'_t$.
+
+\begin{equation}
+a_{t} = \mathrm{argmax}_{a}\Big( R(S_{t}, a) + V_{A}(S'_{t}) \Big),
+\label{eq:at_DDQNTDAA}
+\end{equation}
+
+where $V_{A}(\cdot)$ denotes the value of the afterstate estimated by network $A$.
+
+The deep value $DV(S'_t)$ in DDQN TDA-all is computed in a similar manner to TDA-all, but with the separation of action selection and action evaluation. Specifically, for each possible next state $S_{t+1}$, the next action $a_{t+1}$ is selected by network $A$, while the evaluation of the afterstate is performed by network $B$. This separation follows the Double DQN principle and helps to reduce overestimation.
+
+\begin{equation}
+\begin{aligned}
+DV(S'_t) = \sum_{S_{t+1}} P(S_{t+1}|S'_t) \times 
+\left[ R(S_{t+1}, a_{t+1}) + V_{B}(S'_{t+1}) \right],
+\end{aligned}
+\label{eq:deep_value_DDQNTDAA}
+\end{equation}
+
+where $a_{t+1} = \arg\max_{a} \left( R(S_{t+1}, a) + V_{A}(S_{t+1}.move(a)) \right)$ is the next action chosen by network $A$, and $S'_{t+1} = S_{t+1}.move(a_{t+1})$ is the resulting afterstate whose value is estimated by network $B$.
+
+After computing $DV(S'_t)$, the DDQN TDA-all method updates the value function $V_A(S'_t)$ of network $A$ for all possible afterstates $S'_t$, while keeping network $B$ unchanged:
+
+\begin{equation}
+V_A(S'_t) \leftarrow DV(S'_t).
+\label{eq:ddqn_tda_all_update}
+\end{equation}
+
+Compared with TDA-all, the DDQN TDA-all method separates action selection and action evaluation by employing two networks. Only network $A$ is updated, while network $B$ serves as a stable evaluator to alleviate the overestimation issue observed in TDA-all.
+
+\paragraph{Advantages}
+The DDQN TDA-all method offers several advantages.
+First, by separating action selection and action evaluation, it effectively alleviates the overestimation problem that caused TDA-all to fail in training.
+Second, similar to TDA-all, it updates all possible afterstates instead of only the best one, which mitigates the insufficient exploration issue in traditional TD-afterstate and helps reduce value gaps.
+Finally, unlike common exploration strategies such as $\epsilon$-greedy or softmax that are ineffective in the 2048 environment, DDQN TDA-all achieves implicit exploration by updating every afterstate without changing the action policy.
+
+\paragraph{Challenges}  
+Despite its advantages, DDQN TDA-all also introduces several challenges.  
+First, updating all afterstates and maintaining two networks significantly increases the computational cost and slows down training.  
+Second, since our design only updates network A, the method may be more suitable as a refining strategy after the original approach has plateaued in performance, rather than as a stable training algorithm from scratch.  
+

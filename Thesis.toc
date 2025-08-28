@@ -1,0 +1,206 @@
+\contentsline {chapter}{Abstract}{ii}{dummy.1}%
+\contentsline {chapter}{Acknowledgements}{v}{dummy.2}%
+\vspace {1em}
+\contentsline {chapter}{List of Figures}{xiii}{dummy.4}%
+\contentsline {chapter}{List of Tables}{xv}{dummy.6}%
+\contentsline {chapter}{\numberline {1}Introduction}{2}{chapter.8}%
+\contentsline {section}{\numberline {1.1}Research Background}{2}{section.9}%
+\contentsline {section}{\numberline {1.2}Research Question}{3}{section.10}%
+\contentsline {section}{\numberline {1.3}Research Objectives and Significance}{4}{section.14}%
+\contentsline {section}{\numberline {1.4}Overview of Research Methods}{5}{section.18}%
+\contentsline {subsection}{\numberline {1.4.1}Global Embedding Techniques}{5}{subsection.19}%
+\contentsline {subsection}{\numberline {1.4.2}Refining Evaluation Functions}{6}{subsection.20}%
+\contentsline {subsection}{\numberline {1.4.3}Reducing Value Gaps}{6}{subsection.21}%
+\contentsline {section}{\numberline {1.5}Contributions}{7}{section.22}%
+\contentsline {section}{\numberline {1.6}Thesis Structure}{8}{section.23}%
+\contentsline {section}{\numberline {1.7}Summary}{9}{section.24}%
+\contentsline {chapter}{\numberline {2}Literature Review}{10}{chapter.25}%
+\contentsline {section}{\numberline {2.1}Introduction}{10}{section.26}%
+\contentsline {section}{\numberline {2.2}Deep Reinforcement Learning}{11}{section.27}%
+\contentsline {subsection}{\numberline {2.2.1}Fundamentals of Reinforcement Learning}{11}{subsection.28}%
+\contentsline {subsection}{\numberline {2.2.2}Integration of Deep Learning in Reinforcement Learning}{12}{subsection.29}%
+\contentsline {subsection}{\numberline {2.2.3}Challenges in Deep Reinforcement Learning}{13}{subsection.30}%
+\contentsline {section}{\numberline {2.3}Data Utilization in Deep Reinforcement Learning}{14}{section.31}%
+\contentsline {subsection}{\numberline {2.3.1}Importance of Data Utilization}{15}{subsection.32}%
+\contentsline {subsection}{\numberline {2.3.2}Techniques for Improving Data Utilization}{15}{subsection.33}%
+\contentsline {subsubsection}{\numberline {2.3.2.1}Experience Replay}{15}{subsubsection.34}%
+\contentsline {subsubsection}{\numberline {2.3.2.2}Prioritized Experience Replay}{16}{subsubsection.35}%
+\contentsline {subsubsection}{\numberline {2.3.2.3}Data Augmentation Strategies}{16}{subsubsection.36}%
+\contentsline {subsubsection}{\numberline {2.3.2.4}Other Techniques}{16}{subsubsection.37}%
+\contentsline {subsection}{\numberline {2.3.3}Global Information Integration}{17}{subsection.38}%
+\contentsline {subsubsection}{\numberline {2.3.3.1}Attention Mechanisms}{18}{subsubsection.39}%
+\contentsline {subsubsection}{\numberline {2.3.3.2}Graph Neural Networks}{18}{subsubsection.40}%
+\contentsline {subsubsection}{\numberline {2.3.3.3}Transformers}{19}{subsubsection.41}%
+\contentsline {subsubsection}{\numberline {2.3.3.4}Communication Mechanisms in Multi-Agent RL}{19}{subsubsection.42}%
+\contentsline {subsubsection}{\numberline {2.3.3.5}Hierarchical Reinforcement Learning}{19}{subsubsection.43}%
+\contentsline {subsubsection}{\numberline {2.3.3.6}World Models}{20}{subsubsection.44}%
+\contentsline {subsection}{\numberline {2.3.4}Summary}{20}{subsection.45}%
+\contentsline {section}{\numberline {2.4}Game AI and Applications of Deep Reinforcement Learning}{20}{section.46}%
+\contentsline {subsection}{\numberline {2.4.1}Successes of Deep RL in Game AI}{20}{subsection.47}%
+\contentsline {subsubsection}{\numberline {2.4.1.1}Atari Games}{21}{subsubsection.48}%
+\contentsline {subsubsection}{\numberline {2.4.1.2}AlphaGo and the Game of Go}{21}{subsubsection.49}%
+\contentsline {subsubsection}{\numberline {2.4.1.3}AlphaZero: Mastering Chess, Shogi, and Go}{21}{subsubsection.50}%
+\contentsline {subsubsection}{\numberline {2.4.1.4}OpenAI Five and Dota 2}{22}{subsubsection.51}%
+\contentsline {subsubsection}{\numberline {2.4.1.5}Other Notable Achievements}{22}{subsubsection.52}%
+\contentsline {subsection}{\numberline {2.4.2}Limitations and Challenges in Game AI}{22}{subsection.53}%
+\contentsline {subsubsection}{\numberline {2.4.2.1}Sample Inefficiency}{23}{subsubsection.54}%
+\contentsline {subsubsection}{\numberline {2.4.2.2}Stability and Convergence Issues}{23}{subsubsection.55}%
+\contentsline {subsubsection}{\numberline {2.4.2.3}Exploration-Exploitation Trade-off}{23}{subsubsection.56}%
+\contentsline {subsubsection}{\numberline {2.4.2.4}Generalization and Transfer Learning}{23}{subsubsection.57}%
+\contentsline {subsubsection}{\numberline {2.4.2.5}Complex and Stochastic Environments}{23}{subsubsection.58}%
+\contentsline {subsubsection}{\numberline {2.4.2.6}Computational Resources and Scalability}{23}{subsubsection.59}%
+\contentsline {subsubsection}{\numberline {2.4.2.7}Ethical and Safety Considerations}{24}{subsubsection.60}%
+\contentsline {subsection}{\numberline {2.4.3}Areas for Improvement}{24}{subsection.61}%
+\contentsline {section}{\numberline {2.5}The Game 2048 and Artificial Intelligence Approaches}{24}{section.62}%
+\contentsline {subsection}{\numberline {2.5.1}Overview of the 2048 Game}{24}{subsection.63}%
+\contentsline {subsection}{\numberline {2.5.2}Traditional AI Approaches to 2048}{26}{subsection.65}%
+\contentsline {subsubsection}{\numberline {2.5.2.1}Expectimax Search Algorithms}{26}{subsubsection.66}%
+\contentsline {subsubsection}{\numberline {2.5.2.2}N-Tuple Networks}{26}{subsubsection.67}%
+\contentsline {subsection}{\numberline {2.5.3}Deep Reinforcement Learning Approaches to 2048}{27}{subsection.68}%
+\contentsline {section}{\numberline {2.6}Summary and Research Gap Identification}{28}{section.69}%
+\contentsline {chapter}{\numberline {3}Methodology and Model Design}{30}{chapter.70}%
+\contentsline {section}{\numberline {3.1}Global Embedding}{30}{section.71}%
+\contentsline {subsection}{\numberline {3.1.1}Overview}{30}{subsection.72}%
+\contentsline {subsubsection}{\numberline {3.1.1.1}Research Background}{30}{subsubsection.73}%
+\contentsline {subsubsection}{\numberline {3.1.1.2}Areas for Improvement}{31}{subsubsection.74}%
+\contentsline {subsubsection}{\numberline {3.1.1.3}Core Concepts}{33}{subsubsection.76}%
+\contentsline {subsection}{\numberline {3.1.2}Model and Algorithm Design}{33}{subsection.77}%
+\contentsline {subsubsection}{\numberline {3.1.2.1}Bypass CNN (BP-CNN)}{33}{subsubsection.78}%
+\contentsline {paragraph}{Design Philosophy}{33}{section*.79}%
+\contentsline {paragraph}{Innovation and Benefits}{34}{section*.81}%
+\contentsline {subsubsection}{\numberline {3.1.2.2}Fully Connected Embedding CNN (FC-CNN)}{35}{subsubsection.82}%
+\contentsline {subsubsection}{\numberline {3.1.2.3}Convolutional Embedding CNN (CNN-CNN)}{38}{subsubsection.84}%
+\contentsline {subsubsection}{\numberline {3.1.2.4}Transformer Embedding CNN (T-CNN)}{41}{subsubsection.86}%
+\contentsline {subsection}{\numberline {3.1.3}Summary of Global Embedding}{44}{subsection.92}%
+\contentsline {section}{\numberline {3.2}Refining Evaluation Functions}{46}{section.93}%
+\contentsline {subsection}{\numberline {3.2.1}Overview}{46}{subsection.94}%
+\contentsline {subsubsection}{\numberline {3.2.1.1}Research Background}{46}{subsubsection.95}%
+\contentsline {subsubsection}{\numberline {3.2.1.2}Areas for Improvement}{47}{subsubsection.97}%
+\contentsline {subsubsection}{\numberline {3.2.1.3}Core Concepts}{47}{subsubsection.98}%
+\contentsline {subsection}{\numberline {3.2.2}Algorithm Design}{48}{subsection.101}%
+\contentsline {subsubsection}{\numberline {3.2.2.1}Full-width TD-afterstate (TD-afterstate-full)}{48}{subsubsection.102}%
+\contentsline {paragraph}{Method Description}{48}{section*.103}%
+\contentsline {paragraph}{Advantages}{49}{section*.108}%
+\contentsline {paragraph}{Challenges}{49}{section*.109}%
+\contentsline {paragraph}{Implementation Considerations}{50}{section*.110}%
+\contentsline {paragraph}{Summary}{50}{section*.111}%
+\contentsline {subsubsection}{\numberline {3.2.2.2}TD-Afterstate with 2-ply search (2-ply TD-afterstate)}{50}{subsubsection.112}%
+\contentsline {paragraph}{Motivation}{50}{section*.113}%
+\contentsline {paragraph}{Method Description}{51}{section*.114}%
+\contentsline {paragraph}{Action Selection Strategies}{51}{section*.118}%
+\contentsline {paragraph}{Comparison with Baseline Method}{52}{section*.123}%
+\contentsline {paragraph}{Computational Considerations}{52}{section*.124}%
+\contentsline {paragraph}{Summary}{53}{section*.125}%
+\contentsline {section}{\numberline {3.3}Reducing Value Gaps}{53}{section.126}%
+\contentsline {subsection}{\numberline {3.3.1}Overview}{53}{subsection.127}%
+\contentsline {subsubsection}{\numberline {3.3.1.1}Areas for Improvement}{53}{subsubsection.128}%
+\contentsline {subsubsection}{\numberline {3.3.1.2}Core Concepts}{55}{subsubsection.131}%
+\contentsline {subsection}{\numberline {3.3.2}Algorithm Design}{56}{subsection.134}%
+\contentsline {subsubsection}{\numberline {3.3.2.1}All-updated TD-afterstate (TDA-all)}{56}{subsubsection.135}%
+\contentsline {paragraph}{Method Description}{56}{section*.136}%
+\contentsline {paragraph}{Advantages}{57}{section*.141}%
+\contentsline {paragraph}{Challenges}{57}{section*.142}%
+\contentsline {subsubsection}{\numberline {3.3.2.2}Double Deep Q-Network based All-updated TD-afterstate (DDQN TDA-all)}{58}{subsubsection.143}%
+\contentsline {paragraph}{Method Description}{58}{section*.144}%
+\contentsline {paragraph}{Advantages}{59}{section*.148}%
+\contentsline {paragraph}{Challenges}{59}{section*.149}%
+\contentsline {chapter}{\numberline {4}Experiment Setup and Design}{60}{chapter.150}%
+\contentsline {section}{\numberline {4.1}Experimental Setup}{60}{section.151}%
+\contentsline {subsection}{\numberline {4.1.1}Programming Environment and Libraries}{60}{subsection.152}%
+\contentsline {subsection}{\numberline {4.1.2}Hardware Configuration}{61}{subsection.153}%
+\contentsline {subsection}{\numberline {4.1.3}Common Experimental Settings}{62}{subsection.154}%
+\contentsline {section}{\numberline {4.2}Evaluation Methods}{63}{section.155}%
+\contentsline {subsection}{\numberline {4.2.1}Evaluation Strategies}{63}{subsection.156}%
+\contentsline {subsubsection}{\numberline {4.2.1.1}Greedy Search}{64}{subsubsection.157}%
+\contentsline {subsubsection}{\numberline {4.2.1.2}Expectimax Search}{64}{subsubsection.159}%
+\contentsline {subsection}{\numberline {4.2.2}Evaluation Metrics}{65}{subsection.171}%
+\contentsline {subsection}{\numberline {4.2.3}Evaluation Procedure}{66}{subsection.172}%
+\contentsline {section}{\numberline {4.3}Experimental Setup for Global Embedding Methods}{67}{section.178}%
+\contentsline {subsection}{\numberline {4.3.1}Overview}{68}{subsection.179}%
+\contentsline {subsection}{\numberline {4.3.2}Global Embedding Methods Implementation}{69}{subsection.182}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}BP-CNN (Bypass CNN)}{69}{subsubsection.183}%
+\contentsline {paragraph}{Implementation Details}{69}{section*.184}%
+\contentsline {paragraph}{Training Procedure}{69}{section*.185}%
+\contentsline {subsubsection}{\numberline {4.3.2.2}FC-CNN (Fully Connected Embedding CNN)}{69}{subsubsection.186}%
+\contentsline {paragraph}{Implementation Details}{69}{section*.187}%
+\contentsline {paragraph}{Training Procedure}{69}{section*.188}%
+\contentsline {subsubsection}{\numberline {4.3.2.3}CNN-CNN (Convolutional Embedding CNN)}{69}{subsubsection.189}%
+\contentsline {paragraph}{Implementation Details}{69}{section*.190}%
+\contentsline {paragraph}{Training Procedure}{70}{section*.191}%
+\contentsline {subsubsection}{\numberline {4.3.2.4}T-CNN (Transformer Embedding CNN)}{70}{subsubsection.192}%
+\contentsline {paragraph}{Implementation Details}{70}{section*.193}%
+\contentsline {paragraph}{Training Procedure}{70}{section*.194}%
+\contentsline {section}{\numberline {4.4}Experimental Setup for Refining Evaluation Functions}{70}{section.195}%
+\contentsline {subsection}{\numberline {4.4.1}Overview}{70}{subsection.196}%
+\contentsline {subsection}{\numberline {4.4.2}Training Approaches}{70}{subsection.197}%
+\contentsline {subsubsection}{\numberline {4.4.2.1}Purpose of Each Approach}{71}{subsubsection.200}%
+\contentsline {subsection}{\numberline {4.4.3}Experimental Procedures}{71}{subsection.201}%
+\contentsline {subsubsection}{\numberline {4.4.3.1}2-Ply TD-Afterstate Method Experiments}{71}{subsubsection.202}%
+\contentsline {paragraph}{Training Process}{71}{section*.203}%
+\contentsline {paragraph}{Evaluation Procedure}{72}{section*.204}%
+\contentsline {subsubsection}{\numberline {4.4.3.2}TD-Afterstate-Full Method Experiments}{72}{subsubsection.205}%
+\contentsline {paragraph}{Training Process}{72}{section*.206}%
+\contentsline {paragraph}{Evaluation Procedure}{73}{section*.207}%
+\contentsline {subsection}{\numberline {4.4.4}Action Selection Strategies in 2-Ply TD-Afterstate Method}{73}{subsection.208}%
+\contentsline {section}{\numberline {4.5}Experimental Setup for Reducing Value Gaps}{74}{section.213}%
+\contentsline {subsection}{\numberline {4.5.1}Overview}{74}{subsection.214}%
+\contentsline {subsection}{\numberline {4.5.2}Experimental Procedures}{74}{subsection.215}%
+\contentsline {subsubsection}{\numberline {4.5.2.1}TDA-all Method Experiments}{74}{subsubsection.216}%
+\contentsline {paragraph}{Training Process}{74}{section*.217}%
+\contentsline {paragraph}{Evaluating Process}{74}{section*.218}%
+\contentsline {subsubsection}{\numberline {4.5.2.2}DDQN TDA-all Method Experiments}{75}{subsubsection.219}%
+\contentsline {paragraph}{Training Process}{75}{section*.220}%
+\contentsline {paragraph}{Evaluating Process}{75}{section*.221}%
+\contentsline {subsubsection}{\numberline {4.5.2.3}DDQN TDA-all with TDA-full Experiments}{76}{subsubsection.222}%
+\contentsline {paragraph}{Training Process}{76}{section*.223}%
+\contentsline {paragraph}{Evaluating Process}{76}{section*.224}%
+\contentsline {chapter}{\numberline {5}Results and Discussion}{77}{chapter.225}%
+\contentsline {section}{\numberline {5.1}Overview}{77}{section.226}%
+\contentsline {section}{\numberline {5.2}Experimental Results of Global Embedding Methods}{77}{section.227}%
+\contentsline {subsection}{\numberline {5.2.1}Performance Metrics Overview}{77}{subsection.228}%
+\contentsline {subsection}{\numberline {5.2.2}Performance under Greedy Search}{77}{subsection.229}%
+\contentsline {subsection}{\numberline {5.2.3}Performance of FC-CNN}{78}{subsection.231}%
+\contentsline {section}{\numberline {5.3}Experimental Results of Refining Evaluation Function}{79}{section.235}%
+\contentsline {subsection}{\numberline {5.3.1}Performance Metrics Overview}{79}{subsection.236}%
+\contentsline {subsection}{\numberline {5.3.2}TDA-2ply Method Results}{80}{subsection.237}%
+\contentsline {subsubsection}{\numberline {5.3.2.1}Training from Scratch}{80}{subsubsection.238}%
+\contentsline {subsubsection}{\numberline {5.3.2.2}Fine-Tuning Approach}{81}{subsubsection.242}%
+\contentsline {subsubsection}{\numberline {5.3.2.3}Using moves with 2-ply search in TDA-2ply}{82}{subsubsection.246}%
+\contentsline {subsection}{\numberline {5.3.3}TD-Afterstate-Full Method Results}{83}{subsection.248}%
+\contentsline {subsubsection}{\numberline {5.3.3.1}Training from Scratch}{83}{subsubsection.249}%
+\contentsline {subsubsection}{\numberline {5.3.3.2}Fine-Tuning Approach}{84}{subsubsection.253}%
+\contentsline {subsection}{\numberline {5.3.4}Comparison and Analysis of Method Performance}{85}{subsection.257}%
+\contentsline {subsection}{\numberline {5.3.5}Summary}{86}{subsection.259}%
+\contentsline {section}{\numberline {5.4}Experimental Results of Reducing Value Gaps}{86}{section.260}%
+\contentsline {subsection}{\numberline {5.4.1}Performance Metrics Overview}{86}{subsection.261}%
+\contentsline {subsection}{\numberline {5.4.2}TDA-all Method Results}{86}{subsection.262}%
+\contentsline {subsection}{\numberline {5.4.3}DDQN TDA-all Method Results}{87}{subsection.265}%
+\contentsline {subsection}{\numberline {5.4.4}DDQN TDA-all with TDA-full Method Results}{89}{subsection.269}%
+\contentsline {section}{\numberline {5.5}Discussion}{90}{section.274}%
+\contentsline {subsection}{\numberline {5.5.1}Effectiveness of Global Embedding Methods}{91}{subsection.275}%
+\contentsline {subsection}{\numberline {5.5.2}Effectiveness of Refining Evaluation Function}{92}{subsection.276}%
+\contentsline {subsection}{\numberline {5.5.3}Effectiveness of Reducing Value Gaps}{92}{subsection.277}%
+\contentsline {subsection}{\numberline {5.5.4}Comparison with the related method}{93}{subsection.278}%
+\contentsline {section}{\numberline {5.6}Conclusion}{93}{section.280}%
+\contentsline {chapter}{\numberline {6}Conclusion and Future Work}{95}{chapter.281}%
+\contentsline {section}{\numberline {6.1}Main Contributions}{95}{section.282}%
+\contentsline {subsection}{\numberline {6.1.1}Integration of Global Embedding Techniques}{95}{subsection.283}%
+\contentsline {subsection}{\numberline {6.1.2}Refining Evaluation Functions}{96}{subsection.284}%
+\contentsline {subsection}{\numberline {6.1.3}Reducing Value Gaps}{97}{subsection.285}%
+\contentsline {section}{\numberline {6.2}Research Limitations}{98}{section.286}%
+\contentsline {subsection}{\numberline {6.2.1}Computational Complexity}{98}{subsection.287}%
+\contentsline {subsection}{\numberline {6.2.2}Limited Exploration of Hyperparameters}{98}{subsection.288}%
+\contentsline {subsection}{\numberline {6.2.3}Generalization to Other Games}{98}{subsection.289}%
+\contentsline {subsection}{\numberline {6.2.4}Randomness in the Game Environment}{98}{subsection.290}%
+\contentsline {subsection}{\numberline {6.2.5}Evaluation Metrics Limitations}{99}{subsection.291}%
+\contentsline {section}{\numberline {6.3}Future Work Outlook}{99}{section.292}%
+\contentsline {subsection}{\numberline {6.3.1}Optimization of Computational Efficiency}{99}{subsection.293}%
+\contentsline {subsection}{\numberline {6.3.2}Exploration of Alternative Neural Network Architectures}{99}{subsection.294}%
+\contentsline {subsection}{\numberline {6.3.3}Application to Other Games and Domains}{100}{subsection.295}%
+\contentsline {subsection}{\numberline {6.3.4}Enhancement of Training Techniques}{100}{subsection.296}%
+\contentsline {subsection}{\numberline {6.3.5}Incorporation of Advanced Search Strategies}{101}{subsection.297}%
+\contentsline {subsection}{\numberline {6.3.6}Robustness and Adaptability Studies}{101}{subsection.298}%
+\contentsline {section}{\numberline {6.4}Closing Remarks}{101}{section.299}%
+\vspace {2em}
+\contentsline {chapter}{Bibliography}{103}{dummy.300}%
+\contentsline {chapter}{List of Publication}{111}{dummy.302}%

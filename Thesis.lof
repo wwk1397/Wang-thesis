@@ -1,0 +1,32 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces An example of the game 2048.\relax }}{25}{figure.caption.64}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces The structure of CNN22.\relax }}{32}{figure.caption.75}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces The structure of BP-CNN.\relax }}{35}{figure.caption.80}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces The structure of FC-CNN with global embedding.\relax }}{37}{figure.caption.83}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces The structure of CNN-CNN with global embedding.\relax }}{40}{figure.caption.85}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces The structure of T-CNN with global embedding. The structure of the Transformer Encoder is the same as the paper\nobreakspace {}\cite {VANN17}\relax }}{43}{figure.caption.91}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces The updating method of TD-afterstate\relax }}{47}{figure.caption.96}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces The updating method of TDA-full\relax }}{49}{figure.caption.105}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces The updating method of TDA-2ply\relax }}{51}{figure.caption.116}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces The histograms of 1-ply and 2-ply values for afterstates in different ranks\relax }}{54}{figure.caption.129}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Scatter diagrams of the difference between 2-ply and 1-ply values across different ranks.\relax }}{55}{figure.caption.130}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces The updating method of TDA-all\relax }}{57}{figure.caption.138}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Comparison of Greedy and Expectimax Search Strategies. The maximal search depths are highlighted with blue lines, illustrating how actions are selected based on the network's valuation of afterstates.\relax }}{67}{figure.caption.177}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Score analysis of the each model using greedy (1-ply) search strategies.\relax }}{78}{figure.caption.230}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Score analysis of the FC-CNN model using 1-ply and 3-ply search strategies.\relax }}{78}{figure.caption.232}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Score analysis of the 2-ply TD-afterstate model using 1-ply and 3-ply search strategies.\relax }}{81}{figure.caption.239}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Score analysis of the 2-ply TD-afterstate model with fine-tuning using 1-ply and 3-ply search strategies.\relax }}{82}{figure.caption.243}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Score analysis of the TD-afterstate-full model using 1-ply and 3-ply search strategies.\relax }}{83}{figure.caption.250}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Score analysis of the TD-afterstate-full model with fine-tuning using 1-ply and 3-ply search strategies.\relax }}{84}{figure.caption.254}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Comparison of mean scores for all methods using 1-ply and 3-ply search strategies.\relax }}{85}{figure.caption.258}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Score analysis of the TDA-all method with fine-tuning using greedy 1-ply search strategies.\relax }}{87}{figure.caption.263}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Score analysis of the DDQN TDA-all method with fine-tuning using greedy 1-ply search strategies.\relax }}{88}{figure.caption.266}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Value differences between 2-ply and 1-ply afterstates for different ranks under DDQN TDA-all training.\relax }}{88}{figure.caption.267}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces 1-ply and 2-ply values of afterstates across different ranks under DDQN TDA-all training.\relax }}{89}{figure.caption.268}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Score analysis of DDQN TDA-all combined with TDA-full.\relax }}{90}{figure.caption.270}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Value differences between 2-ply and 1-ply afterstates across different ranks when refining DDQN TDA-all with TDA-full.\relax }}{91}{figure.caption.273}%
+\addvspace {10\p@ }
